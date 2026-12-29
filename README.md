@@ -6,3 +6,4 @@
 - Escape Room (Harry Potter): https://banitteb.github.io/HP/escape-room/
 - Two Rooms, One Escape (2-player escape room): https://banitteb.github.io/HP/escape-duo/
 - Two Rooms, One Escape – SOLO: https://banitteb.github.io/HP/escape-solo/
+- The last train to Wrenfell (online escape room): https://banitteb.github.io/HP/wrenfell/
