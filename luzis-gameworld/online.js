@@ -135,7 +135,7 @@ Room.on=()=>{const R=Room.data,s=(R?.g||'')+(R?.S?.step||'')+(R?.S?.i??'');rende
 Room.net=ok=>{if(down===ok){down=!ok;$('onet').hidden=ok}};
 Room.gone=()=>{err=_('This room no longer exists.');luziGame.off();show()};
 Room.live=p=>{const S=Room.data?.S;if(S?.g==='draw'&&S.step==='draw'&&p.i===S.i)Pad.live(p)};
-function show(k){if(k)pick=k;['home','start','game','party','express'].forEach(i=>$(i).hidden=true);$('online').hidden=false;$('online').style.cssText='background:#4b1a3a;color:#fff3e6';render();scrollTo(0,0)}
+function show(k){if(k)pick=k;['home','start','game','party','express'].forEach(i=>$(i).hidden=true);$('online').hidden=false;$('online').style.cssText='background:#8d3a6b;color:#fff3e6';render();scrollTo(0,0)}
 async function enter(f){name=$('me').value.trim().slice(0,12);if(!name){err=_('Please type your name first.');return entry()}if(busy)return;busy=true;err='';keep('luzi-me',name);
   try{await f()}catch{err=_('No connection to the room. Please try again.')}busy=false;render()}
 const leave=()=>{Room.leave();try{sessionStorage.removeItem('luzi-room')}catch{}history.replaceState(null,'',location.pathname);luziGame.off();LZ.home()};
