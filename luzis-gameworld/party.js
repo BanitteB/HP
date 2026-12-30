@@ -19,7 +19,7 @@ const best=(sc,names)=>{const m=Math.max(...sc);return names.filter((_,i)=>sc[i]
 const pass=(i,label=_('I have the phone'))=>`<p>${_('Pass the phone to')}</p><h2 class="big">${esc(S.p[i])}</h2>${B('open',label,'go')}`;
 let S=null;
 const GAMES={
-cards:{name:'luziBoo',col:'#8d3a6b',ink:'#fff3e6',line:'Stack your cards from 1 to 12',who:'1 to 4 players'},
+cards:{name:'luziBoo',col:'#7a3f98',ink:'#fff3e6',line:'Stack your cards from 1 to 12',who:'1 to 4 players'},
 dog:{name:'Luzi Dog',col:'#3f7d5a',ink:'#fff3e6',line:'Marbles, cards and a partner',who:'1 to 4 players',min:0,solo:1,
   start(){S.p=[_('You'),'Luza','Luzo','Luzette'];S.d=Dog.newDog(S.p,[0,1,1,1]);S.step='play'},
   view(){return Dog.view(S.d,0,esc)+(S.d.over>=0?B('again',_('Play again'),'go'):'')},
@@ -61,7 +61,7 @@ imp:{name:'The Impostor Luzi',col:'#ff8069',line:'One Luzi doesn’t know the wo
     if(S.step==='talk')return `<p>${_`Category: ${S.cat}`}</p><h2 class="big">${_`${esc(S.p[S.first])} starts`}</h2><p>${_('Go round twice. Each player says one word that fits, without giving it away. Then everybody points at their impostor Luzi.')}</p>${B('reveal',_('We voted. Show the truth'),'go')}`;
     return `<p>${S.bad.length>1?_('The impostor Luzis were'):_('The impostor Luzi was')}</p><h2 class="big">${S.bad.map(i=>esc(S.p[i])).join(' & ')}</h2><p>${_`The word was <strong>${S.word}</strong>. If you caught the impostor, they get one last guess at the word. A right guess still wins.`}</p>${B('again',_('Next round'),'go')}`},
   on:{open(){S.show=true},hide(){S.show=false;if(++S.i>=S.p.length)S.step='talk'},reveal(){S.step='end'},again(){GAMES.imp.start()}}},
-act:{name:'Luzi Charades',col:'#4cc3c9',line:'Act or explain against the clock',who:'2 teams',min:0,
+act:{name:'Luzi Charades',col:'#8a1f45',ink:'#fff3e6',line:'Act or explain against the clock',who:'2 teams',min:0,
   opts:{m:['How',[['act','Act it out'],['say','Explain it']]],t:['Seconds',[[45,'45'],[60,'60'],[90,'90']]],r:['Rounds',[[2,'2'],[3,'3'],[5,'5']]]},
   start(){Object.assign(S,{p:['Team Lu','Team Zi'],sc:[0,0],i:0,step:'ready'})},
   draw(){if(Math.random()<.09)return S.word='★';const a=Object.values(D.charades).flat();S.word=a[pull('act',a.length)]},
@@ -89,6 +89,8 @@ det:{name:'Detective Luzi',col:'#b9a3e3',line:'Dark riddles: how did it happen?'
   on:{case(v){Object.assign(S,{step:'case',c:+v,n:0,h:false,sol:false})},ask(){S.n++},hint(){S.h=!S.h},sol(){S.sol=!S.sol},solved(){store.set('luzi-cases2',[...new Set([...(store.get('luzi-cases2')||[]),S.c])]);S.step='list'}}}
 };
 
+Object.assign(GAMES,LuziSolo({B,store,shuffle,range,rnd,luzi,S:()=>S,render:()=>render()}));
+
 // ---------- shell ----------
 const rules=k=>(LUZI_RULES[k]?.[luziLang.get()]||[]).map(x=>`<li>${x}</li>`).join('');
 const help=k=>{$('rulesT').textContent=nameOf(GAMES[k]);$('rulesL').className='steps';$('rulesL').innerHTML=rules(k);$('rulesD').showModal();$('rulesD').scrollTop=0};
@@ -96,7 +98,7 @@ $('rulesX').onclick=()=>$('rulesD').close();
 const SAYS=['Luzi sees everything.','No cheating. Luzi would know.','Luzi is on your side. Maybe.','Boo! Only me, Luzi.','Luzi is very proud of you.','Luzi needs a snack break.','Luzi never lies. Well, rarely.','Go, team Luzi!','Luzi is getting nervous.','Everyone is a little bit Luzi.','Luzi smells drama.'];
 let quip=0;
 const T=g=>g.who===1?_('1 or more'):typeof g.who==='number'?_`${g.who}+ players`:_(g.who),nameOf=g=>g===GAMES.cards?g.name:_(g.name);
-const tiles=()=>$('tiles').innerHTML=Object.entries(GAMES).map(([k,g])=>`<button class="tile" data-g="${k}" style="background:${g.col};color:${g.ink||'#34102a'}">${luzi(k)}<span><b>${nameOf(g)}</b><em>${_(g.line)}</em><small>${T(g)}</small></span></button>`).join('');
+const tiles=()=>{const T1=([k,g])=>`<button class="tile" data-g="${k}" style="background:${g.col};color:${g.ink||'#34102a'}">${luzi(k)}<span><b>${nameOf(g)}</b><em>${_(g.line)}</em><small>${T(g)}</small></span></button>`,E=Object.entries(GAMES);$('tiles').innerHTML=`<h2>${_('Play together')}</h2>${E.filter(e=>!e[1].one).map(T1).join('')}<h2>${_('Just for you')}</h2>${E.filter(e=>e[1].one).map(T1).join('')}`};
 tiles();luziLang.on.push(()=>{D=luziLang.get()==='de'?DE:EN;tiles()});
 const names=()=>[...document.querySelectorAll('#people input')].map(x=>x.value.trim());
 function people(a){$('people').innerHTML=a.map((n,i)=>`<li><input id="pl${i}" maxlength="14" autocomplete="off" aria-label="${_`Name of player ${i+1}`}" placeholder="Luzi ${i+1}" value="${esc(n)}">${a.length>GAMES[S.g].min?`<button class="btn" data-rm="${i}" aria-label="${_`Remove player ${i+1}`}">${_('Remove')}</button>`:''}</li>`).join('')}
@@ -104,8 +106,8 @@ function setup(k){
   const g=GAMES[k],o={};S={g:k,step:'setup',o};
   for(const[n,[,l]]of Object.entries(g.opts||{}))o[n]=l[0][0];
   if(k==='act')o.t=60;
-  $('peek').innerHTML='';$('stage').innerHTML=luzi(k)+`<ol class="steps">${rules(k)}</ol>`+(k==='dog'?`<button class="btn" data-legend>${_('What do the cards do?')}</button>`:'')+(k==='train'?'':B('room',k==='codes'?_('With others: on several phones'):_('Play on several phones'),k==='codes'?'go':''))+`<h2>${k==='codes'?_('Alone on this phone'):g.solo?_('Or against Luzis'):_('Or on this one phone')}</h2>`+(g.min?`<h2>${_('Who is playing?')}</h2><ul id="people"></ul>${B('add',_('Add a player'))}`:'')+
-   Object.entries(g.opts||{}).map(([n,[t,l]])=>`<fieldset><legend>${_(t)}</legend><div class="seg">${l.map(([v,x])=>`<label><input type="radio" id="o${n}${v}" name="o${n}" value="${v}" ${v===o[n]?'checked':''}><span>${/\d/.test(x)?x:_(x)}</span></label>`).join('')}</div></fieldset>`).join('')+B('begin',_('Let’s play'),'go');
+  $('peek').innerHTML='';$('stage').innerHTML=luzi(k)+`<ol class="steps">${rules(k)}</ol>`+(k==='dog'?`<button class="btn" data-legend>${_('What do the cards do?')}</button>`:'')+(k==='train'||g.one?'':B('room',k==='codes'?_('With others: on several phones'):_('Play on several phones'),k==='codes'?'go':''))+(g.one?'':`<h2>${k==='codes'?_('Alone on this phone'):g.solo?_('Or against Luzis'):_('Or on this one phone')}</h2>`)+(g.min?`<h2>${_('Who is playing?')}</h2><ul id="people"></ul>${B('add',_('Add a player'))}`:'')+
+   Object.entries(g.opts||{}).map(([n,[t,l]])=>`<fieldset><legend>${_(t)}</legend><div class="seg">${l.map(([v,x])=>`<label><input type="radio" id="o${n}${v}" name="o${n}" value="${v}" ${v===o[n]?'checked':''}><span>${/^[\d×]+$/.test(x)?x:_(x)}</span></label>`).join('')}</div></fieldset>`).join('')+B('begin',_('Let’s play'),'go');
   if(g.min){const a=(store.get(NK)||[]).slice(0,16);while(a.length<g.min)a.push('');people(a)}
   $('prules').hidden=true;open(g);
 }
@@ -116,7 +118,7 @@ let ticker=0,botT=0;
 function render(){
   clearInterval(ticker);clearTimeout(botT);store.set(KEY,S);const g=GAMES[S.g];$('prules').hidden=false;
   $('stage').innerHTML=g.view();
-  $('peek').innerHTML=/dog|codes|draw/.test(S.g)?'':luzi(S.g)+`<p>${_(SAYS[quip])}</p>`;g.after?.();
+  $('peek').innerHTML=g.one||/dog|codes|draw/.test(S.g)?'':luzi(S.g)+`<p>${_(SAYS[quip])}</p>`;g.after?.();
   const t=g.tick?.(),was=S;if(t)botT=setTimeout(()=>{if(S===was){t[1]();render()}},t[0]);
   if(S.step==='run'){g.time();if(S.step==='run')ticker=setInterval(()=>g.time(),250)}
 }
@@ -125,7 +127,7 @@ $('tiles').addEventListener('click',e=>{const k=e.target.closest('[data-g]')?.da
 $('stage').addEventListener('click',e=>{
   const rm=e.target.closest('[data-rm]');if(rm){const a=names();a.splice(+rm.dataset.rm,1);people(a);return}
   const b=e.target.closest('[data-a]');if(!b||!S)return;const a=b.dataset.a,g=GAMES[S.g];
-  if(a==='room')return luziOnline.show(S.g);
+  if(a==='room')return luziOnline.show(S.g);if(a==='menu')return setup(S.g);
   if(a==='add'){const n=names();if(n.length<16){n.push('');people(n);$('pl'+(n.length-1)).focus()}return}
   if(a==='begin'){
     if(g.min){const n=names();store.set(NK,n);S.p=n.map((x,i)=>x||`Luzi ${i+1}`)}
@@ -133,6 +135,7 @@ $('stage').addEventListener('click',e=>{
     g.start();render();scrollTo(0,0);return}
   const was=S.step;g.on[a]?.(b.dataset.v);if(S.step!==was)quip=(quip+1+rnd(SAYS.length-1))%SAYS.length;render();if(S.step!==was)scrollTo(0,0);
 });
+document.addEventListener('keydown',e=>{const g=S&&S.step!=='setup'&&GAMES[S.g];if(!g?.key||$('party').hidden||document.querySelector('dialog[open]')||e.target.matches?.('input,select'))return;if(e.key===' '&&e.target.closest?.('button'))return;const x=g.key(e);if(x){e.preventDefault();if(x!=='done')render()}});
 $('stage').addEventListener('input',e=>{if(e.target.id==='ans'&&S){S.ans=e.target.value;store.set(KEY,S)}});
 $('stage').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='ans')document.querySelector('[data-a=lock]').click()});
 // the escape room is a page of its own; it keeps its own progress
@@ -146,5 +149,5 @@ const flat={},words=l=>flat[l]??=(d=>[...Object.values(d.words).flat(),...d.code
 const DRAW=[0,1,2,3,4,6,8,10,11,13,20,24,25,26,27,28,29,30,31,32,34,35,36,37,38,39,40,42,43,45,46,47,50,70,72,73,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,92,93,94,95,96,97,98,100,101,102,103,104,105,107,108,110,113,114,115,116,117,118,119,120,121,123,124,127,128,129,130,132,133,135,136,137,138,139,142,143,149,151,152,153,154,155,156,160,161,162,163,164,165,166,167,169,188,189,190,193,195,196,197,202,203,207,212,216,222,223,225,227,228,230,233];
 window.LZ={DRAW,words,word,esc,B,board,best,shuffle,range,rnd,GAMES,nameOf,rules,help,home,data:l=>l==='de'?DE:EN};
 const ok=s=>s&&(s.g!=='codes'||s.solo)&&GAMES[s.g]?.view&&s.step&&s.step!=='setup';
-window.luziParty={state:()=>S&&S.step!=='setup'?S:null,boot(s){s=ok(s)?s:store.get(KEY);if(ok(s)){S=s;open(GAMES[s.g]);render()}else home()}};
+window.luziParty={state:()=>S&&S.step!=='setup'?S:null,boot(s){s=ok(s)?s:store.get(KEY);if(ok(s)){S=s;if(s.g==='blocks')s.stop=true;open(GAMES[s.g]);render()}else home()}};
 }

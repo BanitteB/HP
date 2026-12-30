@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Luzis Gameworld</title>
-<meta name="claude:search" content="Luzis Gameworld is a birthday collection of nine party, card and puzzle games hosted by a comic character called Luzi, in German or English. Play on one phone that is passed round, or on several phones in a shared room with a code. It has a stacking card game, a partner marble race with cards, a word-clue team game, draw and guess, find the impostor, charades, fact or fib, dark murder riddles and a detective escape room on a train.">
+<meta name="claude:search" content="Luzis Gameworld is a birthday collection of thirteen party, card and puzzle games hosted by a comic character called Luzi, in German or English. Play on one phone that is passed round, or on several phones in a shared room with a code. It has a stacking card game, a partner marble race with cards, a word-clue team game, draw and guess, find the impostor, charades, fact or fib, dark murder riddles and a detective escape room on a train. For one player there are Sudoku, a murder logic puzzle, solitaire and falling blocks.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Neun Spiele, eine Luzi: Karten, Partyspiele und ein Krimi im Nachtzug. Nine games, one Luzi.">
+<meta name="description" content="Dreizehn Spiele, eine Luzi: Karten, Partyspiele und ein Krimi im Nachtzug. Thirteen games, one Luzi.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#4b1a3a">
+<meta name="theme-color" content="#4cc3c9">
 <meta property="og:title" content="Luzis Gameworld">
-<meta property="og:description" content="Neun Spiele, eine Luzi. Happy 30th birthday, Luzi!">
+<meta property="og:description" content="Dreizehn Spiele, eine Luzi. Happy 30th birthday, Luzi!">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://banitteb.github.io/HP/luzis-gameworld/">
 <meta property="og:image" content="https://banitteb.github.io/HP/luzis-gameworld/preview.png">
@@ -17,14 +17,14 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#4b1a3a;--deep:#34102a;--lift:#6a2a52;--ink:#fff3e6;--dim:#e6bfd0;--coral:#ff8069;--aqua:#4cc3c9;--butter:#ffd36e;--w:min(16.4vw,88px,11.2vh)}
+:root{color-scheme:light;--bg:#4cc3c9;--deep:#74193b;--lift:#8a1f45;--ink:#fff3e6;--dim:#4a1a35;--on:#34102a;--coral:#ff8069;--aqua:#4cc3c9;--butter:#ffd36e;--w:min(16.4vw,88px,11.2vh)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.4 Grandstander,"Trebuchet MS",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--on);font:600 16px/1.4 Grandstander,"Trebuchet MS",sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:9px}
+:focus-visible{outline:3px solid var(--on);outline-offset:3px;border-radius:9px}
 [hidden]{display:none!important}
-.btn{min-height:44px;padding:4px 18px;border-radius:22px;background:var(--lift)}
+.btn{min-height:44px;padding:4px 18px;border-radius:22px;background:var(--lift);color:var(--ink)}
 .go{background:var(--coral);color:#34102a;font-weight:800}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -45,7 +45,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 </style>
 <main id="home">
 <h1 data-t>Luzi’s Gameworld</h1>
-<p data-t>Nine games, one Luzi.<br>Happy 30th birthday, Luzi!</p>
+<p data-t>Thirteen games, one Luzi.<br>Happy 30th birthday, Luzi!</p>
 <div class="lang" role="group" aria-label="Sprache / Language"><button class="btn" id="langDe" data-lang="de">Deutsch</button><button class="btn" id="langEn" data-lang="en">English</button></div>
 <div class="row"><button class="btn go" id="joinHome" data-t>Join a room with a code</button><button class="btn share" aria-label="Teilen / Share"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.500 7.500 12 3l4.500 4.500M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button></div>
 <div id="tiles"></div>
@@ -68,7 +68,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .party .btn{background:#34102a2b;color:inherit;min-height:48px}
 .party .go{background:#34102a;color:#fff3e6;padding:6px 28px}
 .party .picked,.party .seg input:checked+span{background:#fff3e6;color:#34102a}
-.party .seg span{background:#34102a2b}
+.party .seg span{background:#34102a2b;color:inherit}
 .party :focus-visible{outline-color:currentColor}
 .names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
 .names .btn{border-radius:16px;overflow-wrap:anywhere;line-height:1.15}
@@ -80,7 +80,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .clock{font-size:64px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
 .board,.roles{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:8px}
 .board li{display:grid;grid-template-columns:32% 1fr 32px;gap:10px;align-items:center;text-align:left;overflow-wrap:anywhere}
-.board i{height:16px;border-radius:8px;background:#34102a2b;overflow:hidden}.board i b{display:block;height:100%;background:#34102a}
+.board i{height:16px;border-radius:8px;background:color-mix(in srgb,currentColor 20%,transparent);overflow:hidden}.board i b{display:block;height:100%;background:currentColor}
 .roles li{display:flex;justify-content:space-between;gap:12px}
 .stage .story{font-size:20px;line-height:1.4}
 .stage .note{background:#fff3e6;color:#34102a;border-radius:16px;padding:14px 16px}
@@ -118,10 +118,35 @@ html.noroom :is(#joinHome,#roomCards,[data-a=room],[data-a=room]+h2){display:non
 .stage .lang{margin:0}.stage .lang .btn{min-height:42px;padding:2px 16px;font-size:15px}.stage .lang .btn[aria-pressed=true]{background:#fff3e6;color:#34102a}.foot{margin-top:16px}.stage .mark{border:3px solid #34102a;border-radius:16px;padding:8px 18px;color:#34102a;font-size:18px}.mark b{font-size:22px}.mark.yes{background:#a6e3a1}.mark.no{background:#fff3e6}.tms{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.tm{color:#34102a;border-radius:16px;padding:8px 10px;font-size:15px;line-height:1.3;border:2px solid #34102a;overflow-wrap:anywhere}.t0{background:#ff8069;color:#34102a}.t1{background:#4cc3c9;color:#34102a}.tm.own{outline:4px solid #fff3e6;outline-offset:1px}.tm b,.tm em,.tm span,.tm i{display:block;font-style:normal}.tm b{font-size:18px}.tm em{font-weight:800;background:#34102a;color:#fff3e6;border-radius:8px;margin:2px auto;padding:1px 10px;width:fit-content}.tm i{font-weight:800;background:#fff3e6;border-radius:8px;margin-top:4px}.tm ul{list-style:none;margin:4px 0 0;padding:0}.stage .tm small{display:block;opacity:1;font-size:13px}.stage .youare{border-radius:14px;padding:8px 16px;font-weight:800;border:2px solid #34102a}.trl{width:100%;display:grid;gap:4px;font-size:15px}.stage small{font-size:.8em;opacity:.85}
 #onet{position:sticky;top:0;background:#c4273c;color:#fff;text-align:center;padding:4px;z-index:3}
 </style>
+<style>
+#tiles h2{grid-column:1/-1;margin:14px 0 0;font-weight:800;font-size:24px;line-height:1.1;text-align:center}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.bar .btn{min-height:44px;padding:2px 16px;font-size:15px}.party .bar [aria-pressed=true]{background:#fff3e6;color:#34102a}
+.stage .tiny{font-size:15px;opacity:.9}
+.sd{display:grid;width:min(100% + 20px,460px);margin:0 -10px;background:#34102a;gap:1px;padding:3px;border-radius:8px;touch-action:manipulation}.sd.n9{grid-template-columns:repeat(9,1fr)}.sd.n6{grid-template-columns:repeat(6,1fr)}
+.sd button{aspect-ratio:1;background:#fffaf0;color:#2b5fa8;font-size:clamp(20px,6.2vw,28px);line-height:1;display:grid;place-items:center;padding-top:3px;border-radius:0}.sd .fix{color:#34102a;font-weight:800}.sd .rel{background:#fdebc0}.sd .same{background:#bfe6ea}.sd .on{background:#4cc3c9}.sd .bad{color:#c4182f;background:#ffd5d5}.sd button{border:0 solid #34102a}.sd .br{border-right-width:2px}.sd .bb{border-bottom-width:2px}
+.sd small{display:grid;grid-template-columns:repeat(3,1fr);width:100%;height:100%;font-size:10px;line-height:1;place-items:center}.sd i{font-style:normal}
+.npad{display:grid;gap:5px;width:100%;max-width:460px}.npad.n9{grid-template-columns:repeat(9,1fr)}.npad.n6{grid-template-columns:repeat(6,1fr)}.party .npad .btn{padding:4px 0 0;border-radius:12px;background:#34102a;color:#fff3e6;min-height:56px;line-height:1}.npad b{display:block;font-size:24px}.npad small{font-size:12px;opacity:.85}
+.fp{display:grid;grid-template-columns:repeat(var(--n),1fr);width:min(100% + 16px,480px);margin:0 -8px;border:2px solid #34102a;border-radius:6px;overflow:hidden}
+.fp button{aspect-ratio:1;position:relative;border:0 solid #34102a;box-shadow:inset 0 0 0 .5px #34102a40;color:#34102a;opacity:1}.fp .T{border-top-width:2px}.fp .R{border-right-width:2px}.fp .D{border-bottom-width:2px}.fp .L{border-left-width:2px}
+.fp em{position:absolute;left:2px;top:1px;font-style:normal;font-size:11px;line-height:1.1;text-align:left;font-weight:800;z-index:1;pointer-events:none;overflow:hidden}
+.fp svg{position:absolute;inset:18% 10% 4%;width:80%;height:78%}.fp u{position:absolute;inset:0;display:grid;place-items:center;text-decoration:none;font-size:26px;color:#34102a66}.fp .off{filter:saturate(.45) brightness(.93)}
+.pp{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%;color:#fff;font-weight:800;font-size:18px;line-height:1;padding-top:2px;border:2px solid #fff;box-shadow:0 0 0 1.500px #34102a}.fp .pp{position:absolute;inset:20% 14% 6%;width:auto;height:auto;margin:auto;aspect-ratio:1}.pp.dead{background:#34102a}
+.sus{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:6px}.sus button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:7px 10px;border-radius:14px;background:#ffffff1f;min-height:48px;line-height:1.25}.sus [aria-pressed=true]{background:#fff3e6;color:#34102a}.sus .done:not([aria-pressed=true]){opacity:.7}
+.kl{--cw:calc((min(100vw,560px) - 20px - 24px)/7);--ch:calc(var(--cw)*1.4);width:calc(100% + 20px);margin:0 -10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.kt,.kp{display:grid;grid-template-columns:repeat(7,var(--cw));gap:4px;justify-content:center;align-items:start}.kt{margin-bottom:12px}.kw{grid-column:2/4;display:flex}.kw .kc+.kc{margin-left:calc(var(--cw)*-.55)}
+.kp{min-height:calc(var(--ch)*2.6)}.kp>div{min-height:var(--ch)}.kc{display:block;position:relative;width:var(--cw);height:var(--ch);border-radius:7px;background:#fffdf8;color:#26151f;box-shadow:0 0 0 1px #34102a;flex:none;overflow:hidden;text-align:left;padding:0}.kc.rd{color:#c4182f}
+.kc b{position:absolute;left:3px;top:3px;font-size:calc(var(--cw)*.4);line-height:1;letter-spacing:-.04em}.kc i{font-style:normal;font-size:.95em;margin-left:1px}.kc s{position:absolute;right:3px;bottom:1px;text-decoration:none;font-size:calc(var(--cw)*.62);line-height:1}.kc svg{position:absolute;left:14%;right:0;bottom:0;width:80%;height:62%}
+.kc.bk{background:#4cc3c9 repeating-linear-gradient(45deg,#0000 0 5px,#8a1f4533 5px 9px)}.kc.bk svg{left:10%;bottom:16%}.kc.hole{background:#34102a1f;box-shadow:inset 0 0 0 2px #34102a66;color:#34102a99;display:grid;place-items:center;font-size:24px}
+.kp .kc+.kc{margin-top:calc(var(--cw)*.44 - var(--ch))}.kp .kc.sm+.kc{margin-top:calc(var(--cw)*.17 - var(--ch))}.kc.drag{z-index:9;pointer-events:none;box-shadow:0 0 0 1px #34102a,0 6px 14px #0006}
+.bt{display:flex;justify-content:space-between;align-items:center;width:min(100%,38vh);min-width:260px;font-weight:800}.bn{display:flex;gap:8px;align-items:center}.bn>span{width:50px;height:38px;display:grid;place-items:center}.bn>span>span{display:grid;gap:1px}.bn i{width:12px;height:12px;border-radius:3px}
+.bbo{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:1px;background:#1d3f6b;border:4px solid #34102a;border-radius:12px;padding:2px;width:min(100%,33vh);min-width:230px;touch-action:none}.bbo i{aspect-ratio:1;border-radius:4px;background:#ffffff12}.bbo .f{box-shadow:inset 0 -3px 0 #0003,inset 0 2px 0 #fff6}
+.stage .bbo p{position:absolute;inset:0;margin:auto;height:fit-content;font-size:34px;font-weight:800;background:#34102acc;color:#fff3e6;padding:12px}
+.bk5{display:flex;gap:8px;justify-content:center;width:100%}.party .bk5 .btn{flex:1;max-width:76px;min-height:60px;padding:0;display:grid;place-items:center;border-radius:16px;background:#34102a;color:#fff3e6;touch-action:none;user-select:none;-webkit-user-select:none}
+</style>
 <main id="party" class="party" hidden><header><button class="btn" id="phome" data-t>All games</button><b id="pname"></b><button class="btn share" aria-label="Teilen / Share" style="order:3;margin-left:auto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.500 7.500 12 3l4.500 4.500M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button><button class="btn" id="prules" data-t style="order:4">Rules</button></header><div id="stage" class="stage"></div><div id="peek"></div></main>
 
 <style>
-#express{height:100%;display:flex;flex-direction:column;background:#0b1f27}
+#express{height:100%;display:flex;flex-direction:column;background:#0b1f27;color:#fff3e6}
 #express header{padding:6px 12px}#express header b{font-size:18px;line-height:1.1;margin:0;order:2}#express .btn{background:#153c47}
 #eframe{flex:1;min-height:0}#eframe iframe{display:block;width:100%;height:100%;border:0}
 </style>
@@ -140,9 +165,9 @@ fieldset{border:0;margin:0;padding:0}legend{margin:0 auto 6px;padding:0}
 .seg{display:flex;gap:8px;justify-content:center}
 .seg label{position:relative}
 .seg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;font-size:16px}
-.seg span{display:grid;place-items:center;min-height:44px;min-width:76px;padding:0 12px;border-radius:14px;background:var(--lift)}
+.seg span{display:grid;place-items:center;min-height:44px;min-width:76px;padding:0 12px;border-radius:14px;background:var(--lift);color:var(--ink)}
 .seg input:checked+span{background:var(--butter);color:#34102a}
-.seg input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.seg input:focus-visible+span{outline:3px solid currentColor;outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 </style>
 <main id="start" hidden>
@@ -161,7 +186,7 @@ header{display:flex;align-items:center;gap:8px;padding:6px 12px}
 header b{font-weight:800;font-size:24px;margin-right:auto}
 header .btn{padding:4px 11px;font-size:15px;white-space:nowrap}
 #ops{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;padding:2px 12px 8px}
-.op{background:var(--deep);border-radius:14px;padding:8px;border:2px solid transparent}
+.op{background:var(--deep);color:var(--ink);border-radius:14px;padding:8px;border:2px solid transparent}
 .op.on{border-color:var(--butter)}
 .op h2{font-size:14px;margin:0 0 4px;line-height:1.2;display:flex;justify-content:space-between;gap:4px}
 .op div{display:flex;gap:6px;align-items:center}
@@ -169,18 +194,19 @@ header .btn{padding:4px 11px;font-size:15px;white-space:nowrap}
 .op ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,26px);gap:3px}
 #ops.one ul,#ops.two ul{grid-template-columns:repeat(4,26px)}
 .op li{height:24px;border-radius:6px;display:grid;place-items:center;font-size:15px;line-height:1;padding-top:2px;color:#34102a;background:var(--lift)}
-.table{background:var(--deep);padding:10px 0 12px;flex:1 0 auto;display:grid;align-content:center}
+.table .cap,.table .slot{color:#ffdbe6}.table{background:var(--deep);color:var(--ink);padding:10px 0 12px;flex:1 0 auto;display:grid;align-content:center}
 .mine{padding:8px 0 14px}
 .five{display:grid;grid-template-columns:repeat(5,var(--w));justify-content:center;gap:min(2vw,12px)}
 .cap{font-size:13px;text-align:center;color:var(--dim);line-height:1.25;margin-top:3px;white-space:nowrap}
 .card{display:block;width:100%;height:auto;border-radius:12%/8.6%}
-.slot{display:block;width:100%;aspect-ratio:60/84;border:2px dashed #a8668c;border-radius:9px;color:var(--dim);font-size:22px}
+.slot{display:block;width:100%;aspect-ratio:60/84;border:2px dashed currentColor;border-radius:9px;color:var(--dim);font-size:22px}
 .slot,.spot{display:grid;place-items:center}
 .spot{display:block;width:100%;position:relative;border-radius:9px;transition:transform .15s}
 .sel{transform:translateY(-9px)}
-.sel .card{box-shadow:0 0 0 4px var(--ink)}
+.sel .card{box-shadow:0 0 0 4px var(--on)}
 .can{box-shadow:0 0 0 4px var(--butter);animation:pulse 1s infinite alternate}
-@keyframes pulse{to{box-shadow:0 0 0 7px var(--butter)}}
+.mine .can{box-shadow:0 0 0 4px #8a1f45;animation-name:pulse2}
+@keyframes pulse{to{box-shadow:0 0 0 7px var(--butter)}}@keyframes pulse2{to{box-shadow:0 0 0 7px #8a1f45}}
 .pile{padding-top:0;display:flex;flex-direction:column;justify-content:flex-end;height:calc(var(--w)*1.4 + 36px)}
 .under{height:18px;border-radius:7px 7px 0 0;font-size:14px;line-height:20px;text-align:left;padding-left:7px;color:#34102a}
 #say{min-height:46px;padding:6px 16px;text-align:center;display:grid;place-items:center;line-height:1.25}
@@ -213,8 +239,8 @@ dialog .btn{color:var(--ink)}dialog .go{color:#34102a}
 <button class="btn go" id="closeHelp" data-t>Got it</button></dialog>
 <dialog id="end"><div id="endPic"></div><h2 id="endT"></h2><p id="endP"></p><div class="row"><button class="btn go" id="again" data-t>Play again</button><button class="btn" id="endMenu" data-t>Menu</button></div></dialog>
 
-<script src="i18n.js?v=fcfe3496"></script>
-<script src="luzi.js?v=3dd06ab0"></script>
+<script src="i18n.js?v=f48603d6"></script>
+<script src="luzi.js?v=fc70abf2"></script>
 <script>
 {
 const $=i=>document.getElementById(i),COUSINS=['You','Luza','Luzo','Luzette'],KEY='luziboo-game',W='luziboo-wins';
@@ -306,7 +332,7 @@ function draw(){
   $('mid').innerHTML=G.build.map((b,i)=>{const can=mine&&sel&&fits(G,c,i),n=b.length;
     return `<div><button class="spot ${can?'can':''}" id="b${i}" aria-label="${_`Shared pile ${i+1}, needs ${n+1}`}">${n?card(top(b),n):'<span class="slot">1</span>'}</button><div class="cap">${_`needs ${n+1}`}</div></div>`}).join('')+`<div>${back()}<div class="cap">${_('draw pile')}</div></div>`;
   const s=top(me.stock);
-  $('own').innerHTML=`<div><div class="pile"><button class="spot ${sel?.z==='stock'?'sel':''}" id="s0" aria-label="${_`Your stock card ${s===undefined?_('none'):nm(s)}, ${me.stock.length} left`}">${s===undefined?'<span class="slot"></span>':card(s)}</button></div><div class="cap" style="color:var(--butter)">${_`${me.stock.length} left`}</div></div>`+
+  $('own').innerHTML=`<div><div class="pile"><button class="spot ${sel?.z==='stock'?'sel':''}" id="s0" aria-label="${_`Your stock card ${s===undefined?_('none'):nm(s)}, ${me.stock.length} left`}">${s===undefined?'<span class="slot"></span>':card(s)}</button></div><div class="cap" style="color:#8a1f45">${_`${me.stock.length} left`}</div></div>`+
   me.disc.map((d,j)=>{const can=mine&&sel?.z==='hand';
     return `<div><div class="pile">${d.slice(-3,-1).map(x=>`<div class="under" style="background:${col(x)}">${x||'L'}</div>`).join('')}<button class="spot ${sel?.z==='disc'&&sel.i===j?'sel':''}" id="d${j}" aria-label="${_`Your discard pile ${j+1}, ${d.length?nm(top(d)):_('empty')}`}${can?_(', discard here to end turn'):''}">${d.length?card(top(d)):'<span class="slot"></span>'}</button></div><div class="cap">${can?_('end turn'):_('discard')}</div></div>`}).join('');
   $('hand').innerHTML=me.hand.map((x,i)=>`<button class="spot ${sel?.z==='hand'&&sel.i===i?'sel':''}" id="h${i}" aria-label="${_`Hand card ${nm(x)}`}">${card(x)}</button>`).join('');
@@ -415,15 +441,16 @@ window.__t={deal,plan,apply};
 </script>
 <script src="content.js?v=fb6aab1c"></script>
 <script src="content.de.js?v=d7f65796"></script>
-<script src="rules.js?v=5096310a"></script>
+<script src="rules.js?v=60e3c552"></script>
 <script src="clues.js?v=58772ecc"></script>
 <script src="extras.js?v=0c7e6a83"></script>
 <script src="dog.js?v=6e9066e3"></script>
-<script src="party.js?v=db3071ba"></script>
+<script src="solo.js?v=8b188865"></script>
+<script src="party.js?v=7afdfd36"></script>
 <script src="translate.js?v=3f13ec83"></script>
 <script src="room.js?v=60dfdd83"></script>
 <script src="share.js?v=aadce91e"></script>
-<script src="online.js?v=68226ce3"></script>
+<script src="online.js?v=6b963126"></script>
 <script>
 {
 luziLang.fixed();
