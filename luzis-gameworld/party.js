@@ -26,14 +26,26 @@ dog:{name:'Luzi Dog',col:'#3f7d5a',ink:'#fff3e6',line:'Marbles, cards and a part
   on:{...Object.fromEntries(['dc','dg','dv','dm','dto'].map(k=>[k,v=>Dog.on[k](S.d,0,v)])),again(){GAMES.dog.start()}},
   tick(){if(Dog.waits(S.d))return[1000,()=>Dog.bot(S.d)]}},
 train:{name:'The Luzi Express',col:'#0f2a38',ink:'#fff3e6',line:'Escape room: who stole the diamond?',who:1},
-codes:{name:'Luzi Codes',col:'#4a4fa3',ink:'#fff',line:'One clue, many words',who:'2 teams',min:0,
-  start(){S.p=['Team Lu','Team Zi'];S.c=Codes.make([...Object.values(D.words).flat(),...D.codes]);S.key=false;S.step='play'},
-  view(){const c=S.c,t=S.p[c.turn];
+codes:{name:'Luzi Codes',col:'#4a4fa3',ink:'#fff',line:'One clue, many words',who:1,min:0,
+  opts:{m:['Who plays?',[['solo','Alone against Luzo'],['fast','Alone, Luzo is fast'],['team','Two teams']]]},
+  start(){const solo=S.o.m!=='team',l=luziLang.get();S.p=solo?[_('You'),'Luzo']:['Team Lu','Team Zi'];S.solo=solo;S.l=l;S.note='';
+    S.c=solo?Codes.board(l,S.o.m==='fast'):Codes.make([...Object.values(D.words).flat(),...D.codes]);S.key=false;S.step='play'},
+  view(){const c=S.c,t=S.p[c.turn];if(S.solo)return GAMES.codes.alone();
     const h=c.over!=null?`<h2 class="big">${_`${S.p[c.over]} wins`}</h2>${c.boo?`<p>${_('Somebody found the Boo!')}</p>`:''}${B('again',_('Play again'),'go')}`
      :c.left==null?(S.key?`<p>${_('Say one word that fits several of your words. How many?')}</p>${Codes.numbers()}${B('key',_('Hide the colours'))}`:`<h2>${_`${t} gives a clue`}</h2>${B('key',_('Show the colours, only for the clue givers'),'go')}`)
      :`<h2>${_`${t}: up to ${c.left} more words`}</h2>${B('pass',_('End turn'))}`;
     return Codes.score(c,S.p)+h+Codes.view(c,S.key,c.left!=null,esc)},
-  on:{key(){S.key=!S.key},clue(v){Codes.clue(S.c,+v);S.key=false},tap(v){Codes.tap(S.c,+v)},pass(){Codes.end(S.c)},again(){GAMES.codes.start()}}},
+  // one player: Luzi gives the clues, Luzo uncovers one of his words after every turn
+  alone(){const c=S.c,U=c.used||[],past=U.slice(0,c.over!=null?undefined:-1);
+    const h=c.over!=null?`<h2 class="big">${c.over?_('Luzo wins'):_('You won!')}</h2><p>${c.boo?_('That was the Boo!'):c.over?_('Luzo found all his words first.'):_`Luzi is proud of you. Clues needed: ${U.length}`}</p>${B('again',_('Play again'),'go')}`
+     :c.left==null?`<div class="says">${luzi('codes')}<p>${S.note?S.note+'<br>':''}${_('Luzi is thinking of a clue …')}</p></div>`
+     :`<div class="says">${luzi('codes')}<p>${S.note?`<small>${S.note}</small><br>`:''}${_('Luzi says:')}<br><strong>${esc(c.clue[0])}, ${c.clue[1]}</strong></p></div>${B('pass',_('End turn'))}`;
+    return Codes.score(c,S.p)+h+Codes.view(c,false,c.left!=null,esc)+(past.length?`<div class="past"><b>${c.over!=null?_('What Luzi meant'):_('Earlier clues')}</b>${past.map(u=>`<span>${esc(u[0])}, ${u[1]}${c.over!=null?': '+u[2].map(i=>esc(c.w[i])).join(', '):''}</span>`).join('')}</div>`:'')},
+  tick(){if(S.solo&&S.c.over==null&&S.c.left==null)return[S.c.used?1500:700,()=>{Codes.auto(S.c,S.l)}]},
+  on:{key(){S.key=!S.key},clue(v){Codes.clue(S.c,+v);S.key=false},
+    tap(v){const c=S.c,w=c.w[v],k=c.k[v];c.zo=null;if(Codes.tap(c,+v)===false)return;GAMES.codes.tell(k==='a'?_`${esc(w)} is right!`:k==='b'?_`${esc(w)} belongs to Luzo.`:_`${esc(w)} belongs to nobody.`)},
+    pass(){S.c.zo=null;Codes.end(S.c);GAMES.codes.tell('')},again(){GAMES.codes.start()}},
+  tell(t){const c=S.c;S.note=[t,c.zo?.length?_`Luzo uncovers ${c.zo.map(i=>esc(c.w[i])).join(' & ')}.`:''].filter(Boolean).join(' ')}},
 draw:{name:'Luzi Draws',col:'#ff9a5c',line:'Draw it, guess it',who:'2+ players',min:0,
   opts:{t:['Seconds',[[60,'60'],[90,'90'],[120,'120']]],r:['Rounds',[[3,'3'],[2,'2'],[5,'5']]]},
   start(){Object.assign(S,{p:['Team Lu','Team Zi'],sc:[0,0],i:0,step:'ready'})},

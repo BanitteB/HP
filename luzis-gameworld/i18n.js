@@ -1,6 +1,21 @@
 // Language switch. English text is the key; {} (or {1}, {2} to reorder) marks an inserted value.
 {
 const DE={
+"Who plays?":"Wer spielt?",
+"Alone against Luzo":"Allein gegen Luzo",
+"Alone, Luzo is fast":"Allein, Luzo ist schnell","Two teams":"Zwei Teams",
+"Luzo wins":"Luzo gewinnt",
+"That was the Boo!":"Das war das Buh!",
+"Luzo found all his words first.":"Luzo hatte seine Wörter zuerst.",
+"Luzi is proud of you. Clues needed: {}":"Luzi ist stolz auf dich. Gebrauchte Hinweise: {}",
+"Luzi is thinking of a clue …":"Luzi überlegt sich einen Hinweis …",
+"Luzi says:":"Luzi sagt:",
+"What Luzi meant":"Das hat Luzi gemeint",
+"Earlier clues":"Frühere Hinweise",
+"{} is right!":"{} ist richtig!",
+"{} belongs to Luzo.":"{} gehört Luzo.",
+"{} belongs to nobody.":"{} gehört niemandem.",
+"Luzo uncovers {}.":"Luzo deckt {} auf.",
 "any card":"alles",
 "swap":"tauschen",
 "split 7":"7 aufteilen",

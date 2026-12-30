@@ -10,13 +10,37 @@ const Codes=window.Codes={
   clue(c,n,w){if(c.left!=null||c.over!=null)return false;c.left=n+1;c.clue=[w||'',n]},
   check(c){if(!left(c,'a'))c.over=0;else if(!left(c,'b'))c.over=1},
   end(c){if(c.left==null||c.over!=null)return false;c.left=null;c.clue=null;
-    if(c.co){const b=shuffle(c.k.map((k,i)=>k==='b'&&!c.o[i]?i:-1).filter(i=>i>=0));if(b.length)c.o[b[0]]=1;Codes.check(c)}else c.turn=1-c.turn},
+    if(c.co){const b=shuffle(c.k.map((k,i)=>k==='b'&&!c.o[i]?i:-1).filter(i=>i>=0));c.zo=b.slice(0,c.fast?2:1);c.zo.forEach(i=>c.o[i]=1);Codes.check(c)}else c.turn=1-c.turn},
   tap(c,i){if(c.left==null||c.over!=null||c.o[i])return false;c.o[i]=1;const k=c.k[i];
     if(k==='x'){c.over=1-c.turn;c.boo=true;return}
     Codes.check(c);if(c.over!=null)return;
     if(k==='ab'[c.turn]){if(!--c.left)Codes.end(c)}else Codes.end(c)},
   // key = true shows all colours, tap = true makes the words buttons that work
   view(c,key,tap,esc){return `<div class="codes">${c.w.map((w,i)=>{const o=c.o[i],s=o||key||c.over!=null;return `<button ${tap&&!o?`data-a="tap" data-v="${i}"`:'disabled'} class="${s?'k'+c.k[i]:''} ${o?'open':''} ${w.length>8?'long':''}">${o&&c.k[i]==='x'?_('Boo!'):esc(w)}</button>`}).join('')}</div>`},
+  // the words Luzi knows clues for, in one language; German words are found by their position in the English lists
+  solo(lang){
+    const E=[...Object.values(LUZI.words).flat(),...LUZI.codes],D=[...Object.values(LUZI_DE.words).flat(),...LUZI_DE.codes],tr=w=>{const i=E.indexOf(w);return i<0?null:lang==='de'?D[i]:w};
+    return Codes.known??={},Codes.known[lang]??=LUZI_CLUES.map(c=>({c:c[lang],w:c.w.map(tr).filter(Boolean)}))},
+  pool:lang=>[...new Set(Codes.solo(lang).flatMap(c=>c.w))],
+  // a board made for one player: your nine words come in groups that share a clue, and the other words stay out of those groups
+  board(lang,fast){
+    const Q=Codes.solo(lang),all=Codes.pool(lang);let mine,bar;
+    for(let t=0;t<200;t++){mine=[];bar=new Set;
+      for(const q of shuffle(Q.slice())){if(mine.length>=9)break;const f=shuffle(q.w.filter(w=>!mine.includes(w)&&!bar.has(w))),n=Math.min(f.length,9-mine.length,2+Math.floor(Math.random()*3));
+        if(n<2&&9-mine.length>1)continue;if(q.w.some(w=>mine.includes(w)))continue;mine.push(...f.slice(0,n));q.w.forEach(w=>{if(!mine.includes(w))bar.add(w)})}
+      if(mine.length===9)break}
+    const rest=shuffle(all.filter(w=>!mine.includes(w)&&!bar.has(w))),w=shuffle([...mine,...rest.slice(0,16)]),k=shuffle([...Array(8).fill('b'),...Array(7).fill('n'),'x']);
+    return{w,k:w.map(x=>mine.includes(x)?'a':k.pop()),o:Array(25).fill(0),turn:0,left:null,clue:null,co:true,fast,over:null}},
+  // Luzi picks a clue that fits as many of your words as possible and nothing dangerous
+  auto(c,lang){
+    const low=s=>s.toLowerCase(),shut=c.w.map((w,i)=>({w,i,k:c.k[i]})).filter(x=>!c.o[x.i]);let best=null;
+    for(const q of Codes.solo(lang)){
+      if((c.used||=[]).some(u=>u[0]===q.c)||shut.some(x=>low(x.w).includes(low(q.c))||low(q.c).includes(low(x.w))))continue;
+      const on=shut.filter(x=>q.w.includes(x.w)),mine=on.filter(x=>x.k==='a');if(!mine.length||on.some(x=>x.k==='x'))continue;
+      const seen=mine.filter(x=>c.used.some(u=>u[2].includes(x.i))).length,bad=on.length-mine.length;
+      const v=Math.min(mine.length,4)*10-bad*9-seen*4-(q.w.length>6?1:0)+Math.random()*3;if(!best||v>best.v)best={v,c:q.c,n:mine.length,m:mine.map(x=>x.i)}}
+    if(!best){const x=shut.find(x=>x.k==='a');best={c:x.w.slice(0,2)+' …',n:1,m:[x.i]}}
+    c.used.push([best.c,best.n,best.m]);Codes.clue(c,best.n,best.c)},
   score(c,names){return `<p class="cs"><span class="ka">${names[0]}: ${left(c,'a')}</span> <span class="kb">${names[1]}: ${left(c,'b')}</span></p>`},
   numbers:()=>`<div class="vals">${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="btn" data-a="clue" data-v="${n}">${n}</button>`).join('')}</div>`
 };
