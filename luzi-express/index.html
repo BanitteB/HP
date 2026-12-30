@@ -133,7 +133,7 @@ svg{display:block}
 .pl{border:2px solid #0000;background:var(--deep);border-radius:8px;padding:6px;width:104px;font-size:15px;line-height:1.15}.pl svg{width:100%;height:84px}
 #tray{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;width:100%}#tray .pl{width:100%}@media(max-width:560px){#tray{gap:4px}#tray .pl{padding:4px 0}#tray .pl span{display:none}}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,170px));gap:12px;justify-content:center;width:100%}@media(max-width:480px){.trio{gap:6px}}
-.suspects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}.suspects .pl{width:auto;text-align:center;color:inherit;font-size:15px;line-height:1.25;padding:8px 6px}.suspects button.pl:hover{border-color:var(--teal)}.suspects .pl svg{height:104px}@media(max-width:480px){.suspects{grid-template-columns:1fr 1fr}}
+.suspects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:8px;width:100%}.suspects .pl{width:auto;display:flex;gap:12px;align-items:center;text-align:left;color:inherit;font-size:16px;line-height:1.3;padding:8px 12px 8px 6px}.suspects button.pl:hover{border-color:var(--teal)}.suspects .pl svg{height:92px;width:74px;flex:none}
 .tag{min-height:46px;padding:4px 16px;border:0;border-radius:4px;background:#f6ead2;color:#0d2029;font-weight:700}.tag[aria-pressed=true]{background:var(--teal);box-shadow:0 0 0 3px #0d2029,0 0 0 5px var(--teal)}
 .pl[aria-pressed=true]{border-color:var(--teal)}
 .big{width:100%;max-width:700px;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -169,15 +169,9 @@ let LANG='de';try{LANG=localStorage.getItem('luzi-express-lang')||LANG}catch(e){
 if(/^#(de|en)$/.test(location.hash))LANG=location.hash.slice(1);
 const EN=LANG=='en',DE={
 "Colonel Brisk": "Oberst Brisk",
-"Left-handed. Travelling to Port Sable.": "Linkshänder. Reist nach Port Sable.",
-"Wears spectacles. Right-handed. Travelling to Port Sable.": "Trägt eine Brille. Rechtshänderin. Reist nach Port Sable.",
 "Dr Moss": "Dr. Moss",
-"Wears spectacles. Left-handed. Travelling to Marrowby.": "Trägt eine Brille. Linkshänder. Reist nach Marrowby.",
 "Miss Pennywhistle": "Miss Pennywhistle",
-"Wears spectacles. Left-handed. Travelling to Port Sable.": "Trägt eine Brille. Linkshänderin. Reist nach Port Sable.",
-"Left-handed. Travelling to Marrowby.": "Linkshänder. Reist nach Marrowby.",
 "Mr Tock": "Herr Tock",
-"Wears spectacles. Right-handed. Travelling to Marrowby.": "Trägt eine Brille. Rechtshänder. Reist nach Marrowby.",
 "Perfume": "Parfüm",
 "Poison": "Gift",
 "Ink": "Tinte",
@@ -238,12 +232,8 @@ const EN=LANG=='en',DE={
 "Piano": "Klavier",
 "Kitchen": "Küche",
 ", empty": ", leer",
-"From the wireless: the thief was wearing spectacles.": "Aus dem Radio: Wer den Diamanten gestohlen hat, trug eine Brille.",
-"The glove from the trunk is for the left hand, stained with ink. The thief writes with the left.": "Der Handschuh aus dem Koffer ist für die linke Hand und voller Tinte. Hier schreibt jemand mit links.",
-"The diamond was wrapped in a ticket to Port Sable. That is where the thief is going.": "Der Diamant war in eine Fahrkarte nach Port Sable gewickelt. Dorthin führt die Flucht.",
 "You found: ": "Gefunden: ",
 "Solved!": "Gelöst!",
-"Wears spectacles. ": "Trägt eine Brille. ",
 "Seven punched tickets": "Sieben gelochte Fahrkarten",
 "Put three tickets on top of each other on the number plate. You can only read a number where all three have a hole in the same place. But which three?": "Lege drei Fahrkarten übereinander auf die Zahlenplatte. Nur wo alle drei an derselben Stelle ein Loch haben, kannst du eine Zahl lesen. Aber welche drei?",
 "The label on your briefcase shows three stamps. The tickets have the same kind of stamps.": "Das Schild an deinem Koffer zeigt drei Stempel. Solche Stempel haben auch die Fahrkarten.",
@@ -379,12 +369,7 @@ const EN=LANG=='en',DE={
 " coins": " Münzen",
 " in all": " insgesamt",
 "Who stole the diamond?": "Wer hat den Diamanten gestohlen?",
-"All six suspects are sitting in front of you. Your case file holds three pieces of evidence. Only one person fits all of them.": "Alle sechs Verdächtigen sitzen vor dir. In deiner Fallakte sind drei Beweise. Nur auf eine Person treffen alle zu.",
-"Go through the evidence one by one and rule people out. You can look at the faces as well.": "Geh die Beweise einzeln durch und schliesse Leute aus. Schau dir auch die Gesichter an.",
-"The thief wears spectacles. That rules out the Colonel and the Baron. The glove rules out everybody who is right-handed.": "Die gesuchte Person trägt eine Brille. Damit fallen der Oberst und der Baron weg. Der Handschuh schliesst alle Rechtshänder aus.",
-"Dr Moss is going to Marrowby. Only Miss Pennywhistle wears spectacles, is left-handed and travels to Port Sable.": "Dr. Moss reist nach Marrowby. Nur Miss Pennywhistle trägt eine Brille, ist Linkshänderin und reist nach Port Sable.",
 "Miss Pennywhistle drops her brushes. \"And I would have painted it so beautifully,\" she sighs. The case is closed!": "Miss Pennywhistle lässt ihre Pinsel fallen. «Dabei hätte ich ihn so schön gemalt», seufzt sie. Der Fall ist gelöst!",
-" has an answer for everything. One piece of evidence does not fit. Look again.": " hat auf alles eine Antwort. Nicht jeder Beweis passt. Schau nochmals genau hin.",
 "Everything you know about the Moonfall diamond.": "Alles, was du über den Moonfall-Diamanten weisst.",
 "Nothing yet.": "Noch nichts.",
 "You have four coloured numbers. Set them on the coloured wheels of the briefcase lock.": "Du hast vier farbige Zahlen. Stelle sie an den farbigen Rädchen des Kofferschlosses ein.",
@@ -439,6 +424,20 @@ const EN=LANG=='en',DE={
 "The thief is caught before breakfast, and that is what counts.": "Der Fall ist vor dem Frühstück gelöst, und nur das zählt.",
 "Continue the case": "Fall weiterlösen",
 "Turn up the volume and switch off silent mode. If there is still no sound, use your eyes: this line shows the whistle of the dial. The fewer waves, the closer you are.": "Mach das Handy lauter und schalte den Lautlos-Modus aus. Falls du immer noch nichts hörst, nimm die Augen: Diese Linie zeigt das Pfeifen des Rades. Je weniger Wellen, desto näher bist du dran.",
+"I cannot wait to stroll along the beach. But every pair of scissors on this train is made for the wrong hand!": "Ich kann es kaum erwarten, am Strand zu flanieren. Aber jede Schere in diesem Zug ist für die falsche Hand gemacht!",
+"Tomorrow I sing with a view of the waves. No autographs tonight, my right hand still hurts from all the signing.": "Morgen singe ich mit Blick auf die Wellen. Heute gibt es keine Autogramme, meine rechte Hand schmerzt noch vom vielen Schreiben.",
+"The mountain air will do me good. Nobody can read my prescriptions, my hand always smudges the fresh ink.": "Die Bergluft wird mir guttun. Meine Rezepte kann niemand lesen, weil meine Hand immer über die frische Tinte wischt.",
+"At last I can paint sailing boats! Please do not bump my left arm, or the brush will slip.": "Endlich kann ich Segelboote malen! Stossen Sie bitte nicht an meinen linken Arm, sonst verrutscht der Pinsel.",
+"Nobody will find me in my cabin up at the glacier. At cards I sit on the far left, or my elbow gets in the way.": "In meiner Hütte oben am Gletscher findet mich niemand. Beim Kartenspiel sitze ich ganz links aussen, sonst stört mein Ellbogen.",
+"I am going to repair the clock tower below the summit. Magnifier in the left hand, screwdriver in the right, that is how it is done.": "Ich repariere die Turmuhr unterhalb des Gipfels. Lupe in die linke Hand, Schraubenzieher in die rechte, so macht man das.",
+"From the wireless: the thief was wearing spectacles. ": "Aus dem Radio: Die gesuchte Person trug eine Brille. ",
+"From the wardrobe trunk: a single left glove, its fingers stained with ink.": "Aus dem Schrankkoffer: ein einzelner linker Handschuh, die Finger voller Tinte.",
+"From the safe: a ticket to Port Sable, the harbour at the end of the line.": "Aus dem Tresor: eine Fahrkarte nach Port Sable, dem Hafen an der Endstation.",
+"All six claim they were fast asleep. Listen closely to what they give away in passing. All three pieces of evidence fit only one person. Careful: a wrong accusation costs you two minutes.": "Alle sechs behaupten, sie hätten tief geschlafen. Achte genau darauf, was sie nebenbei verraten. Alle drei Beweise passen nur auf eine Person. Vorsicht: Eine falsche Anklage kostet dich zwei Minuten.",
+"Every statement gives away two things: where somebody is going, and which hand they use. For the third piece of evidence you only need your eyes.": "Jede Aussage verrät zwei Dinge: wohin jemand reist und welche Hand die Person benutzt. Für den dritten Beweis brauchst du nur deine Augen.",
+"Port Sable is a harbour. Whoever talks about mountains is going somewhere else. Then look at who wears spectacles.": "Port Sable ist ein Hafen. Wer von den Bergen spricht, reist woandershin. Schau dann, wer eine Brille trägt.",
+"After the sea and the spectacles, only Madame Orlova and Miss Pennywhistle are left. Madame Orlova writes with her right hand, so it was Miss Pennywhistle.": "Nach dem Meer und der Brille bleiben nur Madame Orlova und Miss Pennywhistle. Madame Orlova schreibt mit rechts, also war es Miss Pennywhistle.",
+" is outraged, and rightly so. That has cost you two minutes. Go through the evidence again.": " ist empört, und das zu Recht. Das kostet dich zwei Minuten. Geh die Beweise nochmals durch.",
 "Try the lock": "Schloss versuchen",
 "Your briefcase label:": "Dein Kofferschild:",
 "Light the signal": "Signal einschalten",
@@ -448,6 +447,7 @@ const EN=LANG=='en',DE={
 "Guest list": "Gästeliste",
 "Tap a guest to read about them.": "Tippe einen Gast an, um mehr zu erfahren.",
 "Click!": "Klick!",
+"Accuse": "Anklagen",
 "I cannot hear anything": "Ich höre nichts",
 "Show the route again": "Strecke nochmals zeigen",
 "Which signs were on the film, and in which order?": "Welche Zeichen waren im Film, und in welcher Reihenfolge?",
@@ -547,12 +547,12 @@ coat=(c,x='')=>P('M-44 0Q-44-38-14-43L0-26 14-43Q44-38 44 0Z',c)+P('M14-43Q44-38
 specs=C(-9,-74,8,'none','stroke="#0d2029" stroke-width="2.6"')+C(9,-74,8,'none','stroke="#0d2029" stroke-width="2.6"')+L('M-1-75H1M-17-76L-23-78M17-76L23-78','#0d2029',2.6),
 smile=L('M-6-57Q0-53 6-57','#0d2029',2);
 const PL={
-brisk:{n:tr('Colonel Brisk'),s:5,f:tr('Left-handed. Travelling to Port Sable.'),a:face('#e8b48f',P('M-15-60Q-6-68 0-62 6-68 15-60 6-55 0-58-6-55-15-60Z','#f1f1ea'))+coat('#8a2b3a',C(-22,-20,4,'#dfb15f')+C(-22,-9,4,'#dfb15f')+L('M-32-28H-14','#dfb15f',4))+P('M-25-88Q-24-112 0-112T25-88Z','#3c4a2f')+R(-27,-91,54,7,'#0d2029',3)+C(0,-101,4,'#dfb15f')},
-orlova:{n:'Madame Orlova',s:2,f:tr('Wears spectacles. Right-handed. Travelling to Port Sable.'),a:C(0,-108,15,'#1b1b22')+P('M-28-62Q-32-104 0-104T28-62L20-66Q20-90 0-90T-20-66Z','#1b1b22')+face('#f3cdb0',P('M-6-58Q0-62 6-58 0-52-6-58Z','#c4273c'))+coat('#6a3f86',[0,1,2,3,4].map(i=>C(-14+i*7,-34+(i%4?5:0),3.2,'#fff')).join(''))+specs+C(-23,-62,3,'#dfb15f')+C(23,-62,3,'#dfb15f')},
-moss:{n:tr('Dr Moss'),s:7,f:tr('Wears spectacles. Left-handed. Travelling to Marrowby.'),a:P('M-26-58Q-32-100 0-101T26-58L18-80H-18Z','#e9e6dd')+face('#8d5a3c',P('M-20-64Q-18-38 0-36 18-38 20-64 10-54 0-56-10-54-20-64Z','#e9e6dd')+L('M-5-52H5','#0d2029',2))+coat('#e9efef',L('M-14-42Q-12-14 2-14T14-42','#35626d',3)+C(2,-12,5,'#6f98a0'))+specs},
-penny:{n:tr('Miss Pennywhistle'),s:4,f:tr('Wears spectacles. Left-handed. Travelling to Port Sable.'),a:P('M-30-48Q-36-102 0-102T30-48Q20-52 20-76H-20Q-20-52-30-48Z','#d9652c')+face('#f6d3b8',smile+C(-15,-64,1.4,'#c98')+C(15,-64,1.4,'#c98'))+P('M-30-94Q-26-116 6-112 30-108 26-92 0-100-30-94Z','#1f6f78')+C(4,-114,4,'#1f6f78')+coat('#3f8f86',C(-24,-16,5,'#f2b04a')+C(-14,-8,4,'#ff6b57')+C(22,-14,4,'#f6ead2'))+specs},
-quill:{n:'Baron Quill',s:6,f:tr('Left-handed. Travelling to Marrowby.'),a:face('#eec3a2',L('M-13-60Q-5-64 0-60 5-64 13-60','#1b1b22',3))+P('M-23-78Q-24-90-20-94H20Q24-90 23-78L18-88H-18Z','#1b1b22')+coat('#1d2630',P('M-8-38L0-32 8-38 8-26 0-31-8-26Z','#c4273c')+P('M-30-24h12l-3 10h-6z','#f6ead2'))+R(-18,-128,36,34,'#1b1b22',2)+R(-18,-104,36,6,'#c4273c')+R(-30,-96,60,6,'#1b1b22',3)},
-tock:{n:tr('Mr Tock'),s:3,f:tr('Wears spectacles. Right-handed. Travelling to Marrowby.'),a:P('M-25-60Q-32-76-24-86L-20-62ZM25-60Q32-76 24-86L20-62Z','#7b6a5a')+face('#d99f78',smile+L('M-10-92Q-2-97 6-94','#fff',3,'opacity=".5"'))+coat('#5c7d3a',L('M-20-14Q-6-4 8-14','#dfb15f',2.5)+C(12,-14,7,'#dfb15f')+C(12,-14,4.5,'#f6ead2'))+specs}};
+brisk:{n:tr('Colonel Brisk'),s:5,f:tr('I cannot wait to stroll along the beach. But every pair of scissors on this train is made for the wrong hand!'),a:face('#e8b48f',P('M-15-60Q-6-68 0-62 6-68 15-60 6-55 0-58-6-55-15-60Z','#f1f1ea'))+coat('#8a2b3a',C(-22,-20,4,'#dfb15f')+C(-22,-9,4,'#dfb15f')+L('M-32-28H-14','#dfb15f',4))+P('M-25-88Q-24-112 0-112T25-88Z','#3c4a2f')+R(-27,-91,54,7,'#0d2029',3)+C(0,-101,4,'#dfb15f')},
+orlova:{n:'Madame Orlova',s:2,f:tr('Tomorrow I sing with a view of the waves. No autographs tonight, my right hand still hurts from all the signing.'),a:C(0,-108,15,'#1b1b22')+P('M-28-62Q-32-104 0-104T28-62L20-66Q20-90 0-90T-20-66Z','#1b1b22')+face('#f3cdb0',P('M-6-58Q0-62 6-58 0-52-6-58Z','#c4273c'))+coat('#6a3f86',[0,1,2,3,4].map(i=>C(-14+i*7,-34+(i%4?5:0),3.2,'#fff')).join(''))+specs+C(-23,-62,3,'#dfb15f')+C(23,-62,3,'#dfb15f')},
+moss:{n:tr('Dr Moss'),s:7,f:tr('The mountain air will do me good. Nobody can read my prescriptions, my hand always smudges the fresh ink.'),a:P('M-26-58Q-32-100 0-101T26-58L18-80H-18Z','#e9e6dd')+face('#8d5a3c',P('M-20-64Q-18-38 0-36 18-38 20-64 10-54 0-56-10-54-20-64Z','#e9e6dd')+L('M-5-52H5','#0d2029',2))+coat('#e9efef',L('M-14-42Q-12-14 2-14T14-42','#35626d',3)+C(2,-12,5,'#6f98a0'))+specs},
+penny:{n:tr('Miss Pennywhistle'),s:4,f:tr('At last I can paint sailing boats! Please do not bump my left arm, or the brush will slip.'),a:P('M-30-48Q-36-102 0-102T30-48Q20-52 20-76H-20Q-20-52-30-48Z','#d9652c')+face('#f6d3b8',smile+C(-15,-64,1.4,'#c98')+C(15,-64,1.4,'#c98'))+P('M-30-94Q-26-116 6-112 30-108 26-92 0-100-30-94Z','#1f6f78')+C(4,-114,4,'#1f6f78')+coat('#3f8f86',C(-24,-16,5,'#f2b04a')+C(-14,-8,4,'#ff6b57')+C(22,-14,4,'#f6ead2'))+specs},
+quill:{n:'Baron Quill',s:6,f:tr('Nobody will find me in my cabin up at the glacier. At cards I sit on the far left, or my elbow gets in the way.'),a:face('#eec3a2',L('M-13-60Q-5-64 0-60 5-64 13-60','#1b1b22',3))+P('M-23-78Q-24-90-20-94H20Q24-90 23-78L18-88H-18Z','#1b1b22')+coat('#1d2630',P('M-8-38L0-32 8-38 8-26 0-31-8-26Z','#c4273c')+P('M-30-24h12l-3 10h-6z','#f6ead2'))+R(-18,-128,36,34,'#1b1b22',2)+R(-18,-104,36,6,'#c4273c')+R(-30,-96,60,6,'#1b1b22',3)},
+tock:{n:tr('Mr Tock'),s:3,f:tr('I am going to repair the clock tower below the summit. Magnifier in the left hand, screwdriver in the right, that is how it is done.'),a:P('M-25-60Q-32-76-24-86L-20-62ZM25-60Q32-76 24-86L20-62Z','#7b6a5a')+face('#d99f78',smile+L('M-10-92Q-2-97 6-94','#fff',3,'opacity=".5"'))+coat('#5c7d3a',L('M-20-14Q-6-4 8-14','#dfb15f',2.5)+C(12,-14,7,'#dfb15f')+C(12,-14,4.5,'#f6ead2'))+specs}};
 const plant=(id,x,y,s=1,e='')=>G(x,y,s,PL[id].a,e);
 // passers-by for the photograph: hat shape s, colour c
 const GC=['#ff6b57','#46b98a','#f2b04a'],GN=['red','green','yellow'],GS=['top hat','bowler','beret'];
@@ -641,7 +641,7 @@ const house=(at={},live)=>{let o=R(0,0,900,740,'url(#gWood)')+[...Array(10)].map
  return o};
 const LOCKP=['quill','penny','brisk','orlova'],CODE2=LOCKP.map(p=>PL[p].s).join('');
 const NODES=[0,1,2,3,4,5,6].map(i=>{const a=-Math.PI/2+i*Math.PI*2/7;return[Math.round(230*Math.cos(a)),Math.round(230*Math.sin(a))]});
-const CLUES=[['radio',tr('From the wireless: the thief was wearing spectacles.')],['wall',tr('The glove from the trunk is for the left hand, stained with ink. The thief writes with the left.')],['tears',tr('The diamond was wrapped in a ticket to Port Sable. That is where the thief is going.')]];
+const CLUES=[['radio',tr('From the wireless: the thief was wearing spectacles. ')],['wall',tr('From the wardrobe trunk: a single left glove, its fingers stained with ink.')],['tears',tr('From the safe: a ticket to Port Sable, the harbour at the end of the line.')]];
 
 /* ---------- puzzle helpers ---------- */
 const fb=t=>{$('fb').textContent=t||''};
@@ -668,7 +668,7 @@ function lockUI(el,n,heads,cb){const v=keep(panelId,Array(n).fill(0));el.insertA
 
 /* ---------- puzzles ---------- */
 const LABEL=w=>svg('0 0 260 90',P('M30 6H254V84H30L4 45Z','#f0d3a0')+C(30,45,7,'#153c47')+['crown','umb','dia'].map((k,i)=>G(82+i*62,45,1.3,IC[k]('#8a2a45'))).join(''),`style="width:${w}px" role="img" aria-label="${tr('Label: crown, umbrella, diamond')}"`);
-const lineup=btn=>`<div class="suspects">${GUEST.map(g=>`<${btn?'button':'div'} class="pl" data-g="${g}">${svg('-50 -134 100 134',PL[g].a)}<b>${PL[g].n}</b><br>${PL[g].f.replace(tr('Wears spectacles. '),'')}</${btn?'button':'div'}>`).join('')}</div>`;
+const lineup=(btn,on)=>`<div class="suspects">${GUEST.map(g=>`<${btn?'button':'div'} class="pl" data-g="${g}" ${btn?`aria-pressed="${on==g}"`:''}>${svg('-50 -134 100 134',PL[g].a)}<span><b>${PL[g].n}</b><br>${PL[g].f}</span></${btn?'button':'div'}>`).join('')}</div>`;
 const PZ={
 tickets:{t:tr('Seven punched tickets'),i:tr('Put three tickets on top of each other on the number plate. You can only read a number where all three have a hole in the same place. But which three?'),
  h:[tr('The label on your briefcase shows three stamps. The tickets have the same kind of stamps.'),tr('You need the crown, the umbrella and the diamond. Tap those three tickets.'),tr('Crown, umbrella and diamond show a red 8, a yellow 7, a blue 1 and a white 3. The colours on the briefcase lock show where they go.')],
@@ -843,10 +843,11 @@ tears:{t:tr('The safe on the scales'),i:tr('This safe has no key and no numbers,
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;
    if(b.id=='setv'){if(!sum())return nope(tr('The bags are still empty.'));const k=(sum()==18)+(n[1]==n[0]+2)+(n[2]==2*n[1]);if(k==3)win('tears',tr('The safe swings open. There it is, the Moonfall diamond, wrapped in a ticket to Port Sable! Now you know enough to name the thief.'),['dia','stub'],4200);else nope(k?(EN?`The safe does not budge. Only ${k} of its 3 rules ${k==1?'is':'are'} kept.`:`Der Tresor rührt sich nicht. Nur ${k} seiner 3 Regeln ${k==1?'ist':'sind'} erfüllt.`):tr('The safe does not budge. None of its rules is kept.'));return}
    const i=+(b.dataset.p??b.dataset.m),o=n[i];n[i]=Math.max(0,Math.min(10,o+(b.dataset.p?1:-1)));if(o==n[i])return;fb('');note(b.dataset.p?620+n[i]*60:400,.14,0,'sine',.09);paint()}}},
-accuse:{t:tr('Who stole the diamond?'),i:tr('All six suspects are sitting in front of you. Your case file holds three pieces of evidence. Only one person fits all of them.'),
- h:[tr('Go through the evidence one by one and rule people out. You can look at the faces as well.'),tr('The thief wears spectacles. That rules out the Colonel and the Baron. The glove rules out everybody who is right-handed.'),tr('Dr Moss is going to Marrowby. Only Miss Pennywhistle wears spectacles, is left-handed and travels to Port Sable.')],
- r(el){el.innerHTML=`<div class="mid"><div class="sheet" style="width:100%">${CLUES.map(c=>c[1]).join('<br>')}</div>${lineup(1)}</div>`;
-  el.onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;if(b.dataset.g=='penny')win('accuse',tr('Miss Pennywhistle drops her brushes. "And I would have painted it so beautifully," she sighs. The case is closed!'),[],4600);else nope(PL[b.dataset.g].n+tr(' has an answer for everything. One piece of evidence does not fit. Look again.'))}}},
+accuse:{t:tr('Who stole the diamond?'),i:tr('All six claim they were fast asleep. Listen closely to what they give away in passing. All three pieces of evidence fit only one person. Careful: a wrong accusation costs you two minutes.'),
+ h:[tr('Every statement gives away two things: where somebody is going, and which hand they use. For the third piece of evidence you only need your eyes.'),tr('Port Sable is a harbour. Whoever talks about mountains is going somewhere else. Then look at who wears spectacles.'),tr('After the sea and the spectacles, only Madame Orlova and Miss Pennywhistle are left. Madame Orlova writes with her right hand, so it was Miss Pennywhistle.')],
+ r(el){let pick=null;const d=()=>{el.innerHTML=`<div class="mid"><div class="sheet" style="width:100%">${CLUES.map(c=>c[1]).join('<br>')}</div>${lineup(1,pick)}<button class="btn" id="charge" ${pick?'':'disabled'}>${pick?PL[pick].n+': ':''}${tr('Accuse')}</button></div>`};d();
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.g){pick=pick==b.dataset.g?null:b.dataset.g;sfx.click();fb('');d();return el.querySelector(`[data-g="${b.dataset.g}"]`).focus({preventScroll:true})}
+   if(b.id!='charge'||!pick)return;if(pick=='penny')win('accuse',tr('Miss Pennywhistle drops her brushes. "And I would have painted it so beautifully," she sighs. The case is closed!'),[],4600);else{S.t+=120;$('clock').textContent=tstr(S.t);save();nope(PL[pick].n+tr(' is outraged, and rightly so. That has cost you two minutes. Go through the evidence again.'));pick=null;d()}}}},
 file:{t:tr('Case file'),i:tr('Everything you know about the Moonfall diamond.'),h:[],
  r(el){const c=CLUES.filter(c=>has(c[0]));el.innerHTML=`<div class="mid"><div class="sheet" style="width:100%"><b>${EN?'Evidence, '+c.length+' of 3':'Beweise, '+c.length+' von 3'}</b><br>${c.map(x=>x[1]).join('<br>')||tr('Nothing yet.')}</div>${has('plants')?lineup():'<p>'+tr('You have not met the other passengers yet.')+'</p>'}</div>`}}
 };
