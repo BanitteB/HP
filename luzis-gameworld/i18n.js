@@ -1,0 +1,76 @@
+// Language switch. English text is the key; {} (or {1}, {2} to reorder) marks an inserted value.
+{
+const DE={
+"Luzi’s Gameworld":"Luzis Gameworld","The Luzi Express":"Der Luzi-Express","Escape room: who stole the diamond?":"Escape Room: Wer hat den Diamanten gestohlen?","Nine games, one Luzi.<br>Happy 30th birthday, Luzi!":"Neun Spiele, eine Luzi.<br>Happy 30th birthday, Luzi!",
+"All games":"Alle Spiele",
+// luziBoo card game
+"Be the first to empty your stock pile. Luzi is wild and can be any number.":"Leere deinen Stapel als Erste oder Erster. Luzi ist der Joker und kann jede Zahl sein.",
+"Luzi’s cousins to play against":"Gegen so viele Cousinen von Luzi","Cards in each stock pile":"Karten pro Stapel","{} quick":"{} kurz","{} long":"{} lang",
+"Deal the cards":"Karten austeilen","Continue game":"Weiterspielen","How to play":"Anleitung","Your wins: {}":"Deine Siege: {}",
+"Ask Luzi":"Luzi fragen","Rules":"Regeln","Menu":"Menü","Got it":"Alles klar","Play again":"Nochmals spielen",
+"<strong>Goal:</strong> empty your stock pile before the others do.":"<strong>Ziel:</strong> Leere deinen Stapel vor den anderen.",
+"You start each turn with five cards in hand.":"Du beginnst jeden Zug mit fünf Handkarten.",
+"Build the four shared piles upwards from 1 to 12. A full pile vanishes.":"Baut die vier gemeinsamen Stapel von 1 bis 12 auf. Ein voller Stapel verschwindet.",
+"You can play the top of your stock, a hand card, or the top of one of your discard piles.":"Spielen darfst du die oberste Karte deines Stapels, eine Handkarte oder die oberste Karte einer deiner Ablagen.",
+"<strong>Luzi</strong> is wild and stands in for any number.":"<strong>Luzi</strong> ist der Joker und ersetzt jede Zahl.",
+"Played your whole hand? You draw five more and carry on.":"Alle Handkarten gespielt? Dann ziehst du fünf neue und spielst weiter.",
+"If nobody can build for three rounds, or the cards run out, the shared piles start again from 1.":"Kann drei Runden lang niemand anlegen oder gehen die Karten aus, beginnen die gemeinsamen Stapel wieder bei 1.",
+"To end your turn, put one hand card on one of your four discard piles.":"Um den Zug zu beenden, legst du eine Handkarte auf eine deiner vier Ablagen.",
+"Tap a card, then tap a glowing pile.":"Tippe eine Karte an und dann einen leuchtenden Stapel.",
+"{} left":"noch {}","needs {}":"braucht {}","draw pile":"Nachzug","end turn":"ablegen","discard":"Ablage",
+"Stock card {}":"Stapelkarte {}","none":"keine","empty":"leer","Shared pile {}, needs {}":"Gemeinsamer Stapel {}, braucht {}","Your stock card {}, {} left":"Deine Stapelkarte {}, noch {}","Your discard pile {}, {}":"Deine Ablage {}, {}",", discard here to end turn":", hier ablegen und Zug beenden","Hand card {}":"Handkarte {}","Discard piles":"Ablagen",
+"Luzi as {}":"Luzi als {}","{} discarded {}.":"{} legt {} ab.","You discarded {}.":"Du legst {} ab.","{} played {}.":"{} spielt {}.","You played {}.":"Du spielst {}.","{} played {} from the stock.":"{} spielt {} vom Stapel.","You played {} from the stock.":"Du spielst {} vom Stapel.",
+"The pile is full and vanishes!":"Der Stapel ist voll und verschwindet!","Nobody could go on, so Luzi starts the shared piles again.":"Niemand kam weiter, darum beginnt Luzi die gemeinsamen Stapel neu.",
+"Five new cards.":"Fünf neue Karten.","Five new cards for you!":"Fünf neue Karten für dich!","Your turn!":"Du bist dran!","Your turn. Tap a card.":"Du bist dran. Tippe eine Karte an.",
+"You won!":"Du hast gewonnen!","{} won":"{} hat gewonnen","Your stock pile is empty. Luzi is impressed.":"Dein Stapel ist leer. Luzi ist beeindruckt.","Cards left in your stock: {}":"Karten, die noch in deinem Stapel waren: {}",
+"Tap one of your cards first.":"Tippe zuerst eine deiner Karten an.","That pile needs a {} or a Luzi.":"Dieser Stapel braucht eine {} oder eine Luzi.","Pick a hand card first, then tap here to discard it and end your turn.":"Wähle zuerst eine Handkarte und tippe dann hier, um sie abzulegen und den Zug zu beenden.",
+"Tap a glowing pile, or a discard pile to end your turn.":"Tippe einen leuchtenden Stapel an, oder eine Ablage, um den Zug zu beenden.","Tap a glowing pile.":"Tippe einen leuchtenden Stapel an.","No pile fits. You can discard it to end your turn.":"Kein Stapel passt. Du kannst sie ablegen und den Zug beenden.","No pile fits this card yet.":"Für diese Karte passt noch kein Stapel.",
+"Luzi says: try your {} on shared pile {}.":"Luzi sagt: Leg {} auf den gemeinsamen Stapel {}.","Luzi says: nothing useful to play. Discard the {} on discard pile {}.":"Luzi sagt: Nichts Sinnvolles zu spielen. Leg {} auf Ablage {}.","{} is thinking.":"{} überlegt.",
+// tiles and set-up
+"Stack 1 to 12 against ghosts":"Stapeln von 1 bis 12 gegen Gespenster","1 player":"Allein",
+"The Impostor Luzi":"Die falsche Luzi","One Luzi doesn’t know the word":"Eine Luzi kennt das Wort nicht","1 or more":"Ab 1 Person","{}+ players":"Ab {} Personen","2 teams":"2 Teams",
+"How well do you know Luzi?":"Wie gut kennst du Luzi?","One of you is Luzi, the rest guess":"Jemand ist Luzi, die anderen raten",
+"Luzi Charades":"Luzi-Scharade","Act or explain against the clock":"Vorspielen oder erklären, auf Zeit",
+"Most Luzily to…":"Wer ist am luzigsten?","Who’s most likely to do it?":"Wer würde das am ehesten tun?",
+"Fact or Luzi?":"Fakt oder Luzi?","True, or did Luzi make it up?":"Stimmt es, oder flunkert Luzi?",
+"The WereLuzis":"Die Werluzis","Who turns into a WereLuzi at night?":"Wer wird nachts zur Werluzi?",
+"Detective Luzi":"Detektivin Luzi","Dark riddles: how did it happen?":"Düstere Rätsel: Wie ist es passiert?",
+"Who is playing?":"Wer spielt mit?","Add a player":"Person hinzufügen","Remove":"Entfernen","Remove player {}":"Person {} entfernen","Name of player {}":"Name von Person {}","Let’s play":"Los geht’s",
+"Impostors":"Falsche Luzis","Turns as Luzi":"Wie oft ist jede Person Luzi?","How":"Wie","Act it out":"Vorspielen","Explain it":"Erklären","Seconds":"Sekunden","Rounds":"Runden","Questions":"Fragen","Questions each":"Fragen pro Person",
+"Everyone secretly sees the same word, except the impostor Luzi. Take turns saying one word that fits. Then vote: who is only pretending?":"Alle sehen heimlich dasselbe Wort, nur die falsche Luzi nicht. Sagt reihum ein Wort, das dazu passt. Dann stimmt ihr ab: Wer tut nur so?",
+"Each round one player is “the Luzi” and secretly writes an answer. The others say their guess out loud. A right guess scores a point.":"In jeder Runde ist jemand «die Luzi» und schreibt heimlich eine Antwort auf. Die anderen sagen laut ihren Tipp. Wer richtig liegt, bekommt einen Punkt.",
+"Split into Team Lu and Team Zi. One player holds the phone and acts out or explains the words, the team guesses. A Luzi bonus is worth two points.":"Teilt euch in Team Lu und Team Zi auf. Eine Person hält das Handy und spielt oder erklärt die Wörter, das Team rät. Ein Luzi-Bonus zählt zwei Punkte.",
+"Read the sentence out. On three, everybody points at someone. Tap whoever got the most fingers. At the end one of you is crowned the biggest Luzi.":"Lest die Frage vor. Auf drei zeigen alle auf jemanden. Tippt an, wer am meisten Finger bekommt. Am Schluss wird die grösste Luzi gekrönt.",
+"Read the sentence out. Is it a real fact, or a fib from Luzi? Take turns; every right answer scores a point.":"Lest den Satz vor. Ist es ein echter Fakt oder flunkert Luzi? Ihr seid reihum dran, jede richtige Antwort gibt einen Punkt.",
+"Everyone gets a secret role. At night the phone goes round and every player taps something, so nobody can tell who is who. By day you discuss and vote someone out. No narrator needed.":"Alle bekommen eine geheime Rolle. Nachts geht das Handy reihum und alle tippen etwas an, damit niemand merkt, wer wer ist. Am Tag diskutiert ihr und wählt jemanden hinaus. Es braucht keine Spielleitung.",
+"One player is Detective Luzi, reads the case aloud and knows the solution. The others ask questions that Luzi may only answer with yes, no or doesn’t matter, until they know what happened.":"Eine Person ist Detektivin Luzi, liest den Fall vor und kennt die Lösung. Die anderen stellen Fragen, die Luzi nur mit Ja, Nein oder Unwichtig beantwortet, bis sie wissen, was passiert ist.",
+// shared by the party games
+"Pass the phone to":"Gebt das Handy an","I have the phone":"Ich habe das Handy","Hide it":"Verstecken","{}, only you may look.":"{}, nur du darfst schauen.",
+"Show my word":"Mein Wort zeigen","You are the impostor Luzi":"Du bist die falsche Luzi","Your only clue: {}. Blend in.":"Dein einziger Hinweis: {}. Fall nicht auf.","Category: {}":"Kategorie: {}","{} starts":"{} beginnt",
+"Go round twice. Each player says one word that fits, without giving it away. Then everybody points at their impostor Luzi.":"Macht zwei Runden. Alle sagen ein Wort, das passt, ohne zu viel zu verraten. Dann zeigen alle auf ihre falsche Luzi.",
+"We voted. Show the truth":"Abgestimmt. Wahrheit zeigen","The impostor Luzi was":"Die falsche Luzi war","The impostor Luzis were":"Die falschen Luzis waren",
+"The word was <strong>{}</strong>. If you caught the impostor, they get one last guess at the word. A right guess still wins.":"Das Wort war <strong>{}</strong>. Habt ihr die falsche Luzi erwischt, darf sie das Wort noch einmal raten. Liegt sie richtig, gewinnt sie trotzdem.","Next round":"Nächste Runde",
+"I am Luzi now":"Ich bin jetzt Luzi","{}, you are Luzi. Answer secretly.":"{}, du bist Luzi. Antworte heimlich.","Your answer":"Deine Antwort","Lock it in":"Antwort speichern","Another question":"Andere Frage","Read it out. Everyone but {} guesses.":"Lest die Frage vor. Alle ausser {} raten.","Show Luzi’s answer":"Luzis Antwort zeigen","Luzi ({}) says":"Luzi ({}) sagt","Who got it right?":"Wer lag richtig?","Next Luzi":"Nächste Luzi","Knows Luzi best":"Kennt Luzi am besten",
+"Round {} of {}":"Runde {} von {}","{}, get ready":"{}, macht euch bereit","Act without speaking or making sounds.":"Spielt vor, ohne zu reden oder Geräusche zu machen.","Explain without saying any part of the word.":"Erklärt, ohne einen Teil des Wortes zu sagen.","Only the player with the phone may look.":"Nur wer das Handy hält, darf schauen.","Start {} seconds":"{} Sekunden starten","{}: {} points":"{}: Punkte {}","Luzi bonus! Be a ghost called Luzi":"Luzi-Bonus! Sei ein Gespenst namens Luzi","Skip":"Weiter","Guessed":"Erraten","Time’s up, {}!":"Zeit um, {}!","Points: {}":"Punkte: {}","No words this time. Luzi feels for you.":"Diesmal kein Wort. Luzi fühlt mit euch.","See who won":"Wer hat gewonnen?","Next team":"Nächstes Team","It’s a draw between":"Unentschieden zwischen","The winner is":"Gewonnen hat",
+"Question {} of {}. Who is most Luzily to":"Frage {} von {}. Wer würde am ehesten","One, two, three, point! Who got the most fingers?":"Eins, zwei, drei, zeigen! Wer hat am meisten Finger?","Tie, nobody gets it":"Gleichstand, niemand","The biggest Luzi of all is":"Die grösste Luzi von allen ist",
+"{}, what do you think?":"{}, was denkst du?","Fact":"Fakt","Luzi fib":"Luzi flunkert","Right, {}!":"Richtig, {}!","Wrong, {}!":"Falsch, {}!","It’s a fact":"Das ist ein Fakt","Luzi made it up":"Luzi hat geflunkert","Next":"Weiter","Can’t be fooled by Luzi":"Fällt nicht auf Luzi herein",
+"WereLuzi":"Werluzi","You hunt at night. By day, look innocent.":"Nachts jagst du. Tags tust du unschuldig.","Luzi the Seer":"Seherin Luzi","Each night you may look at one player’s true face.":"Jede Nacht darfst du das wahre Gesicht einer Person sehen.","Doctor Luzi":"Doktor Luzi","Each night you protect one player.":"Jede Nacht beschützt du eine Person.","Villager":"Dorfmitglied","Find the WereLuzis and vote them out.":"Finde die Werluzis und wähle sie hinaus.",
+"Show my role":"Meine Rolle zeigen","{}, only you may look. You are":"{}, nur du darfst schauen. Du bist","Your pack: {}.":"Dein Rudel: {}.","Night {}. Nobody talks.":"Nacht {}. Niemand spricht.","{} is a WereLuzi!":"{} ist eine Werluzi!","{} is not a WereLuzi":"{} ist keine Werluzi","Done":"Erledigt","Keep a straight face.":"Lass dir nichts anmerken.",
+"Whom do the WereLuzis haunt tonight?":"Wen suchen die Werluzis heute Nacht heim?","Your pack chose {}. Your choice counts.":"Dein Rudel hat {} gewählt. Deine Wahl zählt.","Whose true face do you want to see?":"Wessen wahres Gesicht willst du sehen?","Whom do you protect tonight?":"Wen beschützt du heute Nacht?","Not {} again.":"Nicht nochmals {}.","Whom do you suspect? This is only for you, it changes nothing.":"Wen verdächtigst du? Das ist nur für dich und ändert nichts.","{}, only you may look. You are: {}":"{}, nur du darfst schauen. Du bist: {}",
+"Good morning, Luzi village":"Guten Morgen, Luzi-Dorf","Everyone survived the night":"Alle haben die Nacht überlebt","{} was haunted":"{} wurde heimgesucht","Doctor Luzi may have had a hand in that.":"Vielleicht hat Doktor Luzi geholfen.","{} was: {}. They are out and stay silent.":"{} war: {}. Diese Person ist draussen und schweigt.","Discuss: who is a WereLuzi? Then vote.":"Diskutiert: Wer ist eine Werluzi? Dann stimmt ihr ab.","We are ready to vote":"Wir stimmen ab","Who got the most votes?":"Wer hat am meisten Stimmen?","Tie, nobody goes":"Gleichstand, niemand geht","The village sent away":"Das Dorf hat weggeschickt","{} was: {}.":"{} war: {}.","Night falls":"Es wird Nacht","The WereLuzis win":"Die Werluzis gewinnen","The village wins":"Das Dorf gewinnt","New roles":"Neue Rollen",
+"Pick a case":"Wählt einen Fall","solved":"gelöst","Read this aloud":"Lies das laut vor","Questions asked:":"Gestellte Fragen:","Count a question":"Frage zählen","Show hint":"Hinweis zeigen","Hide hint":"Hinweis verstecken","Hide solution":"Lösung verstecken","Solution, only for Detective Luzi":"Lösung, nur für Detektivin Luzi","Case solved":"Fall gelöst",
+"Luzi sees everything.":"Luzi sieht alles.","No cheating. Luzi would know.":"Nicht schummeln. Luzi merkt es.","Luzi would have picked the same.":"Luzi hätte dasselbe gewählt.","Luzi is on your side. Maybe.":"Luzi ist auf deiner Seite. Vielleicht.","Boo! Only me, Luzi.":"Buh! Nur ich, Luzi.","Luzi is very proud of you.":"Luzi ist sehr stolz auf dich.","Luzi needs a snack break.":"Luzi braucht eine Snackpause.","Luzi never lies. Well, rarely.":"Luzi lügt nie. Also, selten.","Go, team Luzi!":"Hopp, Team Luzi!","Luzi is getting nervous.":"Luzi wird nervös.","Everyone is a little bit Luzi.":"Ein bisschen Luzi steckt in allen.","Luzi smells drama.":"Luzi riecht Drama."
+};
+let lang;try{lang=localStorage.getItem('luzi-lang')}catch{}
+if(lang!=='de'&&lang!=='en')lang=/^de/i.test(navigator.language)?'de':'en';
+const miss=new Set();
+// use as _`text ${value}` or _('text')
+window._=(s,...v)=>{
+  const k=Array.isArray(s)?s.join('{}'):s;let o=k;
+  if(lang==='de'){if(k in DE)o=DE[k];else miss.add(k)}
+  let i=0;return o.replace(/\{(\d?)\}/g,(m,d)=>String(v[d?d-1:i++]??''));
+};
+const fixed=()=>{document.documentElement.lang=lang;document.querySelectorAll('[data-t]').forEach(e=>{e.dataset.en??=e.innerHTML;e.innerHTML=_(e.dataset.en)});
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang))};
+window.luziLang={get:()=>lang,miss,on:[],fixed,set(l){lang=l;try{localStorage.setItem('luzi-lang',l)}catch{}fixed();this.on.forEach(f=>f())}};
+}

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Luzis Gameworld</title>
+<meta name="claude:search" content="Luzis Gameworld is a collection of nine party, card and puzzle games hosted by a ghost called Luzi, played on one phone that is passed round, in German or English. It has luziBoo, a stacking card game against computer ghosts, a find-the-impostor word game, how well do you know each other, charades with a timer, who is most likely to, fact or fib, a werewolf game without a narrator, dark yes-or-no murder riddles, and a detective escape room on a night train. Colourful tiles with costumed ghosts on a dark berry background.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Neun Spiele, eine Luzi: Karten, Partyspiele und ein Krimi im Nachtzug. Nine games, one Luzi.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#4b1a3a">
+<meta property="og:title" content="Luzis Gameworld">
+<meta property="og:description" content="Neun Spiele, eine Luzi. Happy 30th birthday, Luzi!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://banitteb.github.io/HP/luzis-gameworld/">
+<meta property="og:image" content="https://banitteb.github.io/HP/luzis-gameworld/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#4b1a3a;--deep:#34102a;--lift:#6a2a52;--ink:#fff3e6;--dim:#e6bfd0;--coral:#ff8069;--aqua:#4cc3c9;--butter:#ffd36e;--w:min(16.4vw,88px,11.2vh)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.4 Grandstander,"Trebuchet MS",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:9px}
+[hidden]{display:none!important}
+.btn{min-height:44px;padding:4px 18px;border-radius:22px;background:var(--lift)}
+.go{background:var(--coral);color:#34102a;font-weight:800}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#home{max-width:1000px;margin:auto;padding:26px 16px 40px}
+.lang{display:flex;gap:8px;justify-content:center;margin:0 0 20px}.lang .btn[aria-pressed=true]{background:var(--butter);color:#34102a}
+#home h1{font-weight:800;font-size:clamp(34px,10vw,68px);line-height:1;margin:0;text-align:center}
+#home>p{text-align:center;margin:8px auto 14px;color:var(--dim)}
+#tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+.tile{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:12px;text-align:left;border-radius:22px;padding:10px 14px 0 10px;overflow:hidden;transition:transform .15s}
+.tile:active{transform:scale(.98)}
+.tile .lz{width:92px;height:auto;display:block;margin-bottom:-10px}
+.tile span{padding-bottom:10px}
+.tile b{display:block;font-weight:800;font-size:22px;line-height:1.1}
+.tile em{display:block;font-style:normal;font-size:15px;line-height:1.25;margin:4px 0}
+.tile small{font-size:14px;font-weight:800}
+</style>
+<main id="home">
+<h1 data-t>Luzi’s Gameworld</h1>
+<p data-t>Nine games, one Luzi.<br>Happy 30th birthday, Luzi!</p>
+<div class="lang" role="group" aria-label="Sprache / Language"><button class="btn" id="langDe" data-lang="de">Deutsch</button><button class="btn" id="langEn" data-lang="en">English</button></div>
+<div id="tiles"></div>
+</main>
+
+<style>
+#party{min-height:100%;display:flex;flex-direction:column}
+#party header{width:100%}#party header .btn{white-space:nowrap;flex:none}
+#peek{margin:auto auto 0;display:flex;align-items:center;gap:10px;height:170px;overflow:hidden;padding:0 16px}
+#peek .lz{width:150px;height:auto;flex:none;align-self:flex-start}
+#peek p{margin:0;background:#fff3e6;color:#34102a;border-radius:18px 18px 18px 4px;padding:10px 14px;max-width:180px;line-height:1.25}
+#peek:empty{display:none}
+#party header{max-width:620px;margin:0 auto;padding:10px 12px}
+#party header b{font-size:20px;line-height:1.1;margin:0;order:2}
+#stage{width:100%;max-width:560px;margin:0 auto;padding:12px 18px 48px;display:grid;gap:14px;justify-items:center;text-align:center}
+#stage p{margin:0;max-width:40ch;font-size:17px}
+#stage h2{margin:0;font-weight:800;font-size:26px;line-height:1.15}
+#stage h2.big{font-size:clamp(32px,9.5vw,48px);line-height:1.08;padding:20px 0;overflow-wrap:break-word;max-width:100%}
+#stage .lz{width:150px;height:auto}
+#party .btn{background:#34102a2b;color:inherit;min-height:48px}
+#party .go{background:#34102a;color:#fff3e6;padding:6px 28px}
+#party .picked,#party .seg input:checked+span{background:#fff3e6;color:#34102a}
+#party .seg span{background:#34102a2b}
+#party :focus-visible{outline-color:currentColor}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+.names .btn{border-radius:16px;overflow-wrap:anywhere;line-height:1.15}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+#people{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:8px}
+#people li{display:flex;gap:8px}
+#stage input:not([type=radio]){font:inherit;font-size:17px;width:100%;min-height:48px;border:0;border-radius:14px;padding:4px 14px;background:#fff3e6;color:#34102a}
+#stage input::placeholder{color:#8a6478}
+.clock{font-size:64px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.board,.roles{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:8px}
+.board li{display:grid;grid-template-columns:32% 1fr 32px;gap:10px;align-items:center;text-align:left;overflow-wrap:anywhere}
+.board i{height:16px;border-radius:8px;background:#34102a2b;overflow:hidden}.board i b{display:block;height:100%;background:#34102a}
+.roles li{display:flex;justify-content:space-between;gap:12px}
+#stage .story{font-size:20px;line-height:1.4}
+#stage .note{background:#fff3e6;color:#34102a;border-radius:16px;padding:14px 16px}
+</style>
+<main id="party" hidden><header><button class="btn" id="phome" data-t>All games</button><b id="pname"></b></header><div id="stage"></div><div id="peek"></div></main>
+
+<style>
+#express{height:100%;display:flex;flex-direction:column;background:#0b1f27}
+#express header{padding:6px 12px}#express header b{font-size:18px;line-height:1.1;margin:0;order:2}#express .btn{background:#153c47}
+#eframe{flex:1;min-height:0}#eframe iframe{display:block;width:100%;height:100%;border:0}
+</style>
+<main id="express" hidden><header><button class="btn" id="ehome" data-t>All games</button><b id="ename"></b></header><div id="eframe"></div></main>
+
+
+<style>
+#start{min-height:100%;display:grid;align-content:center;justify-items:center;gap:18px;padding:20px 16px;text-align:center}
+#start h1{font-weight:800;font-size:clamp(52px,15vw,84px);line-height:1;margin:0}
+#start p{margin:0;max-width:34ch}
+#fan{width:min(92vw,440px);height:auto;display:block}
+fieldset{border:0;margin:0;padding:0}legend{margin:0 auto 6px;padding:0}
+.seg{display:flex;gap:8px;justify-content:center}
+.seg label{position:relative}
+.seg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;font-size:16px}
+.seg span{display:grid;place-items:center;min-height:44px;min-width:76px;padding:0 12px;border-radius:14px;background:var(--lift)}
+.seg input:checked+span{background:var(--butter);color:#34102a}
+.seg input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+</style>
+<main id="start" hidden>
+<svg id="fan" viewBox="0 0 300 172" role="img" aria-label="A fan of ghost cards"></svg>
+<h1>luziBoo</h1>
+<p data-t>Be the first to empty your stock pile. Luzi is wild and can be any number.</p>
+<fieldset><legend data-t>Luzi’s cousins to play against</legend><div class="seg" id="opps"></div></fieldset>
+<fieldset><legend data-t>Cards in each stock pile</legend><div class="seg" id="sizes"></div></fieldset>
+<div class="row"><button class="btn go" id="play" data-t>Deal the cards</button><button class="btn" id="resume" data-t hidden>Continue game</button><button class="btn rules" data-t>How to play</button><button class="btn" id="allGames" data-t>All games</button></div>
+<div id="wins"></div>
+</main>
+
+<style>
+#game{min-height:100%;display:flex;flex-direction:column;max-width:620px;margin:auto}
+header{display:flex;align-items:center;gap:8px;padding:6px 12px}
+header b{font-weight:800;font-size:24px;margin-right:auto}
+header .btn{padding:4px 11px;font-size:15px;white-space:nowrap}
+#ops{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;padding:2px 12px 8px}
+.op{background:var(--deep);border-radius:14px;padding:8px;border:2px solid transparent}
+.op.on{border-color:var(--butter)}
+.op h2{font-size:14px;margin:0 0 4px;line-height:1.2;display:flex;justify-content:space-between;gap:4px}
+.op div{display:flex;gap:6px;align-items:center}
+.op .card{width:38px;flex:none}
+.op ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,26px);gap:3px}
+#ops.one ul,#ops.two ul{grid-template-columns:repeat(4,26px)}
+.op li{height:24px;border-radius:6px;display:grid;place-items:center;font-size:15px;line-height:1;padding-top:2px;color:#34102a;background:var(--lift)}
+.table{background:var(--deep);padding:10px 0 12px;flex:1 0 auto;display:grid;align-content:center}
+.mine{padding:8px 0 14px}
+.five{display:grid;grid-template-columns:repeat(5,var(--w));justify-content:center;gap:min(2vw,12px)}
+.cap{font-size:13px;text-align:center;color:var(--dim);line-height:1.25;margin-top:3px;white-space:nowrap}
+.card{display:block;width:100%;height:auto;border-radius:12%/8.6%}
+.slot{display:block;width:100%;aspect-ratio:60/84;border:2px dashed #a8668c;border-radius:9px;color:var(--dim);font-size:22px}
+.slot,.spot{display:grid;place-items:center}
+.spot{display:block;width:100%;position:relative;border-radius:9px;transition:transform .15s}
+.sel{transform:translateY(-9px)}
+.sel .card{box-shadow:0 0 0 4px var(--ink)}
+.can{box-shadow:0 0 0 4px var(--butter);animation:pulse 1s infinite alternate}
+@keyframes pulse{to{box-shadow:0 0 0 7px var(--butter)}}
+.pile{padding-top:0;display:flex;flex-direction:column;justify-content:flex-end;height:calc(var(--w)*1.4 + 36px)}
+.under{height:18px;border-radius:7px 7px 0 0;font-size:14px;line-height:20px;text-align:left;padding-left:7px;color:#34102a}
+#say{min-height:46px;padding:6px 16px;text-align:center;display:grid;place-items:center;line-height:1.25}
+#hand{padding-top:12px}
+dialog{border:0;border-radius:20px;background:var(--ink);color:#34102a;max-width:min(92vw,460px);padding:22px}
+dialog::backdrop{background:#1d0717cc}
+dialog h2{margin:0 0 8px;font-size:28px;line-height:1.1;font-weight:800}
+dialog ul{padding-left:20px;margin:0 0 18px}dialog li{margin:6px 0}
+dialog .btn{color:var(--ink)}dialog .go{color:#34102a}
+#end{text-align:center}#end svg{width:120px;height:auto}
+</style>
+<main id="game" hidden>
+<header><b>luziBoo</b><button class="btn" id="hint" data-t>Ask Luzi</button><button class="btn rules" data-t>Rules</button><button class="btn" id="menu" data-t>Menu</button></header>
+<section id="ops" aria-label="Opponents"></section>
+<section class="table" aria-label="Shared piles"><div class="five" id="mid"></div></section>
+<div id="say" role="status"></div>
+<section class="mine" aria-label="Your cards"><div class="five" id="own"></div><div class="five" id="hand"></div></section>
+</main>
+
+<dialog id="help"><h2 data-t>How to play</h2><ul>
+<li data-t><strong>Goal:</strong> empty your stock pile before the others do.</li>
+<li data-t>You start each turn with five cards in hand.</li>
+<li data-t>Build the four shared piles upwards from 1 to 12. A full pile vanishes.</li>
+<li data-t>You can play the top of your stock, a hand card, or the top of one of your discard piles.</li>
+<li data-t><strong>Luzi</strong> is wild and stands in for any number.</li>
+<li data-t>Played your whole hand? You draw five more and carry on.</li>
+<li data-t>If nobody can build for three rounds, or the cards run out, the shared piles start again from 1.</li>
+<li data-t>To end your turn, put one hand card on one of your four discard piles.</li></ul>
+<p data-t>Tap a card, then tap a glowing pile.</p>
+<button class="btn go" id="closeHelp" data-t>Got it</button></dialog>
+<dialog id="end"><div id="endPic"></div><h2 id="endT"></h2><p id="endP"></p><div class="row"><button class="btn go" id="again" data-t>Play again</button><button class="btn" id="endMenu" data-t>Menu</button></div></dialog>
+
+<script src="i18n.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),NAMES=['You','Luza','Luzo','Luzette'],KEY='luziboo-game',W='luziboo-wins';
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const col=n=>n===0?'#f7a8c9':n<5?'#ff8069':n<9?'#4cc3c9':'#ffd36e';
+const BODY='M9 75V36a21 21 0 0 1 42 0v39l-7-6-7 6-7-6-7 6-7-6z';
+
+// ---------- card art: 0 is a Luzi (wild); "as" is the number it stands for ----------
+function art(n,as){
+  const wild=n===0,num=wild?as:n,face=wild?2:n<5?0:n<9?1:2;
+  const mouth=['<path d="M25 41q5 5 10 0" fill="none" stroke="#34102a" stroke-width="2.4" stroke-linecap="round"/>','<ellipse cx="30" cy="42" rx="2.6" ry="3"/>','<path d="M23 39h14q-1 8-7 8t-7-8z"/>'][face];
+  return `<rect width="60" height="84" rx="7" fill="${wild?'#1f0818':col(n)}"/><path d="M0 60Q30 46 60 60V77a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7z" fill="#34102a" opacity=".16"/><path d="${BODY}" fill="${wild?'#f7a8c9':'#fff3e6'}"/><path d="M42 19.500a21 21 0 0 1 9 16.500v39l-7-6-2 2z" fill="#34102a" opacity=".12"/><g fill="#34102a"><ellipse cx="23" cy="31" rx="2.700" ry="3.700"/><ellipse cx="37" cy="31" rx="2.700" ry="3.700"/>${mouth}</g><text x="29.500" y="66" text-anchor="middle" font-family="Grandstander,Trebuchet MS,sans-serif" font-weight="800" font-size="${num?23:15}" fill="#34102a">${num||'Luzi'}</text>`;
+}
+const card=(n,as)=>`<svg class="card" viewBox="0 0 60 84" aria-hidden="true">${art(n,as)}</svg>`;
+const back=()=>`<svg class="card" viewBox="0 0 60 84" aria-hidden="true"><rect width="60" height="84" rx="7" fill="#fff3e6"/><rect x="4" y="4" width="52" height="76" rx="5" fill="#8d3a6b"/><path d="${BODY}" transform="translate(12 16) scale(.6)" fill="#f7a8c9"/><g fill="#34102a"><circle cx="26" cy="35" r="2"/><circle cx="34" cy="35" r="2"/></g></svg>`;
+const nm=n=>n?String(n):'Luzi';
+
+// ---------- rules ----------
+let G=null,sel=null,run=0,busy=false;
+const top=a=>a[a.length-1];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function deal(opps,size){
+  const d=[];for(let n=1;n<13;n++)for(let k=0;k<12;k++)d.push(n);for(let k=0;k<18;k++)d.push(0);shuffle(d);
+  const g={size,turn:0,over:-1,build:[[],[],[],[]],done:[],draw:d,ps:[]};
+  for(let p=0;p<=opps;p++)g.ps.push({stock:d.splice(0,size),hand:[],disc:[[],[],[],[]]});
+  refill(g,0);return g;
+}
+function drawOne(g){
+  if(!g.draw.length)g.draw=shuffle(g.done.splice(0));
+  if(!g.draw.length){for(const p of g.ps)for(const d of p.disc)if(d.length>1)g.draw.push(...d.splice(0,d.length-1));shuffle(g.draw)}
+  if(!g.draw.length)sweep(g);
+  return g.draw.pop();
+}
+// clears the shared piles back into the draw pile, so there is always a card to draw
+function sweep(g){g.draw.push(...g.build.flatMap(b=>b.splice(0)));shuffle(g.draw);g.idle=0;g.swept=true}
+function refill(g,p){const h=g.ps[p].hand;while(h.length<5){const c=drawOne(g);if(c===undefined)break;h.push(c)}}
+const from=(P,s)=>s.z==='stock'?top(P.stock):s.z==='hand'?P.hand[s.i]:top(P.disc[s.i]);
+const fits=(g,c,b)=>c===0||c===g.build[b].length+1;
+// apply one move for the player whose turn it is; returns what happened
+function apply(g,s,t){
+  const P=g.ps[g.turn],c=from(P,s),r={c};
+  if(c===undefined||(t.z==='build'?!fits(g,c,t.i):s.z!=='hand'))return null;
+  if(s.z==='stock')P.stock.pop();else if(s.z==='hand')P.hand.splice(s.i,1);else P.disc[s.i].pop();
+  if(t.z==='disc'){P.disc[t.i].push(c);g.idle=(g.idle||0)+1;if(g.idle>=g.ps.length*3)sweep(g);next(g);r.ended=true;return r}
+  const b=g.build[t.i];b.push(c);g.idle=0;r.as=b.length;
+  if(b.length===12){g.done.push(...b.splice(0));r.full=true}
+  if(!P.stock.length){g.over=g.turn;return r}
+  if(!P.hand.length){refill(g,g.turn);r.drew=P.hand.length>0;if(!P.hand.length){next(g);r.ended=true}}
+  return r;
+}
+function next(g){g.turn=(g.turn+1)%g.ps.length;refill(g,g.turn)}
+// best move for whoever's turn it is (also powers Hint)
+function plan(g){
+  const P=g.ps[g.turn],s=top(P.stock),foe=top(g.ps[(g.turn+1)%g.ps.length].stock);
+  const bold=Math.random()<.2; // sometimes helps a rival, so a round can never lock up
+  const risky=b=>!bold&&foe&&(g.build[b].length+1)%12+1===foe;
+  const B=[0,1,2,3];
+  if(s===0){return{s:{z:'stock',i:0},t:{z:'build',i:B.find(b=>!risky(b))??0}}}
+  let best=null;
+  for(const b of B){
+    let n=g.build[b].length,cost=0,first=null,ok=true;
+    const h=P.hand.map((c,i)=>({c,i})),d=P.disc.map(x=>x.slice());
+    while(n%12+1!==s){
+      const need=n%12+1;let k=h.findIndex(x=>x.c===need),m;
+      if(k>=0)m={z:'hand',i:h.splice(k,1)[0].i};
+      else if((k=d.findIndex(x=>top(x)===need))>=0){d[k].pop();m={z:'disc',i:k}}
+      else if((k=d.findIndex(x=>top(x)===0))>=0){d[k].pop();m={z:'disc',i:k};cost+=8}
+      else if((k=h.findIndex(x=>x.c===0))>=0){m={z:'hand',i:h.splice(k,1)[0].i};cost+=10}
+      else{ok=false;break}
+      first??=m;cost++;n++;
+    }
+    if(ok&&(!best||cost<best.cost))best={cost,s:first||{z:'stock',i:0},t:{z:'build',i:b}};
+  }
+  if(best)return best;
+  for(let i=0;i<P.hand.length;i++)for(const b of B)if(P.hand[i]&&fits(g,P.hand[i],b)&&!risky(b))return{s:{z:'hand',i},t:{z:'build',i:b}};
+  let bs=-1e9,mv;
+  P.hand.forEach((c,i)=>P.disc.forEach((d,j)=>{
+    const t=top(d);let v=t===undefined?20:t===c?30:t===c+1?26:t>c?8-(t-c)/2:-(c-t);
+    if(c===0)v-=100;if(t===0)v-=40;v+=c/10;
+    if(v>bs){bs=v;mv={s:{z:'hand',i},t:{z:'disc',i:j}}}}));
+  return mv;
+}
+
+// ---------- drawing ----------
+function draw(){
+  const me=G.ps[0],mine=G.turn===0&&G.over<0,c=sel&&from(me,sel),keep=document.activeElement?.id;
+  $('ops').className=['','one','two',''][G.ps.length-1];
+  $('ops').innerHTML=G.ps.slice(1).map((P,k)=>{const p=k+1,s=top(P.stock);
+    return `<article class="op ${G.turn===p&&G.over<0?'on':''}"><h2><span>${NAMES[p]}</span><span>${_`${P.stock.length} left`}</span></h2><div><span id="o${p}" role="img" aria-label="${_`Stock card ${s===undefined?_('none'):nm(s)}`}">${s===undefined?'':card(s)}</span><ul aria-label="${_('Discard piles')}">${P.disc.map((d,j)=>`<li id="o${p}d${j}" ${d.length?`style="background:${col(top(d))}"`:''}>${d.length?top(d)||'L':''}</li>`).join('')}</ul></div></article>`}).join('');
+  $('mid').innerHTML=G.build.map((b,i)=>{const can=mine&&sel&&fits(G,c,i),n=b.length;
+    return `<div><button class="spot ${can?'can':''}" id="b${i}" aria-label="${_`Shared pile ${i+1}, needs ${n+1}`}">${n?card(top(b),n):'<span class="slot">1</span>'}</button><div class="cap">${_`needs ${n+1}`}</div></div>`}).join('')+`<div>${back()}<div class="cap">${_('draw pile')}</div></div>`;
+  const s=top(me.stock);
+  $('own').innerHTML=`<div><div class="pile"><button class="spot ${sel?.z==='stock'?'sel':''}" id="s0" aria-label="${_`Your stock card ${s===undefined?_('none'):nm(s)}, ${me.stock.length} left`}">${s===undefined?'<span class="slot"></span>':card(s)}</button></div><div class="cap" style="color:var(--butter)">${_`${me.stock.length} left`}</div></div>`+
+  me.disc.map((d,j)=>{const can=mine&&sel?.z==='hand';
+    return `<div><div class="pile">${d.slice(-3,-1).map(x=>`<div class="under" style="background:${col(x)}">${x||'L'}</div>`).join('')}<button class="spot ${sel?.z==='disc'&&sel.i===j?'sel':''}" id="d${j}" aria-label="${_`Your discard pile ${j+1}, ${d.length?nm(top(d)):_('empty')}`}${can?_(', discard here to end turn'):''}">${d.length?card(top(d)):'<span class="slot"></span>'}</button></div><div class="cap">${can?_('end turn'):_('discard')}</div></div>`}).join('');
+  $('hand').innerHTML=me.hand.map((x,i)=>`<button class="spot ${sel?.z==='hand'&&sel.i===i?'sel':''}" id="h${i}" aria-label="${_`Hand card ${nm(x)}`}">${card(x)}</button>`).join('');
+  $('hint').disabled=!mine;$('hint').style.opacity=mine?1:.4;
+  if(keep&&$(keep)&&document.activeElement!==$(keep))$(keep).focus({preventScroll:true});
+}
+const say=t=>{$('say').textContent=t};
+const ID={stock:'s',hand:'h',disc:'d',build:'b'};
+const spot=(p,s)=>p===0||s.z==='build'?$(ID[s.z]+s.i):s.z==='disc'?$(`o${p}d${s.i}`):$('o'+p);
+function doMove(m){
+  const p=G.turn,a=spot(p,m.s)?.getBoundingClientRect(),z=spot(p,m.t)?.getBoundingClientRect(),r=apply(G,m.s,m.t);
+  if(!r)return null;
+  sel=null;draw();store.set(KEY,G);
+  if(a&&z&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    const f=document.createElement('div');f.innerHTML=card(r.c,r.as);
+    f.style.cssText=`position:fixed;z-index:9;pointer-events:none;left:${z.left}px;top:${z.top}px;width:${z.width}px`;
+    document.body.append(f);
+    f.animate([{transform:`translate(${a.left-z.left}px,${a.top-z.top}px) scale(${a.width/z.width})`,transformOrigin:'0 0'},{transform:'none',transformOrigin:'0 0'}],{duration:300,easing:'ease-out'}).finished.finally(()=>f.remove());
+  }
+  const who=NAMES[p],what=r.c?r.c:r.as?_`Luzi as ${r.as}`:'Luzi';
+  let t=m.t.z==='disc'?(p?_`${who} discarded ${what}.`:_`You discarded ${what}.`):m.s.z==='stock'?(p?_`${who} played ${what} from the stock.`:_`You played ${what} from the stock.`):p?_`${who} played ${what}.`:_`You played ${what}.`;
+  if(r.full)t+=' '+_('The pile is full and vanishes!');
+  if(G.swept){G.swept=false;t+=' '+_('Nobody could go on, so Luzi starts the shared piles again.')}
+  if(r.drew)t+=' '+(p?_('Five new cards.'):_('Five new cards for you!'));
+  if(G.turn===0&&G.over<0&&p)t+=' '+_('Your turn!');
+  say(t);
+  if(G.over>=0)finish();else if(G.turn)bots();
+  return r;
+}
+async function bots(){
+  if(busy)return;busy=true;const id=run;
+  while(G&&G.turn&&G.over<0){
+    await new Promise(r=>setTimeout(r,850));
+    if(id!==run)return;
+    if(!doMove(plan(G)))break;
+  }
+  busy=false;
+}
+function finish(){
+  store.set(KEY,null);const won=G.over===0,id=run;
+  if(won)store.set(W,(store.get(W)||0)+1);
+  $('endPic').innerHTML=card(won?0:3);
+  $('endT').textContent=won?_('You won!'):_`${NAMES[G.over]} won`;
+  $('endP').textContent=won?_('Your stock pile is empty. Luzi is impressed.'):_`Cards left in your stock: ${G.ps[0].stock.length}`;
+  setTimeout(()=>{if(id===run)$('end').showModal()},700);
+}
+
+// ---------- input ----------
+$('game').addEventListener('click',e=>{
+  const b=e.target.closest('.spot');if(!b||!G||G.turn||G.over>=0)return;
+  const k=b.id[0],i=+b.id.slice(1),me=G.ps[0];
+  if(k==='b'){
+    if(!sel)return say(_('Tap one of your cards first.'));
+    if(!doMove({s:sel,t:{z:'build',i}}))say(_`That pile needs a ${G.build[i].length+1} or a Luzi.`);
+    return;
+  }
+  if(k==='d'&&sel?.z==='hand')return void doMove({s:sel,t:{z:'disc',i}});
+  const n={s:{z:'stock',i:0},h:{z:'hand',i},d:{z:'disc',i}}[k],c=from(me,n);
+  if(c===undefined)return say(_('Pick a hand card first, then tap here to discard it and end your turn.'));
+  sel=sel&&sel.z===n.z&&sel.i===n.i?null:n;draw();
+  if(!sel)return say(_('Your turn. Tap a card.'));
+  const can=[0,1,2,3].some(x=>fits(G,c,x));
+  say(_(can?(k==='h'?'Tap a glowing pile, or a discard pile to end your turn.':'Tap a glowing pile.'):k==='h'?'No pile fits. You can discard it to end your turn.':'No pile fits this card yet.'));
+});
+$('hint').onclick=()=>{
+  if(!G||G.turn||G.over>=0)return;const m=plan(G);sel=m.s;draw();const c=from(G.ps[0],m.s);
+  say(m.t.z==='build'?_`Luzi says: try your ${nm(c)} on shared pile ${m.t.i+1}.`:_`Luzi says: nothing useful to play. Discard the ${nm(c)} on discard pile ${m.t.i+1}.`);
+};
+const pick=n=>+document.querySelector(`input[name=${n}]:checked`).value;
+function show(g){run++;busy=false;sel=null;G=g;$('start').hidden=true;$('game').hidden=false;draw();if(G.turn){say(_`${NAMES[G.turn]} is thinking.`);bots()}else say(_('Your turn. Tap a card.'))}
+function menu(){run++;busy=false;$('game').hidden=true;$('start').hidden=false;$('resume').hidden=!valid(store.get(KEY));const w=store.get(W)||0;$('wins').textContent=w?_`Your wins: ${w}`:''}
+const valid=g=>g&&Array.isArray(g.ps)&&g.over<0;
+const fresh=()=>{const o=pick('opps'),s=pick('sizes');store.set('luziboo-set',{o,s});show(deal(o,s));store.set(KEY,G)};
+$('play').onclick=fresh;$('again').onclick=()=>{$('end').close();fresh()};
+$('resume').onclick=()=>show(store.get(KEY));
+$('menu').onclick=menu;$('endMenu').onclick=()=>{$('end').close();menu()};
+$('end').addEventListener('cancel',menu);
+document.querySelectorAll('.rules').forEach(b=>b.onclick=()=>$('help').showModal());
+$('closeHelp').onclick=()=>$('help').close();
+
+const set=store.get('luziboo-set')||{o:1,s:10};
+const seg=(id,a,v)=>$(id).innerHTML=a.map(([n,l])=>`<label><input type="radio" name="${id}" id="${id}${n}" value="${n}" ${n===v?'checked':''}><span>${l}</span></label>`).join('');
+seg('opps',[[1,'1'],[2,'2'],[3,'3']],set.o);
+const sizes=()=>seg('sizes',[[10,_`${10} quick`],[20,'20'],[30,_`${30} long`]],(store.get('luziboo-set')||set).s);sizes();luziLang.on.push(sizes);
+$('fan').innerHTML=[[3,-28,-88],[7,-14,-46],[11,14,46],[5,28,88],[0,0,0]].map(([n,r,x])=>`<g transform="translate(${150+x} ${82+Math.abs(x)/5}) rotate(${r}) scale(${n?1.15:1.55}) translate(-30 -42)">${art(n)}</g>`).join('');
+window.luziCards=menu;
+window.luziGame={state:()=>$('game').hidden?null:G,boot(g){if(!valid(g))return false;menu();$('home').hidden=true;show(g);return true}};
+window.__t={deal,plan,apply};
+}
+</script>
+<script src="content.js"></script>
+<script src="content.de.js"></script>
+<script src="party.js"></script>
+<script>
+{
+luziLang.fixed();
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>luziLang.set(b.dataset.lang));
+// after an update the page reopens where people were
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({cards:luziGame.state(),party:luziParty.state()}));
+const boot=d=>{if(!luziGame.boot(d?.cards))luziParty.boot(d?.party)};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>
