@@ -17,7 +17,7 @@ know: [
   'Which smell does {n} love?','What would {n}’s own TV show be about?','Which famous person would {n} like to have dinner with?','What is {n} proud of but rarely mentions?',
   'What does {n} do when nobody is watching?','What is the best present {n} ever got?','Which superpower would {n} choose?','What would {n} do first as boss of the country?',
   'What is {n}’s favourite snack at midnight?','Which word does {n} say far too often?','Beach, mountains or city: what does {n} pick, and why?','What was {n}’s favourite game as a child?',
-  'Who in this room would {n} call at 3 a.m.?','What would {n} write on a T-shirt?','What does {n} still want to learn?','If Luzi the ghost moved in with {n}, what would they argue about?'
+  'Who in this room would {n} call at 3 a.m.?','What would {n} write on a T-shirt?','What does {n} still want to learn?','If Luzi moved in with {n}, what would they argue about?'
 ],
 charades: {
   Actions: ['Brushing teeth','Missing the bus','Taking a selfie','Building a snowman','Assembling a wardrobe','Walking on hot sand','Threading a needle','Losing a contact lens','Changing a nappy','Parallel parking','Eating spaghetti','Waiting for a parcel','Trying on tight jeans','Killing time at the airport','Untangling Christmas lights','Sneaking home late'],
@@ -25,13 +25,7 @@ charades: {
   People: ['Ballet dancer','Referee','Sumo wrestler','Bride','Tourist','Waiter','Flight attendant','Conductor','Baby','Yoga teacher','Goalkeeper','Tattoo artist','Astronaut','Pirate','Street musician','Strict grandma'],
   Things: ['Washing machine','Revolving door','Toaster','Trampoline','Vacuum cleaner','Hammock','Alarm clock','Bagpipes','Escalator','Umbrella in a storm','Rollercoaster','Popcorn machine','Kite','Lawnmower','Bubble wrap','Traffic light']
 },
-likely: [
-  'cry at a cartoon','miss a flight while already at the airport','survive a zombie attack','become famous by accident','laugh at the worst possible moment','get lost with the map open','adopt five cats','text the wrong person',
-  'fall asleep at a party','spend all their money on food','win a reality show','talk to plants','forget their own birthday','start a business overnight','become a millionaire','get told off in a museum',
-  'eat the last slice without asking','sing loudly in the car','move to another country next week','befriend the whole plane','laugh about their own joke like a true Luzi','believe in ghosts','scare a ghost','have 47 tabs open',
-  'say “five minutes” and mean an hour','cut their own hair at midnight','read the last page first','win an argument against a lawyer','lose their phone while holding it','order the strangest thing on the menu','know everybody’s secrets','give the best advice',
-  'dance on a table','cheat at board games','be late to their own wedding','pack for a weekend with three suitcases','get a silly tattoo','call their mum first','become a mayor','haunt this house one day, just like Luzi'
-],
+codes: ['Bridge','Ring','Bank','Star','Crown','Snow','Fire','Ghost','Bus','Train','Moon','Sun','Rose','Ball','Glass','Queen','Knight','Witch','Pirate','Doctor','Robot','Dragon','Bear','Horse','Mouse','Duck','Egg','Honey','Cheese','Coffee','Wine','Apple','Lemon','Bread','Salt','River','Island','Desert','Forest','Garden','Kitchen','Bed','Door','Window','Clock','Phone','Camera','Letter','Newspaper','Book','Music','Piano','Guitar','Dance','Theatre','Circus','Hat','Shoe','Dress','Pocket','Button','Needle','Thread','Scale','Match','Net','Hook','Chain','Lock','Nail','Hammer','Sword','Shadow','Dream','Sleep','Party','Holiday','Gift','Luck','Kiss','Heart','Eye','Hand','Tooth','Bone','Blood','Ice','Storm','Rainbow','Cloud','Wave','Boat','Anchor','Wheel','Rocket','Planet','Gold','Diamond','Money','Ticket'],
 facts: [
   [1,'Octopuses have three hearts.','Two pump blood through the gills, one through the body.'],
   [1,'Botanically, a banana is a berry and a strawberry is not.','A berry grows from a single ovary; a strawberry does not.'],

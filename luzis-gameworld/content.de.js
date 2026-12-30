@@ -17,7 +17,7 @@ know: [
   'Welchen Geruch liebt {n}?','Worum würde es in der eigenen TV-Show von {n} gehen?','Mit welcher berühmten Person würde {n} gerne essen gehen?','Worauf ist {n} stolz, ohne es oft zu erwähnen?',
   'Was macht {n}, wenn niemand zuschaut?','Was war das beste Geschenk, das {n} je bekommen hat?','Welche Superkraft würde {n} wählen?','Was würde {n} als Chef oder Chefin des Landes zuerst tun?',
   'Was ist der liebste Mitternachtssnack von {n}?','Welches Wort sagt {n} viel zu oft?','Meer, Berge oder Stadt: Was wählt {n}, und warum?','Was war als Kind das Lieblingsspiel von {n}?',
-  'Wen aus dieser Runde würde {n} um 3 Uhr nachts anrufen?','Was würde {n} auf ein T-Shirt schreiben?','Was will {n} unbedingt noch lernen?','Wenn das Gespenst Luzi bei {n} einziehen würde: Worüber würden sie streiten?'
+  'Wen aus dieser Runde würde {n} um 3 Uhr nachts anrufen?','Was würde {n} auf ein T-Shirt schreiben?','Was will {n} unbedingt noch lernen?','Wenn Luzi bei {n} einziehen würde: Worüber würden sie streiten?'
 ],
 charades: {
   Tun: ['Zähne putzen','Den Bus verpassen','Ein Selfie machen','Einen Schneemann bauen','Einen Schrank zusammenbauen','Über heissen Sand laufen','Einen Faden einfädeln','Eine Kontaktlinse verlieren','Windeln wechseln','Seitwärts einparken','Spaghetti essen','Auf ein Paket warten','Enge Jeans anprobieren','Am Flughafen warten','Lichterkette entwirren','Spät nach Hause schleichen'],
@@ -25,13 +25,7 @@ charades: {
   Leute: ['Balletttänzerin','Schiedsrichter','Sumoringer','Braut','Tourist','Kellner','Flugbegleiterin','Dirigent','Baby','Yogalehrerin','Goalie','Tätowierer','Astronautin','Pirat','Strassenmusiker','Strenge Grossmutter'],
   Dinge: ['Waschmaschine','Drehtür','Toaster','Trampolin','Staubsauger','Hängematte','Wecker','Dudelsack','Rolltreppe','Regenschirm im Sturm','Achterbahn','Popcornmaschine','Drachen steigen lassen','Rasenmäher','Luftpolsterfolie','Ampel']
 },
-likely: [
-  'bei einem Zeichentrickfilm weinen','den Flug verpassen, obwohl er oder sie schon am Flughafen ist','eine Zombie-Apokalypse überleben','aus Versehen berühmt werden','im unpassendsten Moment lachen','sich mit offener Karte verlaufen','fünf Katzen adoptieren','eine Nachricht an die falsche Person schicken',
-  'an einer Party einschlafen','das ganze Geld für Essen ausgeben','eine Realityshow gewinnen','mit Pflanzen reden','den eigenen Geburtstag vergessen','über Nacht ein Business gründen','Millionärin oder Millionär werden','im Museum ermahnt werden',
-  'das letzte Stück essen, ohne zu fragen','laut im Auto singen','nächste Woche in ein anderes Land ziehen','sich mit dem ganzen Flugzeug anfreunden','über den eigenen Witz lachen wie eine echte Luzi','an Gespenster glauben','ein Gespenst erschrecken','47 Tabs offen haben',
-  '«fünf Minuten» sagen und eine Stunde meinen','sich um Mitternacht selbst die Haare schneiden','die letzte Seite zuerst lesen','eine Diskussion gegen einen Anwalt gewinnen','das Handy suchen und es dabei in der Hand halten','das Seltsamste auf der Karte bestellen','die Geheimnisse von allen kennen','den besten Rat geben',
-  'auf dem Tisch tanzen','bei Brettspielen schummeln','zur eigenen Hochzeit zu spät kommen','für ein Wochenende drei Koffer packen','sich ein albernes Tattoo stechen lassen','zuerst Mama anrufen','ein Bürgermeisteramt übernehmen','eines Tages in diesem Haus spuken, genau wie Luzi'
-],
+codes: ['Brücke','Ring','Bank','Stern','Krone','Schnee','Feuer','Gespenst','Bus','Zug','Mond','Sonne','Rose','Ball','Glas','Königin','Ritter','Hexe','Pirat','Arzt','Roboter','Drache','Bär','Pferd','Maus','Ente','Ei','Honig','Käse','Kaffee','Wein','Apfel','Zitrone','Brot','Salz','Fluss','Insel','Wüste','Wald','Garten','Küche','Bett','Tür','Fenster','Uhr','Telefon','Kamera','Brief','Zeitung','Buch','Musik','Klavier','Gitarre','Tanz','Theater','Zirkus','Hut','Schuh','Kleid','Tasche','Knopf','Nadel','Faden','Waage','Blatt','Netz','Haken','Kette','Schloss','Nagel','Hammer','Schwert','Schatten','Traum','Schlaf','Party','Ferien','Geschenk','Glück','Kuss','Herz','Auge','Hand','Zahn','Knochen','Blut','Eis','Sturm','Regenbogen','Wolke','Welle','Boot','Anker','Rad','Rakete','Planet','Gold','Diamant','Geld','Ticket'],
 facts: [
   [1,'Oktopusse haben drei Herzen.','Zwei pumpen Blut durch die Kiemen, eines durch den Körper.'],
   [1,'Botanisch ist die Banane eine Beere, die Erdbeere aber nicht.','Eine Beere entsteht aus einem einzigen Fruchtknoten, die Erdbeere nicht.'],
