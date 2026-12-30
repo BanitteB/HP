@@ -17,7 +17,7 @@ const DE={
 "Join a room with a code":"Mit Code in einen Raum",
 "Play on several phones":"Auf mehreren Handys spielen",
 "Or on this one phone":"Oder nur auf diesem Handy",
-"Or against Luzi’s cousins":"Oder gegen Luzis Cousinen",
+"Or against Luzis":"Oder gegen Luzis",
 "Stack your cards from 1 to 12":"Karten stapeln von 1 bis 12",
 "1 to 4 players":"1 bis 4 Personen",
 "Marbles, cards and a partner":"Kugeln, Karten und eine Partnerin",
@@ -122,7 +122,7 @@ const DE={
 "All games":"Alle Spiele",
 // luziBoo card game
 "Be the first to empty your stock pile. Luzi is wild and can be any number.":"Leere deinen Stapel als Erste oder Erster. Luzi ist der Joker und kann jede Zahl sein.",
-"Luzi’s cousins to play against":"Gegen so viele Cousinen von Luzi","Cards in each stock pile":"Karten pro Stapel","{} quick":"{} kurz","{} long":"{} lang",
+"Luzis to play against":"Gegen so viele Luzis","Cards in each stock pile":"Karten pro Stapel","{} quick":"{} kurz","{} long":"{} lang",
 "Deal the cards":"Karten austeilen","Continue game":"Weiterspielen","How to play":"Anleitung","Your wins: {}":"Deine Siege: {}",
 "Ask Luzi":"Luzi fragen","Rules":"Regeln","Menu":"Menü","Got it":"Alles klar","Play again":"Nochmals spielen",
 "<strong>Goal:</strong> empty your stock pile before the others do.":"<strong>Ziel:</strong> Leere deinen Stapel vor den anderen.",

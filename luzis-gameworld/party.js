@@ -111,7 +111,7 @@ function setup(k){
   const g=GAMES[k],o={};S={g:k,step:'setup',o};
   for(const[n,[,l]]of Object.entries(g.opts||{}))o[n]=l[0][0];
   if(k==='act')o.t=60;
-  $('peek').innerHTML='';$('stage').innerHTML=luzi(k)+`<ol class="steps">${rules(k)}</ol>`+(k==='train'?'':B('room',_('Play on several phones')))+`<h2>${g.solo?_('Or against Luzi’s cousins'):_('Or on this one phone')}</h2>`+(g.min?`<h2>${_('Who is playing?')}</h2><ul id="people"></ul>${B('add',_('Add a player'))}`:'')+
+  $('peek').innerHTML='';$('stage').innerHTML=luzi(k)+`<ol class="steps">${rules(k)}</ol>`+(k==='train'?'':B('room',_('Play on several phones')))+`<h2>${g.solo?_('Or against Luzis'):_('Or on this one phone')}</h2>`+(g.min?`<h2>${_('Who is playing?')}</h2><ul id="people"></ul>${B('add',_('Add a player'))}`:'')+
    Object.entries(g.opts||{}).map(([n,[t,l]])=>`<fieldset><legend>${_(t)}</legend><div class="seg">${l.map(([v,x])=>`<label><input type="radio" id="o${n}${v}" name="o${n}" value="${v}" ${v===o[n]?'checked':''}><span>${/\d/.test(x)?x:_(x)}</span></label>`).join('')}</div></fieldset>`).join('')+B('begin',_('Let’s play'),'go');
   if(g.min){const a=(store.get(NK)||[]).slice(0,16);while(a.length<g.min)a.push('');people(a)}
   $('prules').hidden=true;open(g);
