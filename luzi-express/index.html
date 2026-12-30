@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta charset="utf-8">
-<title>The Luzi Express</title>
-<meta name="claude:search" content="An online detective escape room on a night train. The player searches five illustrated carriages, solves puzzles with punched tickets, a wireless, seating plans, torchlight, a film projector and a safe, collects evidence in a case file and accuses one of six suspects. Petrol, burgundy and brass art deco look, with timer, hints and sound. A browser whodunit and point-and-click mystery.">
+<title>Der Luzi-Express</title>
+<meta name="claude:search" content="An online detective escape room on a night train. The player searches five illustrated carriages, solves puzzles with punched tickets, a wireless, seating plans, torchlight, a film projector and a safe, collects evidence in a case file and accuses one of six suspects. Petrol, burgundy and brass art deco look, with timer, hints and sound. A browser whodunit in German and English, with a language button.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Limelight&family=Jost:wght@400;500;700&display=swap" rel="stylesheet">
@@ -59,9 +59,9 @@ svg{display:block}
 <rect y="750" width="1200" height="50" fill="#0d2029"/><g fill="#1d2630" stroke="#6f98a0" stroke-width="5"><circle cx="120" cy="764" r="30"/><circle cx="200" cy="764" r="30"/><circle cx="560" cy="764" r="30"/><circle cx="640" cy="764" r="30"/><circle cx="1000" cy="764" r="30"/><circle cx="1080" cy="764" r="30"/></g>
 </svg>
 <div class="say">
-<h1>The Luzi Express</h1>
-<p>A famous diamond, a train that cannot stop, and six passengers with something to hide. Search five carriages, collect the evidence and name the thief before breakfast. Best with sound, alone or with friends around one screen.</p>
-<div class="row"><button class="btn" id="play">Take the case</button><button class="ghost" id="fresh" hidden style="background:#0b1f27aa">Start again</button></div>
+<h1 data-en="The Luzi Express">Der Luzi-Express</h1>
+<p data-en="A famous diamond, a train that cannot stop, and six passengers with something to hide. Search five carriages, collect the evidence and name the thief before breakfast. Best with sound, alone or with friends around one screen.">Ein berühmter Diamant, ein Zug, der nicht anhalten kann, und sechs Fahrgäste, die etwas zu verbergen haben. Durchsuche fünf Wagen, sammle Beweise und löse den Fall noch vor dem Frühstück. Am besten mit Ton, allein oder mit Freunden vor einem Bildschirm.</p>
+<div class="row"><button class="btn" id="play" data-en="Take the case">Fall übernehmen</button><button class="ghost" id="fresh" hidden style="background:#0b1f27aa" data-en="Start again">Neu beginnen</button><button class="ghost lang" data-en="Deutsch" style="background:#0b1f27aa">English</button></div>
 </div>
 </main>
 
@@ -91,7 +91,7 @@ svg{display:block}
 .drip{animation:drip 1.5s ease-in infinite}@keyframes drip{from{transform:none;opacity:1}to{transform:translateY(var(--d,90px));opacity:.2}}
 </style>
 <div id="game" hidden>
-<div id="bar"><h2 id="rname"></h2><span id="clock" aria-label="Time played">0:00</span><button class="ghost" id="snd" aria-pressed="true">Sound on</button><button class="ghost" id="nudge">Stuck?</button></div>
+<div id="bar"><h2 id="rname"></h2><span id="clock" aria-label="Spielzeit">0:00</span><button class="ghost" id="snd" aria-pressed="true" data-en="Sound on">Ton an</button><button class="ghost" id="nudge" data-en="Stuck?">Tipp?</button><button class="ghost lang" data-en="DE" aria-label="Deutsch / English">EN</button></div>
 <div id="sceneWrap"><div id="scene"></div></div>
 <div id="low"><p id="msg" aria-live="polite"></p><div id="chips"></div><div id="case"></div></div>
 </div>
@@ -158,12 +158,342 @@ canvas{width:min(440px,100%);aspect-ratio:1;border-radius:50%}
 </style>
 <div id="fx" aria-hidden="true"></div>
 <div id="veil" hidden><section id="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle" tabindex="-1">
-<header><h2 id="ptitle"></h2><button class="ghost" id="close">Step back</button></header>
+<header><h2 id="ptitle"></h2><button class="ghost" id="close" data-en="Step back">Zurück</button></header>
 <p id="intro"></p><div id="body"></div><p id="fb" aria-live="polite"></p>
 <div id="hintbox"></div></section></div>
 
 <script>
 {
+/* ---------- language: German first, English on request ---------- */
+let LANG='de';try{LANG=localStorage.getItem('luzi-express-lang')||LANG}catch(e){}
+if(/^#(de|en)$/.test(location.hash))LANG=location.hash.slice(1);
+const EN=LANG=='en',DE={
+"Colonel Brisk": "Oberst Brisk",
+"Left-handed. Travelling to Port Sable.": "Linkshänder. Reist nach Port Sable.",
+"Wears spectacles. Right-handed. Travelling to Port Sable.": "Trägt eine Brille. Rechtshänderin. Reist nach Port Sable.",
+"Dr Moss": "Dr. Moss",
+"Wears spectacles. Left-handed. Travelling to Marrowby.": "Trägt eine Brille. Linkshänder. Reist nach Marrowby.",
+"Miss Pennywhistle": "Miss Pennywhistle",
+"Wears spectacles. Left-handed. Travelling to Port Sable.": "Trägt eine Brille. Linkshänderin. Reist nach Port Sable.",
+"Left-handed. Travelling to Marrowby.": "Linkshänder. Reist nach Marrowby.",
+"Mr Tock": "Herr Tock",
+"Wears spectacles. Right-handed. Travelling to Marrowby.": "Trägt eine Brille. Rechtshänder. Reist nach Marrowby.",
+"Perfume": "Parfüm",
+"Poison": "Gift",
+"Ink": "Tinte",
+"Medicine": "Medizin",
+"Syrup": "Sirup",
+"Case file": "Fallakte",
+"Torch": "Taschenlampe",
+"Left-hand glove": "Linker Handschuh",
+"Telegram": "Telegramm",
+"Three money bags": "Drei Geldbeutel",
+"The Moonfall diamond": "Moonfall-Diamant",
+"Ticket to Port Sable": "Fahrkarte nach Port Sable",
+"Compartment seven": "Abteil sieben",
+"Wireless on the shelf": "Radio auf der Ablage",
+"Locked briefcase under the seat": "Verschlossener Koffer unter dem Sitz",
+"Signal lantern and name badges": "Signallampe und Namensschilder",
+"Tickets on the little table": "Fahrkarten auf dem Tischchen",
+"Door to the dining car, open": "Offene Tür zum Speisewagen",
+"Compartment door": "Abteiltür",
+"The dining car": "Speisewagen",
+"Lift the silver covers": "Unter die Silberhauben schauen",
+"Six guests without a seat": "Sechs Gäste ohne Platz",
+"Door to the luggage van": "Tür zum Gepäckwagen",
+"Door with a number lock": "Tür mit Zahlenschloss",
+"The luggage van": "Gepäckwagen",
+"A torch on a crate": "Taschenlampe auf der Kiste",
+"Trunks below three oil lamps": "Koffer unter drei Öllampen",
+"Hidden door behind the wardrobe": "Geheime Tür hinter dem Schrankkoffer",
+"Tall wardrobe trunk without a handle": "Hoher Schrankkoffer ohne Griff",
+"The saloon car": "Salonwagen",
+"Photographer and passers-by": "Fotograf und Passanten",
+"Route map on the wall": "Streckenkarte an der Wand",
+"Film projector": "Filmprojektor",
+"Door to the mail van, open": "Offene Tür zum Postwagen",
+"Door to the mail van": "Tür zum Postwagen",
+"The mail van": "Postwagen",
+"Mail sorting rack": "Postregal",
+"Five bottles on the shelf": "Fünf Flaschen auf dem Regal",
+"Heavy iron safe": "Schwerer Tresor",
+"Hand the thief over to the police": "Die Täterin der Polizei übergeben",
+"The six suspects are waiting": "Die sechs Verdächtigen warten",
+"Door to the last carriage": "Tür zum letzten Wagen",
+"1st": "1.",
+"2nd": "2.",
+"3rd": "3.",
+"4th": "4.",
+"5th": "5.",
+"Spent three winters in the snow with his regiment and has been shivering ever since.": "Hat mit seinem Regiment drei Winter im Schnee verbracht und schlottert seither.",
+"Cannot swallow a single bite unless somebody is playing.": "Bringt keinen Bissen herunter, solange niemand spielt.",
+"Reads his patients' letters over dinner and complains that his eyes are tired.": "Liest beim Essen die Briefe seiner Patienten und klagt über müde Augen.",
+"Has her brushes with her and must not miss a single mountain.": "Hat ihre Pinsel dabei und darf keinen einzigen Berg verpassen.",
+"Owes money to half the train and would rather not be noticed.": "Schuldet dem halben Zug Geld und möchte lieber nicht auffallen.",
+"Hates waiting. Counts every step the waiter has to walk.": "Hasst es zu warten und zählt jeden Schritt, den der Kellner gehen muss.",
+"Window": "Fenster",
+"Chandelier": "Kronleuchter",
+"Stove": "Ofen",
+"Dark alcove": "Dunkle Nische",
+"Piano": "Klavier",
+"Kitchen": "Küche",
+", empty": ", leer",
+"From the wireless: the thief was wearing spectacles.": "Aus dem Radio: Wer den Diamanten gestohlen hat, trug eine Brille.",
+"The glove from the trunk is for the left hand, stained with ink. The thief writes with the left.": "Der Handschuh aus dem Koffer ist für die linke Hand und voller Tinte. Hier schreibt jemand mit links.",
+"The diamond was wrapped in a ticket to Port Sable. That is where the thief is going.": "Der Diamant war in eine Fahrkarte nach Port Sable gewickelt. Dorthin führt die Flucht.",
+"You found: ": "Gefunden: ",
+"Solved!": "Gelöst!",
+"Wears spectacles. ": "Trägt eine Brille. ",
+"Seven punched tickets": "Sieben gelochte Fahrkarten",
+"Put three tickets on top of each other on the number plate. You can only read a number where all three have a hole in the same place. But which three?": "Lege drei Fahrkarten übereinander auf die Zahlenplatte. Nur wo alle drei an derselben Stelle ein Loch haben, kannst du eine Zahl lesen. Aber welche drei?",
+"The label on your briefcase shows three stamps. The tickets have the same kind of stamps.": "Das Schild an deinem Koffer zeigt drei Stempel. Solche Stempel haben auch die Fahrkarten.",
+"You need the crown, the umbrella and the diamond. Tap those three tickets.": "Du brauchst die Krone, den Schirm und den Diamanten. Tippe diese drei Fahrkarten an.",
+"Crown, umbrella and diamond show a red 8, a yellow 7, a blue 1 and a white 3. The colours on the briefcase lock show where they go.": "Krone, Schirm und Diamant zeigen eine rote 8, eine gelbe 7, eine blaue 1 und eine weisse 3. Die Farben am Kofferschloss zeigen, wohin sie gehören.",
+"A soft click! Four numbers in four colours. Now try the briefcase.": "Ein leises Klicken! Vier Zahlen in vier Farben. Versuch es jetzt beim Koffer.",
+"Not these three. Compare the stamps with the label. Tap a ticket to take it back.": "Diese drei sind es nicht. Vergleiche die Stempel mit dem Schild. Tippe eine Karte an, um sie zurückzunehmen.",
+"Not these three. Have you looked at your briefcase yet?": "Diese drei sind es nicht. Hast du dir schon deinen Koffer angesehen?",
+"Only three fit. Tap one on the plate to take it back.": "Es passen nur drei. Tippe eine an, um sie zurückzunehmen.",
+"The locked briefcase": "Der verschlossene Koffer",
+"Four coloured wheels, and a label with three stamps. You have seen stamps like these somewhere in this compartment.": "Vier farbige Rädchen und ein Schild mit drei Stempeln. Solche Stempel hast du in diesem Abteil schon irgendwo gesehen.",
+"Look at the tickets on the little table. Three of them have the same stamps as the label.": "Schau dir die Fahrkarten auf dem Tischchen an. Drei davon haben dieselben Stempel wie das Schild.",
+"Each number you found has a colour. Set it on the wheel with the same colour.": "Jede gefundene Zahl hat eine Farbe. Stelle sie am Rädchen mit derselben Farbe ein.",
+"White 3, yellow 7, red 8, blue 1.": "Weiss 3, Gelb 7, Rot 8, Blau 1.",
+"Click. Your detective kit is still inside: a signal lantern, a duty roster and ten name badges.": "Klick. Deine Ausrüstung ist noch da: eine Signallampe, ein Dienstplan und zehn Namensschilder.",
+"The right numbers, but in the wrong order. Look at the colours above the wheels.": "Die richtigen Zahlen, aber in der falschen Reihenfolge. Achte auf die Farben über den Rädchen.",
+"The lock does not move.": "Das Schloss rührt sich nicht.",
+"Who was on watch tonight?": "Wer hatte heute Nacht Dienst?",
+"Ten stewards work on this train, but only five were on watch. The guard wrote: \"The first signal stands for the first hour, the second for the second. Its colour is the carriage.\" Pin the five right badges to their hours.": "Zehn Leute arbeiten in diesem Zug, aber nur fünf hatten Dienst. Der Zugführer hat notiert: «Das erste Signal steht für die erste Stunde, das zweite für die zweite. Seine Farbe ist der Wagen.» Hefte die fünf richtigen Schilder an ihre Stunde.",
+"Light the signal and write down the colours in the order they flash. Five signals, five hours.": "Schalte das Signal ein und notiere die Farben in der Reihenfolge, in der sie aufleuchten. Fünf Signale, fünf Stunden.",
+"The first signal is white, so look in the first hour under white: Ivor. Do the same for the second signal in the second hour, and so on.": "Das erste Signal ist weiss. Schau also in der 1. Stunde unter Weiss nach: Ivor. Mach es mit dem zweiten Signal in der 2. Stunde genauso und so weiter.",
+"The lantern goes dark. Light it again to watch once more.": "Die Lampe erlischt. Schalte sie nochmals ein, um alles erneut zu sehen.",
+"The roster is complete. The steward on watch unlocks the glass cover of the wireless for you.": "Der Dienstplan stimmt. Der diensthabende Steward schliesst dir die Glashaube des Radios auf.",
+"Somebody was not on watch at that hour. Tap a badge to take it back.": "Da hatte jemand zu dieser Stunde keinen Dienst. Tippe ein Schild an, um es zurückzunehmen.",
+", dark": ", dunkel",
+"The wireless on the shelf": "Das Radio auf der Ablage",
+"Somewhere in all this noise there is a station. No lamp and no needle will help you, only your ears. Turn the four dials and listen closely.": "Irgendwo in diesem Rauschen steckt ein Sender. Kein Lämpchen und kein Zeiger hilft dir, nur deine Ohren. Drehe an den vier Rädern und hör genau hin.",
+"Every dial whistles while you turn it. The closer you get, the lower the whistle. Exactly on the frequency it falls silent.": "Jedes Rad pfeift, wenn du daran drehst. Je näher du kommst, desto tiefer wird der Ton. Genau auf der Frequenz verstummt er.",
+"Work on one dial at a time. When its whistle is gone, a new instrument joins the music. The first dial belongs on 2.": "Nimm dir ein Rad nach dem anderen vor. Ist das Pfeifen weg, kommt ein neues Instrument dazu. Das erste Rad gehört auf 2.",
+"The station is 275.8.": "Der Sender ist 275.8.",
+"You need sound for this one.": "Für dieses Rätsel brauchst du Ton.",
+"\"Attention, Luzi Express! The Moonfall diamond has been stolen on board. A witness saw the thief wearing spectacles.\" You open a case file, and the door to the dining car unlocks.": "«Achtung, Luzi-Express! An Bord wurde der Moonfall-Diamant gestohlen. Laut einem Zeugen trug die gesuchte Person eine Brille.» Du legst eine Fallakte an, und die Tür zum Speisewagen geht auf.",
+"A table for six": "Ein Tisch für sechs",
+"Nobody talks to a detective on an empty stomach. Seat all six guests where they are happy. Tap a guest to hear about them, work out what they need, and drag them to their place.": "Mit leerem Magen redet niemand mit einer Detektivin. Gib allen sechs Gästen einen Platz, an dem sie sich wohlfühlen. Tippe einen Gast an, finde heraus, was er braucht, und ziehe ihn an seinen Platz.",
+"Ask yourself what each guest needs most: warmth, light, music, a view, privacy or speed.": "Überlege, was jeder Gast am meisten braucht: Wärme, Licht, Musik, Aussicht, Ruhe vor Blicken oder schnelles Essen.",
+"The Colonel is cold, so he belongs by the stove. The Baron wants to hide, and tired eyes need the chandelier.": "Der Oberst friert, also gehört er an den Ofen. Der Baron will sich verstecken, und müde Augen brauchen den Kronleuchter.",
+"Miss Pennywhistle: window. Dr Moss: chandelier. Colonel Brisk: stove. Baron Quill: dark alcove. Madame Orlova: piano. Mr Tock: kitchen.": "Miss Pennywhistle: Fenster. Dr. Moss: Kronleuchter. Oberst Brisk: Ofen. Baron Quill: dunkle Nische. Madame Orlova: Klavier. Herr Tock: Küche.",
+"Choose a guest first.": "Wähle zuerst einen Gast.",
+"Six happy guests, and everybody starts to talk. You write it all down in your case file. On the door, a brass plate slides aside and shows a number lock.": "Sechs zufriedene Gäste, und alle fangen an zu reden. Du schreibst alles in deine Fallakte. An der Tür schiebt sich eine Messingplatte zur Seite, dahinter ist ein Zahlenschloss.",
+"None of them is happy yet.": "Noch niemand ist zufrieden.",
+"Under the silver covers": "Unter den Silberhauben",
+"Dinner is served. Every guest ordered cherries for dessert, but not the same number.": "Es ist angerichtet. Alle Gäste haben Kirschen zum Dessert bestellt, aber nicht gleich viele.",
+"Tap a guest to lift the silver cover and count the cherries.": "Tippe einen Gast an, um die Silberhaube zu heben, und zähle die Kirschen.",
+"The lock on the door shows four of the six guests. The other two are only here to confuse you.": "Das Schloss an der Tür zeigt vier der sechs Gäste. Die anderen zwei sollen dich nur verwirren.",
+"Baron 6, Miss Pennywhistle 4, Colonel 5, Madame Orlova 2, Dr Moss 7, Mr Tock 3.": "Baron 6, Miss Pennywhistle 4, Oberst 5, Madame Orlova 2, Dr. Moss 7, Herr Tock 3.",
+"A lock with four faces": "Ein Schloss mit vier Gesichtern",
+"Four wheels, and above each one a small portrait of a guest.": "Vier Rädchen und über jedem ein kleines Bild eines Gastes.",
+"The guests themselves know the numbers. Have a look under the silver covers.": "Die Zahlen findest du bei den Gästen selbst. Schau unter die Silberhauben.",
+"Count the cherries of each guest, then enter them in the order shown on the lock.": "Zähle die Kirschen jedes Gastes und stelle sie in der Reihenfolge ein, die das Schloss zeigt.",
+"The code is ": "Der Code ist ",
+"The door swings open. Cold air, a smell of leather, and no light at all.": "Die Tür schwingt auf. Kalte Luft, der Geruch von Leder und überhaupt kein Licht.",
+"The four faces look unimpressed. Not that.": "Die vier Gesichter schauen unbeeindruckt. Das ist es nicht.",
+"Chalk marks in the dark": "Kreidezeichen im Dunkeln",
+"A porter's rule is nailed to the shelf: \"Every lamp has a trunk with the same chalk mark. Knock on all three. Begin with the lamp that has the least oil.\"": "Am Regal hängt eine Regel für die Gepäckträger: «Zu jeder Lampe gehört ein Koffer mit demselben Kreidezeichen. Klopfe an alle drei. Beginne bei der Lampe mit dem wenigsten Öl.»",
+"Move the torch slowly over the dark trunks. Something is written on them. Then look closely at the signs under the three lamps.": "Bewege die Taschenlampe langsam über die dunklen Koffer. Da steht etwas drauf. Schau dir dann die Zeichen unter den drei Lampen genau an.",
+"Both the sign and its colour must match a lamp. Knock on those three trunks, and begin with the lamp that holds the least oil.": "Zeichen und Farbe müssen zu einer Lampe passen. Klopfe an diese drei Koffer und beginne bei der Lampe mit dem wenigsten Öl.",
+"Red eye, gold key, white hat.": "Rotes Auge, goldener Schlüssel, weisser Hut.",
+"The tall wardrobe trunk springs open. In it lies a single glove for the left hand, stained with ink. That goes into your case file. Behind it: a hidden door.": "Der hohe Schrankkoffer springt auf. Darin liegt ein einzelner Handschuh für die linke Hand, voller Tinte. Der kommt in deine Fallakte. Dahinter ist eine geheime Tür.",
+"Something clicks. The right trunks, but not the right order.": "Etwas klickt. Die richtigen Koffer, aber nicht die richtige Reihenfolge.",
+"Three dull thuds. Only old shirts in there. Begin again.": "Dreimal dumpfes Pochen. Da sind nur alte Hemden drin. Fang nochmals an.",
+"Smile, please": "Bitte lächeln",
+"The photographer needs three portraits for your file. Press the shutter at the very moment somebody walks past with the same hat and the same colour as in the frame.": "Der Fotograf braucht drei Porträts für deine Akte. Drücke genau dann ab, wenn jemand mit demselben Hut und derselben Farbe wie auf dem Bild vorbeigeht.",
+"Hat and colour must both match. Many passers-by share only one of them.": "Hut und Farbe müssen beide stimmen. Bei vielen Passanten passt nur eines davon.",
+"They always walk past in the same order. Count the beat and press just as yours appears.": "Sie gehen immer in derselben Reihenfolge vorbei. Zähle im Takt mit und drücke ab, sobald die richtige Person kommt.",
+"Every miss slows them down a little. After a few misses it is comfortably slow.": "Nach jedem Fehlversuch gehen sie etwas langsamer. Nach ein paar Versuchen ist es ganz gemütlich.",
+"Frame shows ": "Das Bild zeigt ",
+"Three perfect portraits. The photographer switches on the lights of the route map for you.": "Drei perfekte Porträts. Der Fotograf schaltet dir die Lichter der Streckenkarte ein.",
+"Got it!": "Im Kasten!",
+"Blurred! They walk a little slower for you now.": "Verwackelt! Sie gehen jetzt etwas langsamer für dich.",
+"The secret stops": "Die geheimen Halte",
+"The train made stops tonight that are on no timetable. The stations light up one after another. Trace the same route with your finger or mouse, or tap the stations in order.": "Der Zug hat heute Nacht an Orten gehalten, die in keinem Fahrplan stehen. Die Bahnhöfe leuchten nacheinander auf. Fahre dieselbe Strecke mit dem Finger oder der Maus nach oder tippe die Bahnhöfe der Reihe nach an.",
+"Say the route out loud as a shape: across, back, across.": "Sag dir die Strecke laut als Form vor: hinüber, zurück, hinüber.",
+"You can replay the route as often as you like before you begin.": "Du kannst dir die Strecke beliebig oft zeigen lassen, bevor du beginnst.",
+"Number the stations clockwise from the top, 1 to 7. This route is ": "Nummeriere die Bahnhöfe von oben im Uhrzeigersinn, 1 bis 7. Diese Strecke ist ",
+"Your turn.": "Du bist dran.",
+"The lights go out. Watch the route again.": "Die Lichter gehen aus. Schau dir die Strecke nochmals an.",
+"The whole map glows. Beside it, the film projector starts to hum.": "Die ganze Karte leuchtet. Daneben beginnt der Filmprojektor zu surren.",
+"Right!": "Richtig!",
+"The midnight film": "Der Mitternachtsfilm",
+"Somebody left a camera running tonight. Put the three reels on the projector and watch closely. Somebody has scratched signs into the film, and their order matters.": "Jemand hat heute Nacht eine Kamera laufen lassen. Lege die drei Filmrollen ein und schau genau hin. In den Film wurden Zeichen geritzt, und ihre Reihenfolge ist wichtig.",
+"Four signs flash up, one after another. Say their names out loud while you watch.": "Nacheinander tauchen vier Zeichen auf. Sag ihre Namen beim Zuschauen laut vor dich hin.",
+"You can watch the film as often as you like. Two of the six signs never appear: the star and the bell.": "Du kannst den Film beliebig oft ansehen. Zwei der sechs Zeichen kommen nie vor: der Stern und die Glocke.",
+"Key, moon, hat, diamond.": "Schlüssel, Mond, Hut, Diamant.",
+"Midnight. The Luzi Express crosses the mountains.": "Mitternacht. Der Luzi-Express fährt durch die Berge.",
+"One o'clock. A shadow slips out of a compartment.": "Ein Uhr. Ein Schatten schleicht aus einem Abteil.",
+"Two o'clock. The glass is suddenly empty.": "Zwei Uhr. Die Vitrine ist plötzlich leer.",
+"Three o'clock. Something heavy vanishes into the mail van.": "Drei Uhr. Etwas Schweres verschwindet im Postwagen.",
+"The film runs out, but you have seen enough. The door to the mail van unlocks.": "Der Film ist zu Ende, aber du hast genug gesehen. Die Tür zum Postwagen geht auf.",
+"The projector rattles. That is not how it was. Tap a sign to take it back, or watch again.": "Der Projektor rattert. So war es nicht. Tippe ein Zeichen an, um es zurückzunehmen, oder schau den Film nochmals.",
+"The sorting rack": "Das Postregal",
+"An undelivered telegram is stuck behind this rack. The nine flaps are linked inside: when you move one, its neighbours move too. Only when all nine stand open will the rack let go of it.": "Hinter diesem Regal klemmt ein Telegramm, das nie zugestellt wurde. Die neun Klappen hängen zusammen: Bewegst du eine, bewegen sich ihre Nachbarn mit. Erst wenn alle neun offen stehen, gibt das Regal das Telegramm frei.",
+"A flap moves itself and the ones directly above, below, left and right of it. Pulling the same flap twice changes nothing.": "Eine Klappe bewegt sich selbst und die direkt darüber, darunter, links und rechts davon. Zweimal dieselbe Klappe ändert nichts.",
+"The order does not matter, only which flaps you use. Close everything and think about a pattern that looks the same from every side.": "Die Reihenfolge spielt keine Rolle, nur welche Klappen du benutzt. Schliesse alle und denk an ein Muster, das von jeder Seite gleich aussieht.",
+"top left": "oben links",
+"top middle": "oben Mitte",
+"top right": "oben rechts",
+"middle left": "Mitte links",
+"centre": "ganz in der Mitte",
+"middle right": "Mitte rechts",
+"bottom left": "unten links",
+"bottom middle": "unten Mitte",
+"bottom right": "unten rechts",
+"From where you are now, tap each of these once: ": "Tippe von hier aus jede dieser Klappen einmal an: ",
+"All nine flaps stand open, and a crumpled telegram drops out. It is about five bottles.": "Alle neun Klappen stehen offen, und ein zerknittertes Telegramm fällt heraus. Es geht darin um fünf Flaschen.",
+"Five bottles, one poison": "Fünf Flaschen, ein Gift",
+"The thief peeled the labels off, and one of these bottles is deadly. The telegram tells you where each one stands. Tap a label, then the bottle it belongs to.": "Jemand hat die Etiketten abgelöst, und eine dieser Flaschen ist tödlich. Das Telegramm verrät, wo welche steht. Tippe ein Etikett an und dann die Flasche, zu der es gehört.",
+"Begin at the left-hand end with Perfume and Poison. Three bottles are left for Ink, Medicine and Syrup.": "Beginne ganz links mit Parfüm und Gift. Für Tinte, Medizin und Sirup bleiben drei Flaschen.",
+"Medicine and Syrup need two bottles next to each other. If Medicine stood third, it would be in the middle, and that is not allowed.": "Medizin und Sirup brauchen zwei Flaschen nebeneinander. Stünde die Medizin auf Platz drei, wäre sie in der Mitte, und das darf nicht sein.",
+"From left to right: Perfume, Poison, Ink, Medicine, Syrup.": "Von links nach rechts: Parfüm, Gift, Tinte, Medizin, Sirup.",
+"Perfume is vain and leads from the left-hand side.": "Ganz links steht das Parfüm, eitel und fein.",
+"Poison stands next to it, with nothing to hide.": "Gleich daneben will das Gift zu Hause sein.",
+"Straight to the left of Syrup the Medicine stands.": "Direkt links vom Sirup steht die Medizin.",
+"The middle bottle never healed anybody's hands.": "In der Mitte ist ganz sicher kein Heilmittel drin.",
+"no label": "kein Etikett",
+"Choose a label first.": "Wähle zuerst ein Etikett.",
+"Every label is back in its place. Under the shelf a flap falls open: three empty money bags and a heap of old coins.": "Jedes Etikett ist wieder an seinem Platz. Unter dem Regal klappt ein Fach auf: drei leere Geldbeutel und ein Haufen alter Münzen.",
+"The safe on the scales": "Der Tresor mit der Waage",
+"This safe has no key and no numbers, only three hooks for three bags of coins. How many coins go into each bag is engraved in the door.": "Dieser Tresor hat weder Schlüssel noch Zahlen, nur drei Haken für drei Beutel mit Münzen. Wie viele Münzen in jeden Beutel gehören, ist in die Tür graviert.",
+"Start with a small number in the left bag and work out the other two from it. Then count all the coins.": "Beginne links mit einer kleinen Zahl und leite daraus die anderen beiden ab. Zähle dann alle Münzen zusammen.",
+"With two coins on the left you would need four in the middle and eight on the right. That makes only fourteen, so the left bag needs a little more.": "Mit zwei Münzen links bräuchtest du vier in der Mitte und acht rechts. Das gibt nur vierzehn, links muss also etwas mehr hinein.",
+"Left 3, middle 5, right 10.": "Links 3, Mitte 5, rechts 10.",
+"Eighteen coins will move me, not one less.": "Genau achtzehn Münzen, dann bin ich bereit.",
+"The middle bag holds two more than the left, no guess.": "Die Mitte hat zwei mehr als die linke Seit’.",
+"The right one holds twice what the middle can hold.": "Rechts ist doppelt so viel wie in der Mitte drin.",
+"Weigh them well, detective, and watch me unfold.": "Wieg gut ab, denn vor dir liegt der Gewinn.",
+"Left": "Links",
+"Middle": "Mitte",
+"Right": "Rechts",
+"The bags are still empty.": "Die Beutel sind noch leer.",
+"The safe swings open. There it is, the Moonfall diamond, wrapped in a ticket to Port Sable! Now you know enough to name the thief.": "Der Tresor schwingt auf. Da ist er, der Moonfall-Diamant, eingewickelt in eine Fahrkarte nach Port Sable! Jetzt weisst du genug, um den Fall zu lösen.",
+"The safe does not budge. None of its rules is kept.": "Der Tresor rührt sich nicht. Keine seiner Regeln ist erfüllt.",
+" coin": " Münze",
+" coins": " Münzen",
+" in all": " insgesamt",
+"Who stole the diamond?": "Wer hat den Diamanten gestohlen?",
+"All six suspects are sitting in front of you. Your case file holds three pieces of evidence. Only one person fits all of them.": "Alle sechs Verdächtigen sitzen vor dir. In deiner Fallakte sind drei Beweise. Nur auf eine Person treffen alle zu.",
+"Go through the evidence one by one and rule people out. You can look at the faces as well.": "Geh die Beweise einzeln durch und schliesse Leute aus. Schau dir auch die Gesichter an.",
+"The thief wears spectacles. That rules out the Colonel and the Baron. The glove rules out everybody who is right-handed.": "Die gesuchte Person trägt eine Brille. Damit fallen der Oberst und der Baron weg. Der Handschuh schliesst alle Rechtshänder aus.",
+"Dr Moss is going to Marrowby. Only Miss Pennywhistle wears spectacles, is left-handed and travels to Port Sable.": "Dr. Moss reist nach Marrowby. Nur Miss Pennywhistle trägt eine Brille, ist Linkshänderin und reist nach Port Sable.",
+"Miss Pennywhistle drops her brushes. \"And I would have painted it so beautifully,\" she sighs. The case is closed!": "Miss Pennywhistle lässt ihre Pinsel fallen. «Dabei hätte ich ihn so schön gemalt», seufzt sie. Der Fall ist gelöst!",
+" has an answer for everything. One piece of evidence does not fit. Look again.": " hat auf alles eine Antwort. Nicht jeder Beweis passt. Schau nochmals genau hin.",
+"Everything you know about the Moonfall diamond.": "Alles, was du über den Moonfall-Diamanten weisst.",
+"Nothing yet.": "Noch nichts.",
+"You have four coloured numbers. Set them on the coloured wheels of the briefcase lock.": "Du hast vier farbige Zahlen. Stelle sie an den farbigen Rädchen des Kofferschlosses ein.",
+"Look at the briefcase first, then at the tickets on the table.": "Schau dir zuerst den Koffer an und dann die Fahrkarten auf dem Tisch.",
+"There is a signal lantern on the seat now, with a duty roster and name badges.": "Auf dem Sitz liegen jetzt eine Signallampe, ein Dienstplan und Namensschilder.",
+"The wireless has lost its glass cover. Turn the sound up and listen.": "Die Glashaube des Radios ist weg. Mach den Ton lauter und hör hin.",
+"The guests are standing about. Find out where each of them wants to sit.": "Die Gäste stehen herum. Finde heraus, wer wo sitzen möchte.",
+"Lift the silver covers, then look at the lock on the door.": "Schau unter die Silberhauben und dann auf das Schloss an der Tür.",
+"There is a torch on the crate.": "Auf der Kiste liegt eine Taschenlampe.",
+"Take your torch to the dark trunks and read the porter's rule.": "Geh mit der Taschenlampe zu den dunklen Koffern und lies die Regel am Regal.",
+"The photographer needs your help first.": "Zuerst braucht der Fotograf deine Hilfe.",
+"The route map has lit up.": "Die Streckenkarte leuchtet.",
+"The film projector is humming. Put a film on.": "Der Filmprojektor surrt. Lege einen Film ein.",
+"Something is stuck behind the sorting rack.": "Hinter dem Postregal klemmt etwas.",
+"You have the telegram now. Work out what is in which bottle.": "Du hast jetzt das Telegramm. Finde heraus, was in welcher Flasche ist.",
+"You have bags and coins. The safe tells you how many go where.": "Du hast Beutel und Münzen. Am Tresor steht, wie viele wohin gehören.",
+"You have all the evidence. Open your case file and name the thief.": "Du hast alle Beweise. Öffne deine Fallakte und sag, wer es war.",
+"Midnight on the Luzi Express. You are a detective on holiday, but somebody has put a lock on your briefcase. Take a look at it first.": "Mitternacht im Luzi-Express. Du bist Detektivin und eigentlich in den Ferien, aber jemand hat ein Schloss an deinen Koffer gehängt. Schau ihn dir zuerst an.",
+"The dining car. Six guests stand about and glare at the tables. One of them could be the thief.": "Der Speisewagen. Sechs Gäste stehen herum und schauen mürrisch auf die Tische. Jemand von ihnen könnte den Diamanten haben.",
+"Pitch dark. Trunks up to the ceiling, and three oil lamps on a shelf.": "Stockdunkel. Koffer bis unter die Decke und drei Öllampen auf einem Regal.",
+"The saloon car. A photographer waves at you. There is a route map on the wall and an old film projector.": "Der Salonwagen. Ein Fotograf winkt dir zu. An der Wand hängt eine Streckenkarte, daneben steht ein alter Filmprojektor.",
+"The mail van, the end of the train. If the diamond is still on board, it is in here.": "Der Postwagen, das Ende des Zuges. Wenn der Diamant noch an Bord ist, dann hier.",
+"Five bottles without labels. One of them smells of almonds. Better not to guess.": "Fünf Flaschen ohne Etikett. Eine riecht nach Mandeln. Hier rätst du besser nicht.",
+"The wireless sits under a locked glass cover. Only the steward on watch can open it.": "Das Radio steht unter einer verschlossenen Glashaube. Nur der diensthabende Steward kann sie öffnen.",
+"Far too dark. You cannot see your own hand in here.": "Viel zu dunkel. Du siehst hier die Hand vor Augen nicht.",
+"The map is dark. The photographer clears his throat.": "Die Karte ist dunkel. Der Fotograf räuspert sich.",
+"The projector has no power yet.": "Der Projektor hat noch keinen Strom.",
+"There is a brass plate, but it stays shut. The guests want their dinner first.": "Da ist eine Messingplatte, aber sie bleibt zu. Die Gäste wollen zuerst essen.",
+"Three empty hooks and an engraved riddle. You would need something to hang on them.": "Drei leere Haken und ein eingraviertes Rätsel. Du bräuchtest etwas, das du daran hängen kannst.",
+"The briefcase is open.": "Der Koffer ist offen.",
+"The roster is complete.": "Der Dienstplan ist vollständig.",
+"The wireless plays soft dance music.": "Aus dem Radio kommt leise Tanzmusik.",
+"Everybody is chatting happily.": "Alle plaudern vergnügt.",
+"The trunks have told you everything.": "Die Koffer haben dir alles verraten.",
+"The photographer is developing his pictures.": "Der Fotograf entwickelt seine Bilder.",
+"The route map glows.": "Die Streckenkarte leuchtet.",
+"The film has run out.": "Der Film ist zu Ende.",
+"All nine flaps are open.": "Alle neun Klappen sind offen.",
+"Every bottle has its label again.": "Jede Flasche hat wieder ihr Etikett.",
+"The safe is empty now.": "Der Tresor ist jetzt leer.",
+"It does not open. Something in this room is not finished yet.": "Sie geht nicht auf. In diesem Wagen ist noch etwas zu tun.",
+"No handle, no hinge, only a brass magnifying glass. The three lamps seem to know more.": "Kein Griff, kein Scharnier, nur eine Lupe aus Messing. Die drei Lampen scheinen mehr zu wissen.",
+"Click. At last, a bit of light.": "Klick. Endlich etwas Licht.",
+"Give me a hint": "Gib mir einen Tipp",
+"Another hint": "Noch ein Tipp",
+"Tell me the answer": "Verrate mir die Lösung",
+"The way out is open.": "Der Weg nach draussen ist frei.",
+"Sound on": "Ton an",
+"Sound off": "Ton aus",
+"Not a single hint. Scotland Yard would like a word with you.": "Kein einziger Tipp. Scotland Yard würde dich gern kennenlernen.",
+"Sharp eyes, sharp mind. The train crew salutes you.": "Scharfe Augen, scharfer Verstand. Die ganze Zugmannschaft salutiert.",
+"The thief is caught before breakfast, and that is what counts.": "Der Fall ist vor dem Frühstück gelöst, und nur das zählt.",
+"Continue the case": "Fall weiterlösen",
+"Try the lock": "Schloss versuchen",
+"Your briefcase label:": "Dein Kofferschild:",
+"Light the signal": "Signal einschalten",
+"Duty roster, by carriage": "Dienstplan nach Wagen",
+"Hour": "Std.",
+"Turn the sound on": "Ton einschalten",
+"Guest list": "Gästeliste",
+"Tap a guest to read about them.": "Tippe einen Gast an, um mehr zu erfahren.",
+"Click!": "Klick!",
+"Show the route again": "Strecke nochmals zeigen",
+"Which signs were on the film, and in which order?": "Welche Zeichen waren im Film, und in welcher Reihenfolge?",
+"Watch the film again": "Film nochmals ansehen",
+"Close all flaps": "Alle Klappen schliessen",
+"Hang the bags on the hooks": "Beutel an die Haken hängen",
+"Knocks so far": "Bisher geklopft",
+"Dining car with six places": "Speisewagen mit sechs Plätzen",
+"A film in the round light of the projector": "Ein Film im runden Licht des Projektors",
+"You have not met the other passengers yet.": "Die anderen Fahrgäste hast du noch nicht kennengelernt.",
+"hour": "Stunde",
+"Wheel": "Rädchen",
+"Ticket": "Fahrkarte",
+"Signal lantern": "Signallampe",
+"Take back": "Zurücknehmen",
+"Trunk": "Koffer",
+"Station": "Bahnhof",
+"Film reel": "Filmrolle",
+"Flap": "Klappe",
+"open": "offen",
+"closed": "geschlossen",
+"Bottle": "Flasche",
+"Bag": "Beutel",
+"Dial": "Rad",
+"Label: crown, umbrella, diamond": "Schild: Krone, Schirm, Diamant",
+"bell": "Glocke",
+"star": "Stern",
+"umb": "Schirm",
+"eye": "Auge",
+"crown": "Krone",
+"dia": "Diamant",
+"moon": "Mond",
+"key": "Schlüssel",
+"hat": "Hut",
+"red": "Rot",
+"yellow": "Gelb",
+"blue": "Blau",
+"white": "Weiss",
+"green": "Grün",
+"gold": "Gold",
+"top hat": "Zylinder",
+"bowler": "Melone",
+"beret": "Baskenmütze"
+},
+tr=t=>EN?t:DE[t]??t;
+document.documentElement.lang=LANG;
+if(EN)addEventListener('DOMContentLoaded',()=>{document.title='The Luzi Express';document.querySelectorAll('[data-en]').forEach(e=>{e.textContent=e.dataset.en})});
+
 const $=i=>document.getElementById(i),KEY='luzi-express-v1';
 const NEW=()=>({room:0,done:{},inv:[],t:0,hints:0,hl:{},on:0,end:0});
 let S=NEW(),sound=true,panelId=null,cleanup=null,playing=false,timer;
@@ -204,12 +534,12 @@ coat=(c,x='')=>P('M-44 0Q-44-38-14-43L0-26 14-43Q44-38 44 0Z',c)+P('M14-43Q44-38
 specs=C(-9,-74,8,'none','stroke="#0d2029" stroke-width="2.6"')+C(9,-74,8,'none','stroke="#0d2029" stroke-width="2.6"')+L('M-1-75H1M-17-76L-23-78M17-76L23-78','#0d2029',2.6),
 smile=L('M-6-57Q0-53 6-57','#0d2029',2);
 const PL={
-brisk:{n:'Colonel Brisk',s:5,f:'Left-handed. Travelling to Port Sable.',a:face('#e8b48f',P('M-15-60Q-6-68 0-62 6-68 15-60 6-55 0-58-6-55-15-60Z','#f1f1ea'))+coat('#8a2b3a',C(-22,-20,4,'#dfb15f')+C(-22,-9,4,'#dfb15f')+L('M-32-28H-14','#dfb15f',4))+P('M-25-88Q-24-112 0-112T25-88Z','#3c4a2f')+R(-27,-91,54,7,'#0d2029',3)+C(0,-101,4,'#dfb15f')},
-orlova:{n:'Madame Orlova',s:2,f:'Wears spectacles. Right-handed. Travelling to Port Sable.',a:C(0,-108,15,'#1b1b22')+P('M-28-62Q-32-104 0-104T28-62L20-66Q20-90 0-90T-20-66Z','#1b1b22')+face('#f3cdb0',P('M-6-58Q0-62 6-58 0-52-6-58Z','#c4273c'))+coat('#6a3f86',[0,1,2,3,4].map(i=>C(-14+i*7,-34+(i%4?5:0),3.2,'#fff')).join(''))+specs+C(-23,-62,3,'#dfb15f')+C(23,-62,3,'#dfb15f')},
-moss:{n:'Dr Moss',s:7,f:'Wears spectacles. Left-handed. Travelling to Marrowby.',a:P('M-26-58Q-32-100 0-101T26-58L18-80H-18Z','#e9e6dd')+face('#8d5a3c',P('M-20-64Q-18-38 0-36 18-38 20-64 10-54 0-56-10-54-20-64Z','#e9e6dd')+L('M-5-52H5','#0d2029',2))+coat('#e9efef',L('M-14-42Q-12-14 2-14T14-42','#35626d',3)+C(2,-12,5,'#6f98a0'))+specs},
-penny:{n:'Miss Pennywhistle',s:4,f:'Wears spectacles. Left-handed. Travelling to Port Sable.',a:P('M-30-48Q-36-102 0-102T30-48Q20-52 20-76H-20Q-20-52-30-48Z','#d9652c')+face('#f6d3b8',smile+C(-15,-64,1.4,'#c98')+C(15,-64,1.4,'#c98'))+P('M-30-94Q-26-116 6-112 30-108 26-92 0-100-30-94Z','#1f6f78')+C(4,-114,4,'#1f6f78')+coat('#3f8f86',C(-24,-16,5,'#f2b04a')+C(-14,-8,4,'#ff6b57')+C(22,-14,4,'#f6ead2'))+specs},
-quill:{n:'Baron Quill',s:6,f:'Left-handed. Travelling to Marrowby.',a:face('#eec3a2',L('M-13-60Q-5-64 0-60 5-64 13-60','#1b1b22',3))+P('M-23-78Q-24-90-20-94H20Q24-90 23-78L18-88H-18Z','#1b1b22')+coat('#1d2630',P('M-8-38L0-32 8-38 8-26 0-31-8-26Z','#c4273c')+P('M-30-24h12l-3 10h-6z','#f6ead2'))+R(-18,-128,36,34,'#1b1b22',2)+R(-18,-104,36,6,'#c4273c')+R(-30,-96,60,6,'#1b1b22',3)},
-tock:{n:'Mr Tock',s:3,f:'Wears spectacles. Right-handed. Travelling to Marrowby.',a:P('M-25-60Q-32-76-24-86L-20-62ZM25-60Q32-76 24-86L20-62Z','#7b6a5a')+face('#d99f78',smile+L('M-10-92Q-2-97 6-94','#fff',3,'opacity=".5"'))+coat('#5c7d3a',L('M-20-14Q-6-4 8-14','#dfb15f',2.5)+C(12,-14,7,'#dfb15f')+C(12,-14,4.5,'#f6ead2'))+specs}};
+brisk:{n:tr('Colonel Brisk'),s:5,f:tr('Left-handed. Travelling to Port Sable.'),a:face('#e8b48f',P('M-15-60Q-6-68 0-62 6-68 15-60 6-55 0-58-6-55-15-60Z','#f1f1ea'))+coat('#8a2b3a',C(-22,-20,4,'#dfb15f')+C(-22,-9,4,'#dfb15f')+L('M-32-28H-14','#dfb15f',4))+P('M-25-88Q-24-112 0-112T25-88Z','#3c4a2f')+R(-27,-91,54,7,'#0d2029',3)+C(0,-101,4,'#dfb15f')},
+orlova:{n:'Madame Orlova',s:2,f:tr('Wears spectacles. Right-handed. Travelling to Port Sable.'),a:C(0,-108,15,'#1b1b22')+P('M-28-62Q-32-104 0-104T28-62L20-66Q20-90 0-90T-20-66Z','#1b1b22')+face('#f3cdb0',P('M-6-58Q0-62 6-58 0-52-6-58Z','#c4273c'))+coat('#6a3f86',[0,1,2,3,4].map(i=>C(-14+i*7,-34+(i%4?5:0),3.2,'#fff')).join(''))+specs+C(-23,-62,3,'#dfb15f')+C(23,-62,3,'#dfb15f')},
+moss:{n:tr('Dr Moss'),s:7,f:tr('Wears spectacles. Left-handed. Travelling to Marrowby.'),a:P('M-26-58Q-32-100 0-101T26-58L18-80H-18Z','#e9e6dd')+face('#8d5a3c',P('M-20-64Q-18-38 0-36 18-38 20-64 10-54 0-56-10-54-20-64Z','#e9e6dd')+L('M-5-52H5','#0d2029',2))+coat('#e9efef',L('M-14-42Q-12-14 2-14T14-42','#35626d',3)+C(2,-12,5,'#6f98a0'))+specs},
+penny:{n:tr('Miss Pennywhistle'),s:4,f:tr('Wears spectacles. Left-handed. Travelling to Port Sable.'),a:P('M-30-48Q-36-102 0-102T30-48Q20-52 20-76H-20Q-20-52-30-48Z','#d9652c')+face('#f6d3b8',smile+C(-15,-64,1.4,'#c98')+C(15,-64,1.4,'#c98'))+P('M-30-94Q-26-116 6-112 30-108 26-92 0-100-30-94Z','#1f6f78')+C(4,-114,4,'#1f6f78')+coat('#3f8f86',C(-24,-16,5,'#f2b04a')+C(-14,-8,4,'#ff6b57')+C(22,-14,4,'#f6ead2'))+specs},
+quill:{n:'Baron Quill',s:6,f:tr('Left-handed. Travelling to Marrowby.'),a:face('#eec3a2',L('M-13-60Q-5-64 0-60 5-64 13-60','#1b1b22',3))+P('M-23-78Q-24-90-20-94H20Q24-90 23-78L18-88H-18Z','#1b1b22')+coat('#1d2630',P('M-8-38L0-32 8-38 8-26 0-31-8-26Z','#c4273c')+P('M-30-24h12l-3 10h-6z','#f6ead2'))+R(-18,-128,36,34,'#1b1b22',2)+R(-18,-104,36,6,'#c4273c')+R(-30,-96,60,6,'#1b1b22',3)},
+tock:{n:tr('Mr Tock'),s:3,f:tr('Wears spectacles. Right-handed. Travelling to Marrowby.'),a:P('M-25-60Q-32-76-24-86L-20-62ZM25-60Q32-76 24-86L20-62Z','#7b6a5a')+face('#d99f78',smile+L('M-10-92Q-2-97 6-94','#fff',3,'opacity=".5"'))+coat('#5c7d3a',L('M-20-14Q-6-4 8-14','#dfb15f',2.5)+C(12,-14,7,'#dfb15f')+C(12,-14,4.5,'#f6ead2'))+specs}};
 const plant=(id,x,y,s=1,e='')=>G(x,y,s,PL[id].a,e);
 // passers-by for the photograph: hat shape s, colour c
 const GC=['#ff6b57','#46b98a','#f2b04a'],GN=['red','green','yellow'],GS=['top hat','bowler','beret'];
@@ -227,8 +557,8 @@ const sack='M42 34Q60 44 78 34 70 52 84 70 108 100 106 138 102 176 60 176T14 138
 const gem=P('M-26-28H26L46-4 0 46-46-4Z','#bff1ff')+P('M-26-28L-14-4H-46ZM26-28L14-4H46Z','#7fd3ee')+P('M-14-4H14L0 46Z','#8fe0f7')+P('M-26-28H26L14-4H-14Z','#eafcff')+P('M14-4H46L0 46Z','#57b4d6');
 const BOT=[['M-7-70H7V-56Q26-50 26-26 26 0 0 0T-26-26Q-26-50-7-56Z','#e58fb1',-34],['M-9-118H9V-90L30-60V0H-30V-60L-9-90Z','#7dbb5c',-52],['M-10-60H10V-48H32V0H-32V-48H-10Z','#3f6fd8',-30],['M-9-96H9V-74H24V0H-24V-74H-9Z','#f6ead2',-44],['M-8-128H8V-88Q26-78 26-50V0H-26V-50Q-26-78-8-88Z','#d9652c',-60]],
 bottle=i=>{const[d,c,y]=BOT[i];return`<clipPath id="bt${i}"><path d="${d}"/></clipPath>`+P(d,'#d8eef0','opacity=".22"')+`<g clip-path="url(#bt${i})">${R(-40,y,80,140,c)}${R(-40,y,80,4,'#fff',0,'opacity=".5"')}</g>`+P(d,'none','stroke="#eef8f8" stroke-width="3"')+R(-10,+d.match(/^M-?\d+(-\d+)/)[1]-10,20,12,'#a07a5c',3)},
-POT=['Perfume','Poison','Ink','Medicine','Syrup'];
-const ITEMS={case:['Case file',trav],wand:['Torch',wand],wren:['Left-hand glove',glove],note:['Telegram',paper],vials:['Three money bags',G(-60,-62,.62,'')+[-24,0,24].map((x,i)=>G(x-22,-34+(i%2)*10,.37,P(sack,'#a07a5c')+L('M40 40Q60 50 80 40','#4d2c22',7))).join('')],dia:['The Moonfall diamond',gem],stub:['Ticket to Port Sable',P('M-44-22H44V-6a6 6 0 0 0 0 12V22H-44V6a6 6 0 0 0 0-12Z','#f6e2ae')+R(-34,-14,46,8,'#8a2b3a')+R(-34,2,56,5,'#4d2c22')+C(32,-10,5,'#0d2029')]};
+POT=[tr('Perfume'),tr('Poison'),tr('Ink'),tr('Medicine'),tr('Syrup')];
+const ITEMS={case:[tr('Case file'),trav],wand:[tr('Torch'),wand],wren:[tr('Left-hand glove'),glove],note:[tr('Telegram'),paper],vials:[tr('Three money bags'),G(-60,-62,.62,'')+[-24,0,24].map((x,i)=>G(x-22,-34+(i%2)*10,.37,P(sack,'#a07a5c')+L('M40 40Q60 50 80 40','#4d2c22',7))).join('')],dia:[tr('The Moonfall diamond'),gem],stub:[tr('Ticket to Port Sable'),P('M-44-22H44V-6a6 6 0 0 0 0 12V22H-44V6a6 6 0 0 0 0-12Z','#f6e2ae')+R(-34,-14,46,8,'#8a2b3a')+R(-34,2,56,5,'#4d2c22')+C(32,-10,5,'#0d2029')]};
 const itemSvg=(k,s=100)=>svg('-56 -52 112 104',ITEMS[k][1]);
 
 /* ---------- rooms ---------- */
@@ -242,31 +572,31 @@ const lamp=(x,y)=>C(x,y,120,'url(#gGlow)','class="flick"')+P(`M${x-14} ${y-22}h2
 const planks=(a,b)=>R(0,0,1000,600,a)+[...Array(11)].map((_,i)=>R(i*100-2,0,4,560,b)).join('');
 const carpet=floor('#6b1f2c','#dfb15f')+[...Array(10)].map((_,i)=>P(`M${50+i*100} 562l22 14-22 14-22-14z`,'#dfb15f','opacity=".5"')).join('');
 const ROOMS=[
-{name:'Compartment seven',draw:()=>planks('url(#gWood)','#4d2c22')+R(0,0,1000,26,'#4d2c22')+R(0,250,1000,8,'#dfb15f',0,'opacity=".5"')+lamp(700,120)
+{name:tr('Compartment seven'),draw:()=>planks('url(#gWood)','#4d2c22')+R(0,0,1000,26,'#4d2c22')+R(0,250,1000,8,'#dfb15f',0,'opacity=".5"')+lamp(700,120)
  +R(334,64,322,262,'url(#gBrass)',10)+windowScene()+R(490,80,8,230,'#a07a5c')+carpet
  +seat(20,300)
- +hot('radio','Wireless on the shelf',R(24,186,290,12,'#a07a5c',3)+P('M54 186V112Q54 56 149 56T244 112V186Z','#4d2c22')+P('M68 176V114Q68 70 149 70T230 114V120H68Z','#dfb15f')+[84,104,124,144,164,184,204].map(x=>L(`M${x+4} 112V${84+Math.abs(x-144)/6}`,'#4d2c22',4)).join('')+[84,128,170,214].map(x=>C(x,150,13,'url(#gBrass)')).join('')+(has('glass')?'':R(44,48,210,140,'#d8eef0',10,'opacity=".3" stroke="#dfb15f" stroke-width="6"')),30,42,250,160)
- +hot('case','Locked briefcase under the seat',G(170,535,2.1,R(-46,-20,92,40,has('case')?'#8a5a3c':'#6e3a28',4)+R(-46,-3,92,5,'#3a1d15')+R(-26,-8,12,14,'#dfb15f',2)+R(14,-8,12,14,'#dfb15f',2)+L('M-12-20v-7h24v7','#3a1d15',4)),60,480,220,102)
- +(has('case')?hot('glass','Signal lantern and name badges',R(120,424,86,14,'#0d2029',3)+P('M126 424V354Q126 336 163 336T200 354V424Z','#1d2630')+L('M146 336Q163 308 180 336','#1d2630',6)+C(163,384,27,'#ffd9a0')+C(163,384,19,'#ff6b57')+[0,1,2].map(i=>R(222+i*8,392+i*14,66,24,i%2?'#dfb15f':'#f6ead2',4,'stroke="#0d2029" stroke-width="2"')).join(''),104,304,206,146):'')
- +hot('tickets','Tickets on the little table',R(360,366,270,18,'#8a5a3c',4)+R(486,384,18,156,'#4d2c22')+[0,1,2,3,4,5,6].map(i=>`<g transform="translate(${388+i*36} 352) rotate(${-9+i*3})">${R(-26,-22,54,34,i%2?'#f6ead2':'#e9b96f',4,'stroke="#0d2029" stroke-width="2"')}${C(-14,-10,3,'#0d2029')}${C(-15,2,3,'#0d2029')}</g>`).join(''),356,318,280,80)
- +(has('radio')?hot('exit','Door to the dining car, open',doorArt(760,1),760,130,200,440):hot('stuckdoor','Compartment door',doorArt(760,0),760,130,200,440))},
-{name:'The dining car',draw:()=>planks('url(#gWood)','#4d2c22')+carpet
- +hot(has('plants')?'pots':'plants',has('plants')?'Lift the silver covers':'Six guests without a seat',`<svg width="764" height="600" viewBox="0 0 900 740" preserveAspectRatio="xMidYMax slice">${house(has('plants')?Object.fromEntries(SPOTS.map(p=>[p[0],p[2]])):{})}${has('plants')?'':GUEST.map((p,i)=>plant(p,170+i*112,738,1)).join('')}</svg>`,4,4,756,592)
- +(has('lock')?hot('exit','Door to the luggage van',doorArt(780,1),780,130,200,440):hot('lock','Door with a number lock',doorArt(780,0,'#5f1c28')+(has('plants')?R(822,344,116,56,'url(#gBrass)',8)+[0,1,2,3].map(i=>R(830+i*26,354,22,36,'#0d2029',3)).join(''):''),780,130,200,440))},
-{name:'The luggage van',draw:()=>planks('url(#gStone)','#10303a')+R(0,60,1000,10,'#10303a')+R(0,540,1000,60,'#0d2029')+R(0,540,1000,8,'#4d7580')
- +(S.inv.includes('wand')?'':hot('takewand','A torch on a crate',C(160,430,110,'url(#gGlow)','class="flick"')+R(80,480,160,62,'#8a5a3c',4)+L('M84 484L236 538M236 484L84 538','#4d2c22',7)+R(80,480,160,62,'none',4,'stroke="#4d2c22" stroke-width="7"')+G(160,432,1.2,wand),76,370,168,176))
- +hot('wall','Trunks below three oil lamps',R(286,228,348,16,'#8a5a3c',4)+glassCup(0,365,190,1,'rc')+glassCup(1,460,190,1,'rc')+glassCup(2,555,190,1,'rc')+[0,1,2].map(r=>[0,1,2,3,4].map(c=>{const x=290+c*69,y=262+r*92;return R(x,y,64,86,['#6e3a28','#5f1c28','#234b56','#4d2c22'][(r*2+c)%4],7)+R(x+10,y,7,86,'#0d2029',0,'opacity=".5"')+R(x+47,y,7,86,'#0d2029',0,'opacity=".5"')+R(x+25,y+36,14,12,'#dfb15f',2)}).join('')).join(''),276,100,368,444)
- +(has('wall')?hot('exit','Hidden door behind the wardrobe',doorArt(780,1),780,130,200,440):hot('cab','Tall wardrobe trunk without a handle',R(780,130,200,410,'#4d2c22',8)+R(794,146,84,378,'#7d4a33',4)+R(882,146,84,378,'#7d4a33',4)+[190,470].map(y=>R(780,y,200,12,'#dfb15f')).join('')+G(880,330,1.6,IC.lens('#dfb15f')),780,130,200,410))},
-{name:'The saloon car',draw:()=>planks('url(#gWood)','#4d2c22')+R(0,0,1000,30,'#4d2c22')+carpet+lamp(690,120)
- +hot('mirror','Photographer and passers-by',R(54,120,232,300,'#f6ead2',4)+R(70,136,200,220,has('mirror')?'#e29a6c':'#35626d')+cup(2,GC[0],170,296,1.5)+L('M130 540L166 440 204 540','#0d2029',9)+R(130,408,76,56,'#1d2630',6)+C(168,436,20,'url(#gBrass)')+C(168,436,12,'#0d2029'),50,112,240,430)
- +hot('trace','Route map on the wall',R(334,88,272,264,'url(#gBrass)',6)+R(344,98,252,244,'#f6ead2',3)+C(470,220,96,'none','stroke="#6f98a0" stroke-width="3" stroke-dasharray="4 8"')+NODES.map(([x,y])=>C(470+x*.42,220+y*.42,8,has('mirror')?'#ff6b57':'#6f98a0')).join('')+(has('trace')?L('M'+[2,5,0,4,1].map(i=>(470+NODES[i][0]*.42)+' '+(220+NODES[i][1]*.42)).join('L'),'#8a2b3a',4):''),330,80,280,280)
- +hot('well','Film projector',(has('trace')?P('M604 420L742 360V520L604 450Z','#ffe9bd','opacity=".4"'):'')+R(440,480,190,14,'#8a5a3c',3)+R(460,494,14,48,'#4d2c22')+R(596,494,14,48,'#4d2c22')+R(490,410,104,70,'#1d2630',6)+R(590,424,24,26,'url(#gBrass)',3)+[[500,392,34],[566,384,40]].map(([x,y,q])=>C(x,y,q,'#35626d')+C(x,y,q*.2,'#0d2029')+[0,72,144,216,288].map(a=>C(x+Math.cos(a/57.3)*q*.6,y+Math.sin(a/57.3)*q*.6,q*.2,'#0d2029')).join('')).join(''),430,344,220,204)
- +(has('well')?hot('exit','Door to the mail van, open',doorArt(750,1),750,130,200,440):hot('stuckdoor','Door to the mail van',doorArt(750,0,'#5f1c28'),750,130,200,440))},
-{name:'The mail van',draw:()=>planks('url(#gStone)','#10303a')+R(0,60,1000,10,'#10303a')+R(0,540,1000,60,'#0d2029')+R(0,540,1000,8,'#4d7580')+lamp(330,150)
- +hot('drawers','Mail sorting rack',R(24,300,184,250,'#8a5a3c',6)+[...Array(9)].map((_,i)=>R(36+i%3*56,314+Math.floor(i/3)*76,48,64,'#4d2c22',4)+C(60+i%3*56,346+Math.floor(i/3)*76,6,'url(#gBrass)')).join(''),18,292,196,260)
- +hot('order','Five bottles on the shelf',R(232,444,240,14,'#8a5a3c',3)+R(244,458,12,90,'#4d2c22')+R(448,458,12,90,'#4d2c22')+[0,1,2,3,4].map(i=>G(262+i*45,444,.42,bottle(i))+(has('order')?R(248+i*45,462,28,16,'#f6ead2',2)+R(252+i*45,469,20,2,'#8a5a3c'):'')).join(''),232,370,240,182)
- +hot('tears','Heavy iron safe',R(520,280,210,262,'#1d2630',10)+R(536,296,178,220,has('tears')?'#03090c':'#35626d',6)+(has('tears')?C(625,410,90,'url(#gGlow)')+G(625,420,.9,gem):R(546,306,158,200,'none',4,'stroke="#1d2630" stroke-width="4"')+C(625,380,38,'url(#gBrass)')+C(625,380,26,'#1d2630')+[0,60,120].map(a=>`<rect x="622" y="346" width="6" height="68" fill="#dfb15f" transform="rotate(${a} 625 380)"/>`).join('')+[0,1,2].map(i=>R(570+i*40,452,30,18,'#0d2029',3)).join(''))+R(530,542,30,12,'#0d2029')+R(690,542,30,12,'#0d2029'),510,270,230,284)
- +(has('accuse')?hot('exit','Hand the thief over to the police',doorArt(780,1),780,130,200,440):has('tears')?hot('accuse','The six suspects are waiting',doorArt(780,1)+plant('quill',830,560,.95)+plant('orlova',925,560,.95)+plant('tock',876,572,1),780,130,200,440):hot('stuckdoor','Door to the last carriage',doorArt(780,0,'#5f1c28'),780,130,200,440))}
+ +hot('radio',tr('Wireless on the shelf'),R(24,186,290,12,'#a07a5c',3)+P('M54 186V112Q54 56 149 56T244 112V186Z','#4d2c22')+P('M68 176V114Q68 70 149 70T230 114V120H68Z','#dfb15f')+[84,104,124,144,164,184,204].map(x=>L(`M${x+4} 112V${84+Math.abs(x-144)/6}`,'#4d2c22',4)).join('')+[84,128,170,214].map(x=>C(x,150,13,'url(#gBrass)')).join('')+(has('glass')?'':R(44,48,210,140,'#d8eef0',10,'opacity=".3" stroke="#dfb15f" stroke-width="6"')),30,42,250,160)
+ +hot('case',tr('Locked briefcase under the seat'),G(170,535,2.1,R(-46,-20,92,40,has('case')?'#8a5a3c':'#6e3a28',4)+R(-46,-3,92,5,'#3a1d15')+R(-26,-8,12,14,'#dfb15f',2)+R(14,-8,12,14,'#dfb15f',2)+L('M-12-20v-7h24v7','#3a1d15',4)),60,480,220,102)
+ +(has('case')?hot('glass',tr('Signal lantern and name badges'),R(120,424,86,14,'#0d2029',3)+P('M126 424V354Q126 336 163 336T200 354V424Z','#1d2630')+L('M146 336Q163 308 180 336','#1d2630',6)+C(163,384,27,'#ffd9a0')+C(163,384,19,'#ff6b57')+[0,1,2].map(i=>R(222+i*8,392+i*14,66,24,i%2?'#dfb15f':'#f6ead2',4,'stroke="#0d2029" stroke-width="2"')).join(''),104,304,206,146):'')
+ +hot('tickets',tr('Tickets on the little table'),R(360,366,270,18,'#8a5a3c',4)+R(486,384,18,156,'#4d2c22')+[0,1,2,3,4,5,6].map(i=>`<g transform="translate(${388+i*36} 352) rotate(${-9+i*3})">${R(-26,-22,54,34,i%2?'#f6ead2':'#e9b96f',4,'stroke="#0d2029" stroke-width="2"')}${C(-14,-10,3,'#0d2029')}${C(-15,2,3,'#0d2029')}</g>`).join(''),356,318,280,80)
+ +(has('radio')?hot('exit',tr('Door to the dining car, open'),doorArt(760,1),760,130,200,440):hot('stuckdoor',tr('Compartment door'),doorArt(760,0),760,130,200,440))},
+{name:tr('The dining car'),draw:()=>planks('url(#gWood)','#4d2c22')+carpet
+ +hot(has('plants')?'pots':'plants',has('plants')?tr('Lift the silver covers'):tr('Six guests without a seat'),`<svg width="764" height="600" viewBox="0 0 900 740" preserveAspectRatio="xMidYMax slice">${house(has('plants')?Object.fromEntries(SPOTS.map(p=>[p[0],p[2]])):{})}${has('plants')?'':GUEST.map((p,i)=>plant(p,170+i*112,738,1)).join('')}</svg>`,4,4,756,592)
+ +(has('lock')?hot('exit',tr('Door to the luggage van'),doorArt(780,1),780,130,200,440):hot('lock',tr('Door with a number lock'),doorArt(780,0,'#5f1c28')+(has('plants')?R(822,344,116,56,'url(#gBrass)',8)+[0,1,2,3].map(i=>R(830+i*26,354,22,36,'#0d2029',3)).join(''):''),780,130,200,440))},
+{name:tr('The luggage van'),draw:()=>planks('url(#gStone)','#10303a')+R(0,60,1000,10,'#10303a')+R(0,540,1000,60,'#0d2029')+R(0,540,1000,8,'#4d7580')
+ +(S.inv.includes('wand')?'':hot('takewand',tr('A torch on a crate'),C(160,430,110,'url(#gGlow)','class="flick"')+R(80,480,160,62,'#8a5a3c',4)+L('M84 484L236 538M236 484L84 538','#4d2c22',7)+R(80,480,160,62,'none',4,'stroke="#4d2c22" stroke-width="7"')+G(160,432,1.2,wand),76,370,168,176))
+ +hot('wall',tr('Trunks below three oil lamps'),R(286,228,348,16,'#8a5a3c',4)+glassCup(0,365,190,1,'rc')+glassCup(1,460,190,1,'rc')+glassCup(2,555,190,1,'rc')+[0,1,2].map(r=>[0,1,2,3,4].map(c=>{const x=290+c*69,y=262+r*92;return R(x,y,64,86,['#6e3a28','#5f1c28','#234b56','#4d2c22'][(r*2+c)%4],7)+R(x+10,y,7,86,'#0d2029',0,'opacity=".5"')+R(x+47,y,7,86,'#0d2029',0,'opacity=".5"')+R(x+25,y+36,14,12,'#dfb15f',2)}).join('')).join(''),276,100,368,444)
+ +(has('wall')?hot('exit',tr('Hidden door behind the wardrobe'),doorArt(780,1),780,130,200,440):hot('cab',tr('Tall wardrobe trunk without a handle'),R(780,130,200,410,'#4d2c22',8)+R(794,146,84,378,'#7d4a33',4)+R(882,146,84,378,'#7d4a33',4)+[190,470].map(y=>R(780,y,200,12,'#dfb15f')).join('')+G(880,330,1.6,IC.lens('#dfb15f')),780,130,200,410))},
+{name:tr('The saloon car'),draw:()=>planks('url(#gWood)','#4d2c22')+R(0,0,1000,30,'#4d2c22')+carpet+lamp(690,120)
+ +hot('mirror',tr('Photographer and passers-by'),R(54,120,232,300,'#f6ead2',4)+R(70,136,200,220,has('mirror')?'#e29a6c':'#35626d')+cup(2,GC[0],170,296,1.5)+L('M130 540L166 440 204 540','#0d2029',9)+R(130,408,76,56,'#1d2630',6)+C(168,436,20,'url(#gBrass)')+C(168,436,12,'#0d2029'),50,112,240,430)
+ +hot('trace',tr('Route map on the wall'),R(334,88,272,264,'url(#gBrass)',6)+R(344,98,252,244,'#f6ead2',3)+C(470,220,96,'none','stroke="#6f98a0" stroke-width="3" stroke-dasharray="4 8"')+NODES.map(([x,y])=>C(470+x*.42,220+y*.42,8,has('mirror')?'#ff6b57':'#6f98a0')).join('')+(has('trace')?L('M'+[2,5,0,4,1].map(i=>(470+NODES[i][0]*.42)+' '+(220+NODES[i][1]*.42)).join('L'),'#8a2b3a',4):''),330,80,280,280)
+ +hot('well',tr('Film projector'),(has('trace')?P('M604 420L742 360V520L604 450Z','#ffe9bd','opacity=".4"'):'')+R(440,480,190,14,'#8a5a3c',3)+R(460,494,14,48,'#4d2c22')+R(596,494,14,48,'#4d2c22')+R(490,410,104,70,'#1d2630',6)+R(590,424,24,26,'url(#gBrass)',3)+[[500,392,34],[566,384,40]].map(([x,y,q])=>C(x,y,q,'#35626d')+C(x,y,q*.2,'#0d2029')+[0,72,144,216,288].map(a=>C(x+Math.cos(a/57.3)*q*.6,y+Math.sin(a/57.3)*q*.6,q*.2,'#0d2029')).join('')).join(''),430,344,220,204)
+ +(has('well')?hot('exit',tr('Door to the mail van, open'),doorArt(750,1),750,130,200,440):hot('stuckdoor',tr('Door to the mail van'),doorArt(750,0,'#5f1c28'),750,130,200,440))},
+{name:tr('The mail van'),draw:()=>planks('url(#gStone)','#10303a')+R(0,60,1000,10,'#10303a')+R(0,540,1000,60,'#0d2029')+R(0,540,1000,8,'#4d7580')+lamp(330,150)
+ +hot('drawers',tr('Mail sorting rack'),R(24,300,184,250,'#8a5a3c',6)+[...Array(9)].map((_,i)=>R(36+i%3*56,314+Math.floor(i/3)*76,48,64,'#4d2c22',4)+C(60+i%3*56,346+Math.floor(i/3)*76,6,'url(#gBrass)')).join(''),18,292,196,260)
+ +hot('order',tr('Five bottles on the shelf'),R(232,444,240,14,'#8a5a3c',3)+R(244,458,12,90,'#4d2c22')+R(448,458,12,90,'#4d2c22')+[0,1,2,3,4].map(i=>G(262+i*45,444,.42,bottle(i))+(has('order')?R(248+i*45,462,28,16,'#f6ead2',2)+R(252+i*45,469,20,2,'#8a5a3c'):'')).join(''),232,370,240,182)
+ +hot('tears',tr('Heavy iron safe'),R(520,280,210,262,'#1d2630',10)+R(536,296,178,220,has('tears')?'#03090c':'#35626d',6)+(has('tears')?C(625,410,90,'url(#gGlow)')+G(625,420,.9,gem):R(546,306,158,200,'none',4,'stroke="#1d2630" stroke-width="4"')+C(625,380,38,'url(#gBrass)')+C(625,380,26,'#1d2630')+[0,60,120].map(a=>`<rect x="622" y="346" width="6" height="68" fill="#dfb15f" transform="rotate(${a} 625 380)"/>`).join('')+[0,1,2].map(i=>R(570+i*40,452,30,18,'#0d2029',3)).join(''))+R(530,542,30,12,'#0d2029')+R(690,542,30,12,'#0d2029'),510,270,230,284)
+ +(has('accuse')?hot('exit',tr('Hand the thief over to the police'),doorArt(780,1),780,130,200,440):has('tears')?hot('accuse',tr('The six suspects are waiting'),doorArt(780,1)+plant('quill',830,560,.95)+plant('orlova',925,560,.95)+plant('tock',876,572,1),780,130,200,440):hot('stuckdoor',tr('Door to the last carriage'),doorArt(780,0,'#5f1c28'),780,130,200,440))}
 ];
 
 /* ---------- puzzle data ---------- */
@@ -278,11 +608,11 @@ const CODE1=WHEEL.map(r=>DIG[HOLES[r]]).join('');
 const TK=[['bell',[0,2,7,9,12,14,18,21,23]],['star',[1,5,8,11,13,16,19,22,3]],['umb',[...HOLES,0,9,12,22]],['eye',[2,3,7,10,14,17,18,21,5]],['crown',[...HOLES,0,10,17,22]],['dia',[...HOLES,3,9,13,23]],['moon',[1,8,10,11,16,19,23,0,12]]];
 const FALL=['white','green','red','yellow','blue'];
 const TCOL=['yellow','red','blue','white','green'],TT=[['Clara','Hugo','Abel','Ivor','Edith'],['Greta','Frost','June','Birdie','Dobbs'],['Ivor','Edith','Clara','Hugo','Frost'],['June','Abel','Birdie','Greta','Hugo'],['Dobbs','Clara','Frost','Edith','Ivor']];
-const NEWTS=['Abel','Birdie','Clara','Dobbs','Edith','Frost','Greta','Hugo','Ivor','June'],HOUR=['1st','2nd','3rd','4th','5th'];
+const NEWTS=['Abel','Birdie','Clara','Dobbs','Edith','Frost','Greta','Hugo','Ivor','June'],HOUR=[tr('1st'),tr('2nd'),tr('3rd'),tr('4th'),tr('5th')];
 const TUNE=[2,7,5,8];
 const GUEST=['brisk','orlova','moss','penny','quill','tock'];
-const NOTES={brisk:'Spent three winters in the snow with his regiment and has been shivering ever since.',orlova:'Cannot swallow a single bite unless somebody is playing.',moss:'Reads his patients\' letters over dinner and complains that his eyes are tired.',penny:'Has her brushes with her and must not miss a single mountain.',quill:'Owes money to half the train and would rather not be noticed.',tock:'Hates waiting. Counts every step the waiter has to walk.'};
-const SPOTS=[['window','Window','penny',150,350],['full','Chandelier','moss',450,350],['stove','Stove','brisk',750,350],['dark','Dark alcove','quill',150,664],['music','Piano','orlova',385,664],['kitchen','Kitchen','tock',690,664]];
+const NOTES={brisk:tr('Spent three winters in the snow with his regiment and has been shivering ever since.'),orlova:tr('Cannot swallow a single bite unless somebody is playing.'),moss:tr('Reads his patients\' letters over dinner and complains that his eyes are tired.'),penny:tr('Has her brushes with her and must not miss a single mountain.'),quill:tr('Owes money to half the train and would rather not be noticed.'),tock:tr('Hates waiting. Counts every step the waiter has to walk.')};
+const SPOTS=[['window',tr('Window'),'penny',150,350],['full',tr('Chandelier'),'moss',450,350],['stove',tr('Stove'),'brisk',750,350],['dark',tr('Dark alcove'),'quill',150,664],['music',tr('Piano'),'orlova',385,664],['kitchen',tr('Kitchen'),'tock',690,664]];
 // the dining car itself, 900 x 740; at = {spot: guest}
 const house=(at={},live)=>{let o=R(0,0,900,740,'url(#gWood)')+[...Array(10)].map((_,k)=>R(k*100-2,0,4,400,'#4d2c22')).join('')+R(0,0,900,22,'#4d2c22')+R(0,376,900,364,'#6b1f2c')+[0,1,2].map(k=>[...Array(9)].map((_,i)=>P(`M${50+i*100} ${430+k*110}l20 13-20 13-20-13z`,'#dfb15f','opacity=".25"')).join('')).join('')
  +R(36,70,228,250,'url(#gBrass)',10)+R(50,84,200,222,'url(#gSky)')+C(206,130,20,'#ffe9bd')+P('M50 260L100 170 130 215 170 150 250 260V306H50Z','#2d5563')+P('M100 170L88 192 104 200 114 190ZM170 150L154 178 172 186 186 176Z','#eef8f8')+P('M50 280Q120 240 250 286V306H50Z','#17394a')+R(147,84,6,222,'#a07a5c')
@@ -294,11 +624,11 @@ const house=(at={},live)=>{let o=R(0,0,900,740,'url(#gWood)')+[...Array(10)].map
  SPOTS.forEach(([k,n,,x,y])=>{o+=at[k]?plant(at[k],x,y,1.12,k=='dark'?'opacity=".7"':''):''});
  for(const y of[350,664])o+=R(20,y-2,860,24,'#f6ead2',4)+[...Array(22)].map((_,k)=>P(`M${22+k*39} ${y+20}h39l-19.500 12z`,'#f6ead2')).join('');
  SPOTS.forEach(([k,n,,x,y])=>{const cx=k=='music'?450:k=='kitchen'?750:x;o+=R(cx-104,y+30,208,40,'#0d2029',5)+`<text x="${cx}" y="${y+60}" text-anchor="middle" font-size="32" font-weight="600" fill="#f6ead2" font-family="Jost,sans-serif">${n}</text>`;
-  if(live)o+=`<g class="hot" data-s="${k}" role="button" tabindex="0" aria-label="${n}${at[k]?', '+PL[at[k]].n:', empty'}"><rect class="ring" x="${cx-140}" y="${y-242+(y>400?20:0)}" width="280" height="${y>400?288:308}" rx="14"/></g>`});
+  if(live)o+=`<g class="hot" data-s="${k}" role="button" tabindex="0" aria-label="${n}${at[k]?', '+PL[at[k]].n:tr(', empty')}"><rect class="ring" x="${cx-140}" y="${y-242+(y>400?20:0)}" width="280" height="${y>400?288:308}" rx="14"/></g>`});
  return o};
 const LOCKP=['quill','penny','brisk','orlova'],CODE2=LOCKP.map(p=>PL[p].s).join('');
 const NODES=[0,1,2,3,4,5,6].map(i=>{const a=-Math.PI/2+i*Math.PI*2/7;return[Math.round(230*Math.cos(a)),Math.round(230*Math.sin(a))]});
-const CLUES=[['radio','From the wireless: the thief was wearing spectacles.'],['wall','The glove from the trunk is for the left hand, stained with ink. The thief writes with the left.'],['tears','The diamond was wrapped in a ticket to Port Sable. That is where the thief is going.']];
+const CLUES=[['radio',tr('From the wireless: the thief was wearing spectacles.')],['wall',tr('The glove from the trunk is for the left hand, stained with ink. The thief writes with the left.')],['tears',tr('The diamond was wrapped in a ticket to Port Sable. That is where the thief is going.')]];
 
 /* ---------- puzzle helpers ---------- */
 const fb=t=>{$('fb').textContent=t||''};
@@ -312,7 +642,7 @@ function burst(x,y,n=44,far=1){if(calm())return;const col=['#ffe3a6','#dfb15f','
  e.animate([{transform:'scale(.2)',opacity:1},{transform:`translate(${X}px,${Y}px) rotate(${X}deg)`,opacity:1,offset:.5,easing:'ease-in'},{transform:`translate(${X*1.15}px,${Y+190}px) rotate(${X*2}deg) scale(.4)`,opacity:0}],{duration:1300+Math.random()*900,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=()=>e.remove()}}
 // banner, or the thing you found, which then flies down into the case
 function cheer(item){const e=document.createElement('div'),W=innerWidth,H=innerHeight;e.className='cheer';
- e.innerHTML=svg('-100 -100 200 200',[...Array(12)].map((_,i)=>`<path d="M0 0L-9-98H9Z" fill="#ffe3a6" opacity=".22" transform="rotate(${i*30})"/>`).join('')+C(0,0,70,'url(#gGlow)'),'class="rays"')+`<div class="it">${item?itemSvg(item):svg('-22 -22 44 44',IC.star('#ffe3a6'))}</div><strong class="${item?'s':''}">${item?'You found: '+ITEMS[item][0]:'Solved!'}</strong>`;$('fx').append(e);
+ e.innerHTML=svg('-100 -100 200 200',[...Array(12)].map((_,i)=>`<path d="M0 0L-9-98H9Z" fill="#ffe3a6" opacity=".22" transform="rotate(${i*30})"/>`).join('')+C(0,0,70,'url(#gGlow)'),'class="rays"')+`<div class="it">${item?itemSvg(item):svg('-22 -22 44 44',IC.star('#ffe3a6'))}</div><strong class="${item?'s':''}">${item?tr('You found: ')+ITEMS[item][0]:tr('Solved!')}</strong>`;$('fx').append(e);
  if(calm()){setTimeout(()=>e.remove(),2000);return}
  burst(W/2,H*.4);setTimeout(()=>burst(W*.22,H*.32,20,.7),260);setTimeout(()=>burst(W*.78,H*.32,20,.7),420);
  e.animate([{transform:'scale(.2)',opacity:0},{transform:'scale(1.12)',opacity:1,offset:.12},{transform:'scale(1)',opacity:1,offset:.2},{transform:'scale(1)',opacity:1,offset:.78},{transform:item?`translate(${-W*.3}px,${H*.55}px) scale(.08)`:'scale(1.3)',opacity:item?.9:0}],{duration:2300,easing:'ease-out',fill:'forwards'}).onfinish=()=>e.remove()}
@@ -320,54 +650,54 @@ const fanfare=()=>{[392,523,659,784,1047].forEach((f,i)=>{note(f,.7,i*.09);note(
 function win(id,text,items=[],wait=1900){if(has(id))return;const old=spots(),lag=id=='wall'?1500:350;S.done[id]=1;items.forEach(i=>S.inv.includes(i)||S.inv.push(i));save();fb(text);$('hintbox').innerHTML='';$('body').inert=true;
  say(text);draw();fresh=new Set([...spots()].filter(a=>!old.has(a)));$('panel').classList.remove('won');void $('panel').offsetWidth;$('panel').classList.add('won');
  setTimeout(()=>{fanfare();cheer(items[0])},lag);setTimeout(()=>{if(panelId==id)close()},Math.max(wait,2700)+lag)}
-function lockUI(el,n,heads,cb){const v=Array(n).fill(0);el.insertAdjacentHTML('beforeend',`<div class="mid"><div class="lock">${v.map((_,i)=>`<div>${heads?heads[i]:''}<button data-u="${i}" aria-label="Wheel ${i+1} up">▲</button><b id="w${i}">0</b><button data-d="${i}" aria-label="Wheel ${i+1} down">▼</button></div>`).join('')}</div><button class="btn" id="tryit">Try the lock</button></div>`);
+function lockUI(el,n,heads,cb){const v=Array(n).fill(0);el.insertAdjacentHTML('beforeend',`<div class="mid"><div class="lock">${v.map((_,i)=>`<div>${heads?heads[i]:''}<button data-u="${i}" aria-label="${tr('Wheel')} ${i+1} +">▲</button><b id="w${i}">0</b><button data-d="${i}" aria-label="${tr('Wheel')} ${i+1} −">▼</button></div>`).join('')}</div><button class="btn" id="tryit">${tr('Try the lock')}</button></div>`);
  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const u=b.dataset.u,d=b.dataset.d;if(u!=null||d!=null){const i=+(u??d);v[i]=(v[i]+(u!=null?1:9))%10;$('w'+i).textContent=v[i];sfx.click()}else if(b.id=='tryit')cb(v.join(''))})}
 
 /* ---------- puzzles ---------- */
-const LABEL=w=>svg('0 0 260 90',P('M30 6H254V84H30L4 45Z','#f0d3a0')+C(30,45,7,'#153c47')+['crown','umb','dia'].map((k,i)=>G(82+i*62,45,1.3,IC[k]('#8a2a45'))).join(''),`style="width:${w}px" role="img" aria-label="Briefcase label with crown, umbrella and diamond"`);
-const lineup=btn=>`<div class="suspects">${GUEST.map(g=>`<${btn?'button':'div'} class="pl" data-g="${g}">${svg('-50 -134 100 134',PL[g].a)}<b>${PL[g].n}</b><br>${PL[g].f.replace('Wears spectacles. ','')}</${btn?'button':'div'}>`).join('')}</div>`;
+const LABEL=w=>svg('0 0 260 90',P('M30 6H254V84H30L4 45Z','#f0d3a0')+C(30,45,7,'#153c47')+['crown','umb','dia'].map((k,i)=>G(82+i*62,45,1.3,IC[k]('#8a2a45'))).join(''),`style="width:${w}px" role="img" aria-label="${tr('Label: crown, umbrella, diamond')}"`);
+const lineup=btn=>`<div class="suspects">${GUEST.map(g=>`<${btn?'button':'div'} class="pl" data-g="${g}">${svg('-50 -134 100 134',PL[g].a)}<b>${PL[g].n}</b><br>${PL[g].f.replace(tr('Wears spectacles. '),'')}</${btn?'button':'div'}>`).join('')}</div>`;
 const PZ={
-tickets:{t:'Seven punched tickets',i:'Put three tickets on top of each other on the number plate. You can only read a number where all three have a hole in the same place. But which three?',
- h:['The label on your briefcase shows three stamps. The tickets have the same kind of stamps.','You need the crown, the umbrella and the diamond. Tap those three tickets.','Crown, umbrella and diamond show a red 8, a yellow 7, a blue 1 and a white 3. The colours on the briefcase lock show where they go.'],
+tickets:{t:tr('Seven punched tickets'),i:tr('Put three tickets on top of each other on the number plate. You can only read a number where all three have a hole in the same place. But which three?'),
+ h:[tr('The label on your briefcase shows three stamps. The tickets have the same kind of stamps.'),tr('You need the crown, the umbrella and the diamond. Tap those three tickets.'),tr('Crown, umbrella and diamond show a red 8, a yellow 7, a blue 1 and a white 3. The colours on the briefcase lock show where they go.')],
  r(el){const OK=[2,4,5],on=new Set(has('code')?OK:[]);
-  el.innerHTML=`<div class="mid" style="gap:8px">${has('label')?`<div class="note"><span>Your briefcase label:</span>${LABEL(130)}</div>`:''}<div class="plate" id="pl" style="width:min(290px,100%);padding:8px"></div><p id="tmsg" aria-live="polite" style="font-weight:700;color:var(--teal);text-align:center"></p><div class="wrap" style="align-items:center">${TK.map(([k,h],i)=>`<button class="tk" data-i="${i}" aria-pressed="${on.has(i)}" aria-label="${k} ticket">${svg('0 0 104 84',P('M6 0H98V34a8 8 0 0 0 0 16V84H6V50a8 8 0 0 0 0-16Z','#f0d3a0','class="pap"')+G(52,20,.85,IC[k]('#8a2a45'))+h.map(c=>C(20+(c%6)*13,43+Math.floor(c/6)*11,3.8,'#0d2029')).join(''))}</button>`).join('')}</div></div>`;
+  el.innerHTML=`<div class="mid" style="gap:8px">${has('label')?`<div class="note"><span>${tr('Your briefcase label:')}</span>${LABEL(130)}</div>`:''}<div class="plate" id="pl" style="width:min(290px,100%);padding:8px"></div><p id="tmsg" aria-live="polite" style="font-weight:700;color:var(--teal);text-align:center"></p><div class="wrap" style="align-items:center">${TK.map(([k,h],i)=>`<button class="tk" data-i="${i}" aria-pressed="${on.has(i)}" aria-label="${tr('Ticket')}: ${tr(k)}">${svg('0 0 104 84',P('M6 0H98V34a8 8 0 0 0 0 16V84H6V50a8 8 0 0 0 0-16Z','#f0d3a0','class="pap"')+G(52,20,.85,IC[k]('#8a2a45'))+h.map(c=>C(20+(c%6)*13,43+Math.floor(c/6)*11,3.8,'#0d2029')).join(''))}</button>`).join('')}</div></div>`;
   const say2=t=>$('tmsg').textContent=t,d=()=>{$('pl').className='plate'+(on.size?' cov':'');$('pl').innerHTML=DIG.map((n,c)=>{const o=[...on].every(i=>TK[i][1].includes(c));const k=RC[Math.floor(c/6)];return`<i class="${o?'open':''}" style="--c:${k[1]};--t:${k[2]}">${o?n:''}</i>`}).join('');
-   say2(on.size<3?`${on.size} of 3 tickets on the plate`:OK.every(k=>on.has(k))?'A soft click! Four numbers in four colours. Now try the briefcase.':has('label')?'Not these three. Compare the stamps with the label. Tap a ticket to take it back.':'Not these three. Have you looked at your briefcase yet?')};d();
-  el.onclick=e=>{const b=e.target.closest('.tk');if(!b)return;const i=+b.dataset.i;if(!on.has(i)&&on.size==3){sfx.no();return say2('Only three fit. Tap one on the plate to take it back.')}
+   say2(on.size<3?(EN?`${on.size} of 3 tickets on the plate`:`${on.size} von 3 Fahrkarten auf der Platte`):OK.every(k=>on.has(k))?tr('A soft click! Four numbers in four colours. Now try the briefcase.'):has('label')?tr('Not these three. Compare the stamps with the label. Tap a ticket to take it back.'):tr('Not these three. Have you looked at your briefcase yet?'))};d();
+  el.onclick=e=>{const b=e.target.closest('.tk');if(!b)return;const i=+b.dataset.i;if(!on.has(i)&&on.size==3){sfx.no();return say2(tr('Only three fit. Tap one on the plate to take it back.'))}
    on.has(i)?on.delete(i):on.add(i);b.setAttribute('aria-pressed',on.has(i));d();if(on.size==3){if(OK.every(k=>on.has(k))){S.done.code=1;save();sfx.ok()}else sfx.no()}else sfx.click()}}},
-case:{t:'The locked briefcase',i:'Four coloured wheels, and a label with three stamps. You have seen stamps like these somewhere in this compartment.',
- h:['Look at the tickets on the little table. Three of them have the same stamps as the label.','Each number you found has a colour. Set it on the wheel with the same colour.',()=>'White 3, yellow 7, red 8, blue 1.'],
+case:{t:tr('The locked briefcase'),i:tr('Four coloured wheels, and a label with three stamps. You have seen stamps like these somewhere in this compartment.'),
+ h:[tr('Look at the tickets on the little table. Three of them have the same stamps as the label.'),tr('Each number you found has a colour. Set it on the wheel with the same colour.'),()=>tr('White 3, yellow 7, red 8, blue 1.')],
  r(el){S.done.label=1;save();el.innerHTML=`<div class="mid" style="margin-bottom:16px">${LABEL(220)}</div>`;
-  lockUI(el,4,WHEEL.map(k=>`<span class="dot" style="background:${RC[k][1]}" role="img" aria-label="${RC[k][0]} wheel"></span>`),c=>c==CODE1?win('case','Click. Your detective kit is still inside: a signal lantern, a duty roster and ten name badges.'):nope([...c].sort().join()==[...CODE1].sort().join()?'The right numbers, but in the wrong order. Look at the colours above the wheels.':'The lock does not move.'))}},
-glass:{t:'Who was on watch tonight?',i:'Ten stewards work on this train, but only five were on watch. The guard wrote: "The first signal stands for the first hour, the second for the second. Its colour is the carriage." Pin the five right badges to their hours.',
- h:['Light the signal and write down the colours in the order they flash. Five signals, five hours.','The first signal is white, so look in the first hour under white: Ivor. Do the same for the second signal in the second hour, and so on.','Ivor, Dobbs, Edith, June, Frost.'],
+  lockUI(el,4,WHEEL.map(k=>`<span class="dot" style="background:${RC[k][1]}" role="img" aria-label="${tr('Wheel')}: ${tr(RC[k][0])}"></span>`),c=>c==CODE1?win('case',tr('Click. Your detective kit is still inside: a signal lantern, a duty roster and ten name badges.')):nope([...c].sort().join()==[...CODE1].sort().join()?tr('The right numbers, but in the wrong order. Look at the colours above the wheels.'):tr('The lock does not move.')))}},
+glass:{t:tr('Who was on watch tonight?'),i:tr('Ten stewards work on this train, but only five were on watch. The guard wrote: "The first signal stands for the first hour, the second for the second. Its colour is the carriage." Pin the five right badges to their hours.'),
+ h:[tr('Light the signal and write down the colours in the order they flash. Five signals, five hours.'),tr('The first signal is white, so look in the first hour under white: Ivor. Do the same for the second signal in the second hour, and so on.'),'Ivor, Dobbs, Edith, June, Frost.'],
  r(el){let pick=[],busy=0,tm=[];const box=n=>svg('0 0 122 70',R(3,8,116,56,'#f6ead2',8,'stroke="#0d2029" stroke-width="3"')+R(3,8,116,18,'#8a2b3a',8)+C(61,10,7,'url(#gBrass)')+`<text x="61" y="52" text-anchor="middle" font-size="20" font-weight="700" fill="#0d2029" font-family="Jost,sans-serif">${n}</text>`);
-  el.innerHTML=`<div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))"><div class="mid"><div id="hg"></div><button class="btn" id="turn">Light the signal</button></div><div class="sheet" style="padding:10px"><h3 style="font-size:21px;margin-bottom:6px">Duty roster, by carriage</h3><table class="plan"><tr><th>Hour</th>${TCOL.map(c=>`<th>${svg('-18 -18 36 36',stone(c,0,0),`width="26" role="img" aria-label="${c}"`)}</th>`).join('')}</tr>${TT.map((r,i)=>`<tr><th>${HOUR[i]}</th>${r.map(n=>`<td>${n}</td>`).join('')}</tr>`).join('')}</table></div></div>
-  <div class="slots" id="sl" style="margin:16px 0"></div><div class="wrap">${NEWTS.map(n=>`<button class="box" data-n="${n}" aria-label="Badge, ${n}">${box(n)}</button>`).join('')}</div>`;
-  const hg=f=>{$('hg').innerHTML=svg('0 0 200 220',R(88,170,24,50,'#1d2630')+R(50,206,100,14,'#1d2630',4)+R(30,20,140,156,'#1d2630',18)+P('M60 20Q100-14 140 20Z','#1d2630')+C(100,98,58,'url(#gBrass)')+C(100,98,48,f?STONE[f][0]:'#10181d')+(f?C(100,98,92,STONE[f][0],'opacity=".22"')+stone(f,100,98,1.5):P('M66 82Q78 58 104 56','none','stroke="#fff" stroke-opacity=".25" stroke-width="6" stroke-linecap="round"')),'style="width:180px" role="img" aria-label="Signal lantern'+(f?', '+f:', dark')+'"')};hg();
-  const sl=()=>{$('sl').innerHTML=HOUR.map((h,i)=>pick[i]?`<button class="box" data-s="${i}" aria-label="Take back ${pick[i]}, ${h} hour">${box(pick[i])}</button>`:`<span class="slot mid" style="align-content:center;font-size:17px">${h} hour</span>`).join('');el.querySelectorAll('[data-n]').forEach(b=>b.disabled=pick.includes(b.dataset.n))};sl();
+  el.innerHTML=`<div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))"><div class="mid"><div id="hg"></div><button class="btn" id="turn">${tr('Light the signal')}</button></div><div class="sheet" style="padding:10px"><h3 style="font-size:21px;margin-bottom:6px">${tr('Duty roster, by carriage')}</h3><table class="plan"><tr><th>${tr('Hour')}</th>${TCOL.map(c=>`<th>${svg('-18 -18 36 36',stone(c,0,0),`width="26" role="img" aria-label="${tr(c)}"`)}</th>`).join('')}</tr>${TT.map((r,i)=>`<tr><th>${HOUR[i]}</th>${r.map(n=>`<td>${n}</td>`).join('')}</tr>`).join('')}</table></div></div>
+  <div class="slots" id="sl" style="margin:16px 0"></div><div class="wrap">${NEWTS.map(n=>`<button class="box" data-n="${n}" aria-label="${n}">${box(n)}</button>`).join('')}</div>`;
+  const hg=f=>{$('hg').innerHTML=svg('0 0 200 220',R(88,170,24,50,'#1d2630')+R(50,206,100,14,'#1d2630',4)+R(30,20,140,156,'#1d2630',18)+P('M60 20Q100-14 140 20Z','#1d2630')+C(100,98,58,'url(#gBrass)')+C(100,98,48,f?STONE[f][0]:'#10181d')+(f?C(100,98,92,STONE[f][0],'opacity=".22"')+stone(f,100,98,1.5):P('M66 82Q78 58 104 56','none','stroke="#fff" stroke-opacity=".25" stroke-width="6" stroke-linecap="round"')),'style="width:180px" role="img" aria-label="'+tr('Signal lantern')+(f?', '+tr(f):tr(', dark'))+'"')};hg();
+  const sl=()=>{$('sl').innerHTML=HOUR.map((h,i)=>pick[i]?`<button class="box" data-s="${i}" aria-label="${tr('Take back')}: ${pick[i]}, ${h} ${tr('hour')}">${box(pick[i])}</button>`:`<span class="slot mid" style="align-content:center;font-size:17px">${h} ${tr('hour')}</span>`).join('');el.querySelectorAll('[data-n]').forEach(b=>b.disabled=pick.includes(b.dataset.n))};sl();
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='turn'){if(busy)return;busy=1;b.disabled=true;fb('');
     FALL.forEach((c,i)=>{tm.push(setTimeout(()=>{hg(c);sfx.chime(i)},500+i*1150));tm.push(setTimeout(()=>hg(),1350+i*1150))});
-    tm.push(setTimeout(()=>{fb('The lantern goes dark. Light it again to watch once more.');busy=0;b.disabled=false},500+5*1150));return}
+    tm.push(setTimeout(()=>{fb(tr('The lantern goes dark. Light it again to watch once more.'));busy=0;b.disabled=false},500+5*1150));return}
    sfx.click();if(b.dataset.s!=null){pick[+b.dataset.s]=null}else if(b.dataset.n){let k=0;while(k<5&&pick[k])k++;if(k<5)pick[k]=b.dataset.n;else return}sl();
-   if([0,1,2,3,4].every(k=>pick[k])){if(FALL.every((c,k)=>TT[k][TCOL.indexOf(c)]==pick[k]))win('glass','The roster is complete. The steward on watch unlocks the glass cover of the wireless for you.');else nope('Somebody was not on watch at that hour. Tap a badge to take it back.')}};
+   if([0,1,2,3,4].every(k=>pick[k])){if(FALL.every((c,k)=>TT[k][TCOL.indexOf(c)]==pick[k]))win('glass',tr('The roster is complete. The steward on watch unlocks the glass cover of the wireless for you.'));else nope(tr('Somebody was not on watch at that hour. Tap a badge to take it back.'))}};
   return()=>tm.forEach(clearTimeout)}},
-radio:{t:'The wireless on the shelf',i:'Somewhere in all this noise there is a station. No lamp and no needle will help you, only your ears. Turn the four dials and listen closely.',
- h:['Every dial whistles while you turn it. The closer you get, the lower the whistle. Exactly on the frequency it falls silent.','Work on one dial at a time. When its whistle is gone, a new instrument joins the music. The first dial belongs on 2.','The station is 275.8.'],
+radio:{t:tr('The wireless on the shelf'),i:tr('Somewhere in all this noise there is a station. No lamp and no needle will help you, only your ears. Turn the four dials and listen closely.'),
+ h:[tr('Every dial whistles while you turn it. The closer you get, the lower the whistle. Exactly on the frequency it falls silent.'),tr('Work on one dial at a time. When its whistle is gone, a new instrument joins the music. The first dial belongs on 2.'),tr('The station is 275.8.')],
  r(el){const v=[7,3,9,4];let on=0,nz,ng,o1,wg,loop,step=0,over=0;
   el.innerHTML=`<div class="mid">${svg('0 0 420 110',R(0,0,420,110,'#5a2a22',10)+R(12,12,396,86,'#ffd98f',6)+[...Array(21)].map((_,i)=>R(30+i*18-1,20,2,i%5?10:20,'#5a2a22')).join('')+`<text x="210" y="84" text-anchor="middle" font-size="36" font-weight="700" fill="#5a2a22" id="fq" font-family="Limelight,serif"></text>`,'style="width:min(420px,100%)"')}
-   <div class="knobs">${v.map((_,i)=>`<div class="knob"><svg viewBox="-50 -50 100 100" data-k="${i}" role="slider" tabindex="0" aria-label="Dial ${i+1}" aria-valuemin="0" aria-valuemax="9"><circle id="kr${i}" r="47" stroke-width="5" fill="#0d2029"/>${C(0,0,38,'url(#gBrass)')}<g id="kn${i}">${R(-3,-36,6,24,'#0d2029',3)}</g><text id="kv${i}" y="9" text-anchor="middle" font-size="26" font-weight="700" fill="#0d2029" font-family="Limelight,serif"></text></svg><div><button data-m="${i}" aria-label="Dial ${i+1} down">−</button> <button data-p="${i}" aria-label="Dial ${i+1} up">+</button></div></div>`).join('')}</div><p id="lis" style="text-align:center"></p><button class="btn" id="son">Turn the sound on</button></div>`;
+   <div class="knobs">${v.map((_,i)=>`<div class="knob"><svg viewBox="-50 -50 100 100" data-k="${i}" role="slider" tabindex="0" aria-label="${tr('Dial')} ${i+1}" aria-valuemin="0" aria-valuemax="9"><circle id="kr${i}" r="47" stroke-width="5" fill="#0d2029"/>${C(0,0,38,'url(#gBrass)')}<g id="kn${i}">${R(-3,-36,6,24,'#0d2029',3)}</g><text id="kv${i}" y="9" text-anchor="middle" font-size="26" font-weight="700" fill="#0d2029" font-family="Limelight,serif"></text></svg><div><button data-m="${i}" aria-label="${tr('Dial')} ${i+1} −">−</button> <button data-p="${i}" aria-label="${tr('Dial')} ${i+1} +">+</button></div></div>`).join('')}</div><p id="lis" style="text-align:center"></p><button class="btn" id="son">${tr('Turn the sound on')}</button></div>`;
   if(ac()){const b=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;nz=AC.createBufferSource();nz.buffer=b;nz.loop=true;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;f.Q.value=.5;ng=AC.createGain();ng.gain.value=0;nz.connect(f).connect(ng).connect(AC.destination);nz.start();
    o1=AC.createOscillator();o1.type='sine';wg=AC.createGain();wg.gain.value=0;o1.connect(wg).connect(AC.destination);o1.start()}
   const right=i=>v[i]==TUNE[i],
   // whistle of the dial in hand: pitch follows the distance, silent when exact
-  tone=()=>{$('son').hidden=sound;$('lis').textContent=sound?`You are listening to dial ${on+1}.`:'You need sound for this one.';if(!ng)return;const t=AC.currentTime,d=Math.abs(v[on]-TUNE[on]),ok=[0,1,2,3].filter(right).length;
+  tone=()=>{$('son').hidden=sound;$('lis').textContent=sound?(EN?`You are listening to dial ${on+1}.`:`Du hörst gerade Rad ${on+1}.`):tr('You need sound for this one.');if(!ng)return;const t=AC.currentTime,d=Math.abs(v[on]-TUNE[on]),ok=[0,1,2,3].filter(right).length;
    if(d)o1.frequency.setTargetAtTime(330*Math.pow(1.3,d),t,.05);wg.gain.setTargetAtTime(sound&&d&&!over?.11:0,t,.03);ng.gain.setTargetAtTime(sound&&!over?.1-ok*.022:0,t,.08)};
   // each tuned dial adds one instrument
   const BAR=[[196,[392,494,587]],[165,[330,392,494]],[131,[330,392,523]],[147,[370,440,587]]],MEL=[784,0,988,880,784,0,659,740,784,0,659,587,740,880,988,0];
   loop=setInterval(()=>{const b=BAR[(step>>2)%4],q=step%4;if(right(0)&&q%2==0)note(q?b[0]*1.5:b[0],.45,0,'triangle',.16);if(right(1)&&q%2)b[1].forEach(f=>note(f,.18,0,'triangle',.045));if(right(2)&&MEL[step%16])note(MEL[step%16],.4,0,'sine',.1);if(right(3)&&q!=2)note(b[1][q%3]*4,.12,.14,'sine',.035);step++},290);
   const d=()=>{v.forEach((x,i)=>{$('kn'+i).setAttribute('transform',`rotate(${x*36})`);$('kv'+i).textContent=x;$('kr'+i).setAttribute('stroke',i==on?'#ff8a6b':'#0d2029');el.querySelector(`[data-k="${i}"]`).setAttribute('aria-valuenow',x)});$('fq').textContent=`${v[0]}${v[1]}${v[2]}.${v[3]}`;
-   if(TUNE.every((x,i)=>x==v[i])){over=1;win('radio','"Attention, Luzi Express! The Moonfall diamond has been stolen on board. A witness saw the thief wearing spectacles." You open a case file, and the door to the dining car unlocks.',['case'],6000)}tone()};
+   if(TUNE.every((x,i)=>x==v[i])){over=1;win('radio',tr('"Attention, Luzi Express! The Moonfall diamond has been stolen on board. A witness saw the thief wearing spectacles." You open a case file, and the door to the dining car unlocks.'),['case'],6000)}tone()};
   const turn=(i,n)=>{on=i;v[i]=Math.max(0,Math.min(9,v[i]+n));d()};d();
   $('son').onclick=()=>{$('snd').click();tone()};
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m)turn(+b.dataset.m,-1);if(b.dataset.p)turn(+b.dataset.p,1)};
@@ -375,16 +705,16 @@ radio:{t:'The wireless on the shelf',i:'Somewhere in all this noise there is a s
   let g=null;el.onpointerdown=e=>{const k=e.target.closest('[data-k]');if(k){g={i:+k.dataset.k,p:e.clientX-e.clientY};turn(g.i,0);try{k.setPointerCapture(e.pointerId)}catch(_){}}};
   el.onpointermove=e=>{if(!g||over)return;const q=e.clientX-e.clientY,n=Math.trunc((q-g.p)/22);if(n){g.p+=n*22;turn(g.i,n)}};el.onpointerup=el.onpointercancel=()=>g=null;
   return()=>{clearInterval(loop);try{nz.stop();o1.stop()}catch(e){}}}},
-plants:{t:'A table for six',i:'Nobody talks to a detective on an empty stomach. Seat all six guests where they are happy. Tap a guest to hear about them, work out what they need, and drag them to their place.',
- h:['Ask yourself what each guest needs most: warmth, light, music, a view, privacy or speed.','The Colonel is cold, so he belongs by the stove. The Baron wants to hide, and tired eyes need the chandelier.','Miss Pennywhistle: window. Dr Moss: chandelier. Colonel Brisk: stove. Baron Quill: dark alcove. Madame Orlova: piano. Mr Tock: kitchen.'],
+plants:{t:tr('A table for six'),i:tr('Nobody talks to a detective on an empty stomach. Seat all six guests where they are happy. Tap a guest to hear about them, work out what they need, and drag them to their place.'),
+ h:[tr('Ask yourself what each guest needs most: warmth, light, music, a view, privacy or speed.'),tr('The Colonel is cold, so he belongs by the stove. The Baron wants to hide, and tired eyes need the chandelier.'),tr('Miss Pennywhistle: window. Dr Moss: chandelier. Colonel Brisk: stove. Baron Quill: dark alcove. Madame Orlova: piano. Mr Tock: kitchen.')],
  r(el){let sel=null,g=null;const at={};
   el.innerHTML=`<div class="mid" style="gap:10px"><div id="gh" style="width:min(100%,62vh)"></div><p class="sheet" id="nt" style="width:100%" aria-live="polite"></p><div id="tray"></div></div>`;
-  const card=()=>{$('nt').innerHTML=sel?`<b>${PL[sel].n}</b><br>${NOTES[sel]}`:'<b>Guest list</b><br>Tap a guest to read about them.'},
-  d=()=>{const used=Object.values(at);$('gh').innerHTML=svg('0 0 900 740',house(at,1),'style="width:100%;border-radius:8px" role="group" aria-label="Dining car with six places"');
+  const card=()=>{$('nt').innerHTML=sel?`<b>${PL[sel].n}</b><br>${NOTES[sel]}`:'<b>'+tr('Guest list')+'</b><br>'+tr('Tap a guest to read about them.')+''},
+  d=()=>{const used=Object.values(at);$('gh').innerHTML=svg('0 0 900 740',house(at,1),'style="width:100%;border-radius:8px" role="group" aria-label="'+tr('Dining car with six places')+'"');
    $('tray').innerHTML=GUEST.map(p=>`<button class="pl" data-p="${p}" aria-pressed="${sel==p}" aria-label="${PL[p].n}" style="touch-action:none;${used.includes(p)?'opacity:.4':''}">${svg('-50 -134 100 138',PL[p].a)}<span>${PL[p].n}</span></button>`).join('');card()};d();
-  const put=k=>{if(!sel){if(!at[k])return fb('Choose a guest first.');sel=at[k];delete at[k];return d()}
+  const put=k=>{if(!sel){if(!at[k])return fb(tr('Choose a guest first.'));sel=at[k];delete at[k];return d()}
    for(const q in at)if(at[q]==sel)delete at[q];at[k]=sel;if(k=='music')[392,494,587,784].forEach((f,i)=>note(f,.3,i*.14));else sfx.click();sel=null;d();fb('');
-   if(Object.keys(at).length==6){const n=SPOTS.filter(([q,,w])=>at[q]==w).length;n==6?win('plants','Six happy guests, and everybody starts to talk. You write it all down in your case file. On the door, a brass plate slides aside and shows a number lock.'):nope(n?`${n} of 6 ${n==1?'guest is':'guests are'} happy. Can you tell who?`:'None of them is happy yet.')}};
+   if(Object.keys(at).length==6){const n=SPOTS.filter(([q,,w])=>at[q]==w).length;n==6?win('plants',tr('Six happy guests, and everybody starts to talk. You write it all down in your case file. On the door, a brass plate slides aside and shows a number lock.')):nope(n?(EN?`${n} of 6 ${n==1?'guest is':'guests are'} happy. Can you tell who?`:`${n} von 6 Gästen ${n==1?'ist':'sind'} zufrieden. Findest du heraus, wer?`):tr('None of them is happy yet.'))}};
   el.onclick=e=>{const z=e.target.closest('[data-s]');if(z)return put(z.dataset.s);const b=e.target.closest('[data-p]');if(b&&!e.detail){sel=b.dataset.p;d();el.querySelector(`[data-p="${sel}"]`).focus()}};
   el.onkeydown=e=>{const z=e.target.closest('[data-s]');if(z&&(e.key=='Enter'||e.key==' ')){e.preventDefault();put(z.dataset.s)}};
   // drag from the tray, or a plain tap to choose
@@ -393,61 +723,61 @@ plants:{t:'A table for six',i:'Nobody talks to a detective on an empty stomach. 
   el.onpointerdown=e=>{const b=e.target.closest('[data-p]');if(!b)return;e.preventDefault();sel=b.dataset.p;g={p:sel,x:e.clientX,y:e.clientY};sfx.click();el.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x==b));card();fb('')};
   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
   return()=>{g?.el?.remove();removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)}}},
-pots:{t:'Under the silver covers',i:'Dinner is served. Every guest ordered cherries for dessert, but not the same number.',
- h:['Tap a guest to lift the silver cover and count the cherries.','The lock on the door shows four of the six guests. The other two are only here to confuse you.','Baron 6, Miss Pennywhistle 4, Colonel 5, Madame Orlova 2, Dr Moss 7, Mr Tock 3.'],
+pots:{t:tr('Under the silver covers'),i:tr('Dinner is served. Every guest ordered cherries for dessert, but not the same number.'),
+ h:[tr('Tap a guest to lift the silver cover and count the cherries.'),tr('The lock on the door shows four of the six guests. The other two are only here to confuse you.'),tr('Baron 6, Miss Pennywhistle 4, Colonel 5, Madame Orlova 2, Dr Moss 7, Mr Tock 3.')],
  r(el){let up=null;const cherry=(x,y)=>L(`M${x} ${y-6}q3-10 9-13`,'#5c7d3a',2.4)+C(x,y,7,'#c4273c')+C(x-2,y-2,2,'#fff','opacity=".7"'),d=()=>{el.innerHTML=`<div class="wrap">${GUEST.map(p=>{const n=PL[p].s,o=up==p;return`<button class="pl" data-p="${p}" aria-pressed="${o}" style="width:142px">${svg('-60 -170 120 176',G(0,-62,.8,PL[p].a)+R(-60,-62,120,70,'#f6ead2')+`<ellipse cx="0" cy="-16" rx="50" ry="14" fill="#fff" stroke="#c9b98f" stroke-width="2"/>`+(o?[...Array(n)].map((_,i)=>cherry((i%4-(Math.min(4,i<4?n:n-4)-1)/2)*18,i<4?-14:-27)).join(''):P('M-42-18Q-40-56 0-56T42-18Z','#c9d6da')+P('M8-55Q40-50 42-18H22Q24-44 8-55Z','#8ea3aa')+C(0,-60,5,'url(#gBrass)')+R(-46,-20,92,6,'#8ea3aa',3)),'style="height:170px"')}${PL[p].n}</button>`}).join('')}</div>`};d();
   el.onclick=e=>{const b=e.target.closest('[data-p]');if(b){up=up==b.dataset.p?null:b.dataset.p;sfx.click();d();el.querySelector(`[data-p="${b.dataset.p}"]`).focus()}}}},
-lock:{t:'A lock with four faces',i:'Four wheels, and above each one a small portrait of a guest.',
- h:['The guests themselves know the numbers. Have a look under the silver covers.','Count the cherries of each guest, then enter them in the order shown on the lock.',()=>'The code is '+CODE2+'.'],
- r(el){lockUI(el,4,LOCKP.map(p=>svg('-50 -134 100 138',PL[p].a,`role="img" aria-label="${PL[p].n}"`)),c=>c==CODE2?win('lock','The door swings open. Cold air, a smell of leather, and no light at all.'):nope('The four faces look unimpressed. Not that.'))}},
-wall:{t:'Chalk marks in the dark',i:'A porter\'s rule is nailed to the shelf: "Every lamp has a trunk with the same chalk mark. Knock on all three. Begin with the lamp that has the least oil."',
- h:['Move the torch slowly over the dark trunks. Something is written on them. Then look closely at the signs under the three lamps.','Both the sign and its colour must match a lamp. Knock on those three trunks, and begin with the lamp that holds the least oil.','Red eye, gold key, white hat.'],
+lock:{t:tr('A lock with four faces'),i:tr('Four wheels, and above each one a small portrait of a guest.'),
+ h:[tr('The guests themselves know the numbers. Have a look under the silver covers.'),tr('Count the cherries of each guest, then enter them in the order shown on the lock.'),()=>tr('The code is ')+CODE2+'.'],
+ r(el){lockUI(el,4,LOCKP.map(p=>svg('-50 -134 100 138',PL[p].a,`role="img" aria-label="${PL[p].n}"`)),c=>c==CODE2?win('lock',tr('The door swings open. Cold air, a smell of leather, and no light at all.')):nope(tr('The four faces look unimpressed. Not that.')))}},
+wall:{t:tr('Chalk marks in the dark'),i:tr('A porter\'s rule is nailed to the shelf: "Every lamp has a trunk with the same chalk mark. Knock on all three. Begin with the lamp that has the least oil."'),
+ h:[tr('Move the torch slowly over the dark trunks. Something is written on them. Then look closely at the signs under the three lamps.'),tr('Both the sign and its colour must match a lamp. Knock on those three trunks, and begin with the lamp that holds the least oil.'),tr('Red eye, gold key, white hat.')],
  r(el){let q=[],near=-1,dn=null;const X=c=>76+c*118,Y=r=>176+r*84,w=x=>[0,1,2].map(i=>glassCup(i,130+i*180,76,.9,'pc',x)).join('');
   el.innerHTML=`<div class="mid" style="gap:8px">${svg('0 0 620 400',R(0,0,620,400,'#071419',8)+R(60,4,500,126,'#0d2029',50)+`<g id="cups">${w('')}</g>`+CUPR.map(([a,c],i)=>R(130+i*180-28,105,56,31,'#dfb15f',4)+R(130+i*180-26,107,52,27,'#06141a',3)+G(130+i*180,121,.68,IC[a](RUNE[c]))).join('')
-   +STONES.map(([a,c],i)=>`<g class="stoneb" data-i="${i}" role="button" tabindex="0" aria-label="Trunk with a ${c} ${a}"><path d="M${24+i%5*118} ${138+Math.floor(i/5)*84}h100q8 0 8 8v60q0 8-8 8h-100q-8 0-8-8v-60q0-8 8-8z" fill="${['#4d2c22','#4a1a24','#1d3b45'][(i*2+Math.floor(i/5))%3]}"/>${[14,78].map(k=>R(24+i%5*118+k,138+Math.floor(i/5)*84,9,76,'#0d1a20',0,'opacity=".55" pointer-events="none"')).join('')}<g id="ru${i}" opacity="0" pointer-events="none">${G(X(i%5),Y(Math.floor(i/5)),1.35,IC[a](RUNE[c]))}</g></g>`).join('')
-   +`<circle id="lt" r="105" cx="-200" cy="0" fill="url(#gGlow)" opacity=".28" pointer-events="none"/><g id="wd" pointer-events="none" transform="translate(560 352)">${wand}</g>`,'class="big" id="ws"')}<div class="wrap" id="kn" style="min-height:34px" role="img" aria-label="Knocks so far"></div></div>`;
+   +STONES.map(([a,c],i)=>`<g class="stoneb" data-i="${i}" role="button" tabindex="0" aria-label="${tr('Trunk')}: ${tr(a)}, ${tr(c)}"><path d="M${24+i%5*118} ${138+Math.floor(i/5)*84}h100q8 0 8 8v60q0 8-8 8h-100q-8 0-8-8v-60q0-8 8-8z" fill="${['#4d2c22','#4a1a24','#1d3b45'][(i*2+Math.floor(i/5))%3]}"/>${[14,78].map(k=>R(24+i%5*118+k,138+Math.floor(i/5)*84,9,76,'#0d1a20',0,'opacity=".55" pointer-events="none"')).join('')}<g id="ru${i}" opacity="0" pointer-events="none">${G(X(i%5),Y(Math.floor(i/5)),1.35,IC[a](RUNE[c]))}</g></g>`).join('')
+   +`<circle id="lt" r="105" cx="-200" cy="0" fill="url(#gGlow)" opacity=".28" pointer-events="none"/><g id="wd" pointer-events="none" transform="translate(560 352)">${wand}</g>`,'class="big" id="ws"')}<div class="wrap" id="kn" style="min-height:34px" role="img" aria-label="${tr('Knocks so far')}"></div></div>`;
   const s=$('ws'),pt=e=>{const m=s.getScreenCTM();return[(e.clientX-m.e)/m.a,(e.clientY-m.f)/m.d]},
   dots=()=>$('kn').innerHTML=[0,1,2].map(i=>svg('-20 -20 40 40',C(0,0,12,i<q.length?'#ffd9a0':'#8a2b3a'),'width="30"')).join(''),
   mv=(x,y)=>{$('wd').setAttribute('transform',`translate(${x-33} ${y+32})`);$('lt').setAttribute('cx',x);$('lt').setAttribute('cy',y);near=-1;let best=70;STONES.forEach((_,i)=>{const d=Math.hypot(X(i%5)-x,Y(Math.floor(i/5))-y);$('ru'+i).setAttribute('opacity',Math.max(0,Math.min(1,1.35-d/75)).toFixed(2));if(d<best){best=d;near=i}})};dots();
   const knock=i=>{if(q.length==3)return;q.push(i);sfx.knock();dots();fb('');if(q.length<3)return;
-   if(q.every((v,k)=>v==KNOCK[k])){$('cups').innerHTML=w('spin');win('wall','The tall wardrobe trunk springs open. In it lies a single glove for the left hand, stained with ink. That goes into your case file. Behind it: a hidden door.',['wren'],4000)}
-   else{nope(KNOCK.every(k=>q.includes(k))?'Something clicks. The right trunks, but not the right order.':'Three dull thuds. Only old shirts in there. Begin again.');setTimeout(()=>{if(panelId=='wall'){q=[];dots()}},700)}};
+   if(q.every((v,k)=>v==KNOCK[k])){$('cups').innerHTML=w('spin');win('wall',tr('The tall wardrobe trunk springs open. In it lies a single glove for the left hand, stained with ink. That goes into your case file. Behind it: a hidden door.'),['wren'],4000)}
+   else{nope(KNOCK.every(k=>q.includes(k))?tr('Something clicks. The right trunks, but not the right order.'):tr('Three dull thuds. Only old shirts in there. Begin again.'));setTimeout(()=>{if(panelId=='wall'){q=[];dots()}},700)}};
   // a stone answers only when the wand already shines on it, so a first touch just lights it up
   s.onpointerdown=e=>{const lit=near,[x,y]=pt(e);mv(x,y);dn={x:e.clientX,y:e.clientY,ok:near>=0&&lit==near}};
   s.onpointermove=e=>mv(...pt(e));
   s.onpointerup=e=>{if(dn&&dn.ok&&near>=0&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)<12)knock(near);dn=null};
   s.addEventListener('focusin',e=>{const b=e.target.closest('[data-i]');if(b&&b.matches(':focus-visible')){const i=+b.dataset.i;mv(X(i%5),Y(Math.floor(i/5)))}});
   s.onkeydown=e=>{const b=e.target.closest('[data-i]');if(b&&(e.key=='Enter'||e.key==' ')){e.preventDefault();knock(+b.dataset.i)}}}},
-mirror:{t:'Smile, please',i:'The photographer needs three portraits for your file. Press the shutter at the very moment somebody walks past with the same hat and the same colour as in the frame.',
- h:['Hat and colour must both match. Many passers-by share only one of them.','They always walk past in the same order. Count the beat and press just as yours appears.','Every miss slows them down a little. After a few misses it is comfortably slow.'],
+mirror:{t:tr('Smile, please'),i:tr('The photographer needs three portraits for your file. Press the shutter at the very moment somebody walks past with the same hat and the same colour as in the frame.'),
+ h:[tr('Hat and colour must both match. Many passers-by share only one of them.'),tr('They always walk past in the same order. Count the beat and press just as yours appears.'),tr('Every miss slows them down a little. After a few misses it is comfortably slow.')],
  r(el){const T=[[2,0],[1,1],[0,2]],SP=[700,560,450];let r=0,slow=1,i=0,cur,tm,wait=0;const lists=T.map(([a,b],k)=>[[(a+1)%3,b],[a,(b+1)%3],[(a+2)%3,(b+1)%3],[a,b],[a,(b+2)%3],[(a+2)%3,b],[(a+1)%3,(b+2)%3]]);
-  el.innerHTML=`<div class="mid"><div class="wrap" style="gap:16px;flex-wrap:nowrap;width:100%">${svg('0 0 200 260',R(4,16,192,236,'#f6ead2',4)+R(18,32,164,176,'#35626d')+R(50,222,100,8,'#c9b98f')+'<g id="tg"></g>','style="width:min(170px,46%)" role="img" id="mg"')}${svg('0 0 200 260',R(4,16,192,236,'#1d2630',14)+R(18,32,164,190,'#e8dcc0',4)+'<g id="cy"></g>','style="width:min(170px,46%)" id="cg" role="img"')}</div><button class="btn" id="stop" style="min-width:200px;min-height:60px;font-size:20px">Click!</button><div class="wrap" id="pg"></div></div>`;
-  const nm=([a,b])=>GN[b]+' '+GS[a];
-  const st=()=>{$('tg').innerHTML=cup(...[T[r][0],GC[T[r][1]]],100,142,1.3);$('mg').setAttribute('aria-label','Frame shows '+nm(T[r]));$('pg').innerHTML=T.map((_,k)=>svg('-20 -20 40 40',IC.star(k<r?'#ff8a6b':'#8a2b3a'),'width="34"')).join('')};
+  el.innerHTML=`<div class="mid"><div class="wrap" style="gap:16px;flex-wrap:nowrap;width:100%">${svg('0 0 200 260',R(4,16,192,236,'#f6ead2',4)+R(18,32,164,176,'#35626d')+R(50,222,100,8,'#c9b98f')+'<g id="tg"></g>','style="width:min(170px,46%)" role="img" id="mg"')}${svg('0 0 200 260',R(4,16,192,236,'#1d2630',14)+R(18,32,164,190,'#e8dcc0',4)+'<g id="cy"></g>','style="width:min(170px,46%)" id="cg" role="img"')}</div><button class="btn" id="stop" style="min-width:200px;min-height:60px;font-size:20px">${tr('Click!')}</button><div class="wrap" id="pg"></div></div>`;
+  const nm=([a,b])=>tr(GN[b])+', '+tr(GS[a]);
+  const st=()=>{$('tg').innerHTML=cup(...[T[r][0],GC[T[r][1]]],100,142,1.3);$('mg').setAttribute('aria-label',tr('Frame shows ')+nm(T[r]));$('pg').innerHTML=T.map((_,k)=>svg('-20 -20 40 40',IC.star(k<r?'#ff8a6b':'#8a2b3a'),'width="34"')).join('')};
   const tick=()=>{cur=lists[r][i++%7];$('cy').innerHTML=cup(cur[0],GC[cur[1]],100,156,1.3);$('cg').setAttribute('aria-label',nm(cur));sfx.click();tm=setTimeout(tick,SP[r]*slow)};st();tick();
-  $('stop').onclick=()=>{if(wait)return;wait=1;clearTimeout(tm);if(cur[0]==T[r][0]&&cur[1]==T[r][1]){r++;sfx.chime(r*2);if(r==3){$('pg').innerHTML=T.map(()=>svg('-20 -20 40 40',IC.star('#ff8a6b'),'width="34"')).join('');return win('mirror','Three perfect portraits. The photographer switches on the lights of the route map for you.')}fb('Got it!');}else{slow=Math.min(1.6,slow*1.12);nope('Blurred! They walk a little slower for you now.')}
+  $('stop').onclick=()=>{if(wait)return;wait=1;clearTimeout(tm);if(cur[0]==T[r][0]&&cur[1]==T[r][1]){r++;sfx.chime(r*2);if(r==3){$('pg').innerHTML=T.map(()=>svg('-20 -20 40 40',IC.star('#ff8a6b'),'width="34"')).join('');return win('mirror',tr('Three perfect portraits. The photographer switches on the lights of the route map for you.'))}fb(tr('Got it!'));}else{slow=Math.min(1.6,slow*1.12);nope(tr('Blurred! They walk a little slower for you now.'))}
    tm=setTimeout(()=>{if(panelId!='mirror')return;wait=0;i=r;st();tick()},1100)};
   return()=>clearTimeout(tm)}},
-trace:{t:'The secret stops',i:'The train made stops tonight that are on no timetable. The stations light up one after another. Trace the same route with your finger or mouse, or tap the stations in order.',
- h:['Say the route out loud as a shape: across, back, across.','You can replay the route as often as you like before you begin.',()=>'Number the stations clockwise from the top, 1 to 7. This route is '+(PZ.trace.now||[]).map(x=>x+1).join(', ')+'.'],
+trace:{t:tr('The secret stops'),i:tr('The train made stops tonight that are on no timetable. The stations light up one after another. Trace the same route with your finger or mouse, or tap the stations in order.'),
+ h:[tr('Say the route out loud as a shape: across, back, across.'),tr('You can replay the route as often as you like before you begin.'),()=>tr('Number the stations clockwise from the top, 1 to 7. This route is ')+(PZ.trace.now||[]).map(x=>x+1).join(', ')+'.'],
  r(el){const SEQ=[[2,5,0,4],[1,4,6,3,0],[3,6,2,5,1,4]];let r=0,got=[],live=false,down=false,tm=[];
-  el.innerHTML=`<div class="mid">${svg('-290 -290 580 580',C(0,0,284,'#0d2f3a')+C(0,0,284,'none','stroke="#dfb15f" stroke-width="8"')+C(0,0,230,'none','stroke="#8a2b3a" stroke-width="2" stroke-dasharray="4 12"')+P('M-250-90Q-120-150-40-40T120 40 250 110','none','stroke="#1d5566" stroke-width="26" stroke-linecap="round"')+[[-90,60],[-60,84],[40,-90],[72,-70],[10,120]].map(([x,y])=>P(`M${x-22} ${y+16}L${x} ${y-18} ${x+22} ${y+16}Z`,'#1a4654')).join('')+'<g id="ln"></g>'+NODES.map(([x,y],i)=>`<g data-i="${i}" role="button" tabindex="0" aria-label="Station ${i+1}" style="cursor:pointer" transform="translate(${x} ${y})">${C(0,0,48,'transparent')}<g id="st${i}">${G(0,0,1.5,IC.dot('#6f98a0'))}</g></g>`).join(''),'class="big" id="sm" style="max-width:min(480px,62vh)"')}<button class="btn" id="rep">Show the route again</button></div>`;
+  el.innerHTML=`<div class="mid">${svg('-290 -290 580 580',C(0,0,284,'#0d2f3a')+C(0,0,284,'none','stroke="#dfb15f" stroke-width="8"')+C(0,0,230,'none','stroke="#8a2b3a" stroke-width="2" stroke-dasharray="4 12"')+P('M-250-90Q-120-150-40-40T120 40 250 110','none','stroke="#1d5566" stroke-width="26" stroke-linecap="round"')+[[-90,60],[-60,84],[40,-90],[72,-70],[10,120]].map(([x,y])=>P(`M${x-22} ${y+16}L${x} ${y-18} ${x+22} ${y+16}Z`,'#1a4654')).join('')+'<g id="ln"></g>'+NODES.map(([x,y],i)=>`<g data-i="${i}" role="button" tabindex="0" aria-label="${tr('Station')} ${i+1}" style="cursor:pointer" transform="translate(${x} ${y})">${C(0,0,48,'transparent')}<g id="st${i}">${G(0,0,1.5,IC.dot('#6f98a0'))}</g></g>`).join(''),'class="big" id="sm" style="max-width:min(480px,62vh)"')}<button class="btn" id="rep">${tr('Show the route again')}</button></div>`;
   const lit=(i,on,c='#ffd9a0')=>{$('st'+i).innerHTML=(on?C(0,0,46,'url(#gTeal)'):'')+G(0,0,on?1.9:1.5,IC.dot(on?c:'#6f98a0'))};
   const ln=(a,c='#ffd9a0')=>$('ln').innerHTML=a.length>1?L('M'+a.map(i=>NODES[i].join(' ')).join('L'),c,7):'';
   const clear=()=>{tm.forEach(clearTimeout);tm=[];NODES.forEach((_,i)=>lit(i,0));ln([])};
-  const show=()=>{clear();live=false;got=[];down=false;PZ.trace.now=SEQ[r];fb(`Route ${r+1} of 3. Watch.`);SEQ[r].forEach((n,k)=>tm.push(setTimeout(()=>{NODES.forEach((_,i)=>lit(i,i==n,'#ffe3a6'));ln(SEQ[r].slice(0,k+1),'#dfb15f');sfx.chime(n)},500+k*700)));tm.push(setTimeout(()=>{clear();live=true;fb('Your turn.')},700+SEQ[r].length*700))};
-  const hit=i=>{if(!live||got[got.length-1]===i)return;got.push(i);lit(i,1);ln(got);sfx.chime(i);const k=got.length-1;if(SEQ[r][k]!=i){live=false;nope('The lights go out. Watch the route again.');tm.push(setTimeout(show,1200));return}
-   if(got.length==SEQ[r].length){live=false;r++;if(r==3)win('trace','The whole map glows. Beside it, the film projector starts to hum.');else{sfx.ok();fb('Right!');tm.push(setTimeout(show,1200))}}};
+  const show=()=>{clear();live=false;got=[];down=false;PZ.trace.now=SEQ[r];fb((EN?`Route ${r+1} of 3. Watch.`:`Strecke ${r+1} von 3. Schau genau hin.`));SEQ[r].forEach((n,k)=>tm.push(setTimeout(()=>{NODES.forEach((_,i)=>lit(i,i==n,'#ffe3a6'));ln(SEQ[r].slice(0,k+1),'#dfb15f');sfx.chime(n)},500+k*700)));tm.push(setTimeout(()=>{clear();live=true;fb(tr('Your turn.'))},700+SEQ[r].length*700))};
+  const hit=i=>{if(!live||got[got.length-1]===i)return;got.push(i);lit(i,1);ln(got);sfx.chime(i);const k=got.length-1;if(SEQ[r][k]!=i){live=false;nope(tr('The lights go out. Watch the route again.'));tm.push(setTimeout(show,1200));return}
+   if(got.length==SEQ[r].length){live=false;r++;if(r==3)win('trace',tr('The whole map glows. Beside it, the film projector starts to hum.'));else{sfx.ok();fb(tr('Right!'));tm.push(setTimeout(show,1200))}}};
   const sm=$('sm'),near=e=>{const b=sm.getBoundingClientRect(),k=580/b.width,x=(e.clientX-b.left)*k-290,y=(e.clientY-b.top)*k-290;const i=NODES.findIndex(([a,c])=>Math.hypot(a-x,c-y)<54);if(i>=0)hit(i)};
   sm.onpointerdown=e=>{down=true;near(e)};sm.onpointermove=e=>{if(down)near(e)};sm.onpointerup=sm.onpointerleave=sm.onpointercancel=()=>down=false;
   sm.onkeydown=e=>{const g=e.target.closest('[data-i]');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();hit(+g.dataset.i)}};
   $('rep').onclick=show;show();return()=>tm.forEach(clearTimeout)}},
-well:{t:'The midnight film',i:'Somebody left a camera running tonight. Put the three reels on the projector and watch closely. Somebody has scratched signs into the film, and their order matters.',
- h:['Four signs flash up, one after another. Say their names out loud while you watch.','You can watch the film as often as you like. Two of the six signs never appear: the star and the bell.','Key, moon, hat, diamond.'],
+well:{t:tr('The midnight film'),i:tr('Somebody left a camera running tonight. Put the three reels on the projector and watch closely. Somebody has scratched signs into the film, and their order matters.'),
+ h:[tr('Four signs flash up, one after another. Say their names out loud while you watch.'),tr('You can watch the film as often as you like. Two of the six signs never appear: the star and the bell.'),tr('Key, moon, hat, diamond.')],
  r(el){let n=0,raf,t0,done=0,rung=-1,got=[];const col=['#f2b04a','#ff8a6b','#e6405e'];
-  el.innerHTML=`<div class="mid"><canvas id="cv" width="600" height="600" role="img" aria-label="A film in the round light of the projector"></canvas><div class="wrap" id="ob">${col.map((c,i)=>`<button data-o="${i}" aria-label="Film reel ${i+1}" style="border:0;background:none;padding:0">${svg('-40 -40 80 80',C(0,0,36,'#a9bcc2')+C(0,0,36,'none',`stroke="${c}" stroke-width="5"`)+C(0,0,6,'#0d2029')+[0,72,144,216,288].map(a=>C(Math.cos(a/57.3)*20,Math.sin(a/57.3)*20,8,'#0d2029')).join(''),'width="72"')}</button>`).join('')}</div><div id="quiz" class="mid" hidden></div></div>`;
+  el.innerHTML=`<div class="mid"><canvas id="cv" width="600" height="600" role="img" aria-label="${tr('A film in the round light of the projector')}"></canvas><div class="wrap" id="ob">${col.map((c,i)=>`<button data-o="${i}" aria-label="${tr('Film reel')} ${i+1}" style="border:0;background:none;padding:0">${svg('-40 -40 80 80',C(0,0,36,'#a9bcc2')+C(0,0,36,'none',`stroke="${c}" stroke-width="5"`)+C(0,0,6,'#0d2029')+[0,72,144,216,288].map(a=>C(Math.cos(a/57.3)*20,Math.sin(a/57.3)*20,8,'#0d2029')).join(''),'width="72"')}</button>`).join('')}</div><div id="quiz" class="mid" hidden></div></div>`;
   const x=$('cv').getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const CAP=['Midnight. The Luzi Express crosses the mountains.','One o\'clock. A shadow slips out of a compartment.','Two o\'clock. The glass is suddenly empty.','Three o\'clock. Something heavy vanishes into the mail van.'];
+  const CAP=[tr('Midnight. The Luzi Express crosses the mountains.'),tr('One o\'clock. A shadow slips out of a compartment.'),tr('Two o\'clock. The glass is suddenly empty.'),tr('Three o\'clock. Something heavy vanishes into the mail van.')];
   const SHOW=['key','moon','hat','dia'],WHEN=[1.8,6.4,11,15.2],ALL=['hat','star','key','dia','bell','moon'];
   const sign=s=>{const i=WHEN.findIndex(t=>s>=t&&s<t+1.4);if(i<0)return;const u=(s-WHEN[i])/1.4,X=300+(i%2?90:-90),Y=190-(still?0:u*40);x.globalAlpha=Math.min(1,u*6,(1-u)*6);circ(X,Y,74,'#fff3d0');circ(X,Y,67,'#0b1f27');x.save();x.translate(X,Y);x.scale(2.7,2.7);x.fillStyle='#ffe3a6';for(const m of IC[SHOW[i]]('x').matchAll(/<path d="([^"]+)" fill="x"/g))x.fill(new Path2D(m[1]),'evenodd');if(SHOW[i]=='eye')circ(0,0,6,'#0b1f27');if(SHOW[i]=='bell')circ(0,14,3.5,'#ffe3a6');x.restore();x.globalAlpha=1;if(rung!=i){rung=i;sfx.chime(i)}};
   const circ=(a,b,r,c)=>{x.fillStyle=c;x.beginPath();x.arc(a,b,r,0,7);x.fill()},poly=(c,...p)=>{x.fillStyle=c;x.beginPath();p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.fill()};
@@ -461,88 +791,90 @@ well:{t:'The midnight film',i:'Somebody left a camera running tonight. Put the t
     if(k>=3){rect('#a58e6c',0,0,600,600);for(let i=0;i<5;i++)for(let j=0;j<4;j++){rect('#5b4330',70+i*96,110+j*78,84,66);if((i*3+j)%4)rect('#f6ead2',80+i*96,132+j*78,58,34)}rect('#4a3625',0,470,600,130);thief(430-u*60,320,1);const y=300+Math.min(1,u*1.6)*190;circ(250,y,44,'#7d5a3a');poly('#7d5a3a',[228,y-34],[272,y-34],[262,y-66],[238,y-66])}
     x.globalAlpha=1;for(let i=0;i<7;i++){const q=(Math.sin(t*40+i*91)+1)*300;rect('rgba(60,40,20,.25)',q,(i*97+t*300)%600,2,26)}};
   const idle=()=>{const g=x.createRadialGradient(300,300,20,300,300,300);g.addColorStop(0,'#ffe9bd');g.addColorStop(1,'#8a5a3c');x.fillStyle=g;x.fillRect(0,0,600,600);x.strokeStyle='#ffffff55';x.lineWidth=3;for(let i=1;i<5;i++){x.beginPath();x.ellipse(300,310,i*56,i*22,0,0,7);x.stroke()}for(let i=0;i<n;i++)circ(210+i*90,300,30,col[i])};idle();
-  const quiz=()=>{$('cv').hidden=true;$('quiz').hidden=false;$('quiz').innerHTML=`<p style="font-size:20px;text-align:center">Which signs were on the film, and in which order?</p><div class="slots">${SHOW.map((_,i)=>got[i]?`<button class="pl" data-u="${i}" style="width:min(64px,14%)" aria-label="Take back ${got[i]}">${svg('-22 -22 44 44',IC[got[i]]('#ffe3a6'),'style="height:48px"')}</button>`:`<span class="slot mid" style="width:min(64px,14%);align-content:center">${i+1}</span>`).join('')}</div><div class="slots" style="max-width:270px">${ALL.map(k=>`<button class="pl" data-g="${k}" style="width:min(82px,30%);${got.includes(k)?'opacity:.3':''}" ${got.includes(k)?'disabled':''} aria-label="${k}">${svg('-22 -22 44 44',IC[k]('#ffe3a6'),'style="height:58px"')}</button>`).join('')}</div><button class="btn" id="again2">Watch the film again</button>`;$('panel').scrollTop=0},
+  const quiz=()=>{$('cv').hidden=true;$('quiz').hidden=false;$('quiz').innerHTML=`<p style="font-size:20px;text-align:center">${tr('Which signs were on the film, and in which order?')}</p><div class="slots">${SHOW.map((_,i)=>got[i]?`<button class="pl" data-u="${i}" style="width:min(64px,14%)" aria-label="${tr('Take back')}: ${tr(got[i])}">${svg('-22 -22 44 44',IC[got[i]]('#ffe3a6'),'style="height:48px"')}</button>`:`<span class="slot mid" style="width:min(64px,14%);align-content:center">${i+1}</span>`).join('')}</div><div class="slots" style="max-width:270px">${ALL.map(k=>`<button class="pl" data-g="${k}" style="width:min(82px,30%);${got.includes(k)?'opacity:.3':''}" ${got.includes(k)?'disabled':''} aria-label="${tr(k)}">${svg('-22 -22 44 44',IC[k]('#ffe3a6'),'style="height:58px"')}</button>`).join('')}</div><button class="btn" id="again2">${tr('Watch the film again')}</button>`;$('panel').scrollTop=0},
   fin=()=>{cancelAnimationFrame(raf);fb('');got=[];quiz()};
   const run=t=>{t0=t0||t;const s=(t-t0)/1000;if(s>=18)return fin();const k=Math.floor(s/4.5);pic(still?k*4.5+3:s);sign(s);if($('fb').textContent!=CAP[k]){fb(CAP[k]);[0,2,4].forEach((a,i)=>note([262,294,220,349][k]*[1,1.25,1.5][i],1.6,i*.4,'sine',.1))}raf=requestAnimationFrame(run)};
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='again2'){t0=0;rung=-1;$('quiz').hidden=true;$('cv').hidden=false;raf=requestAnimationFrame(run);return}
    if(b.dataset.u!=null){got.splice(+b.dataset.u,1);sfx.click();return quiz()}
-   if(b.dataset.g){got.push(b.dataset.g);sfx.chime(got.length);quiz();fb('');if(got.length==4){if(got.join()==SHOW.join())win('well','The film runs out, but you have seen enough. The door to the mail van unlocks.',[],2600);else nope('The projector rattles. That is not how it was. Tap a sign to take it back, or watch again.')}return}if(b.dataset.o){b.style.visibility='hidden';n++;sfx.chime(n*2);idle();if(n==3){$('ob').hidden=true;setTimeout(()=>{if(panelId=='well')raf=requestAnimationFrame(run)},700)}}};
+   if(b.dataset.g){got.push(b.dataset.g);sfx.chime(got.length);quiz();fb('');if(got.length==4){if(got.join()==SHOW.join())win('well',tr('The film runs out, but you have seen enough. The door to the mail van unlocks.'),[],2600);else nope(tr('The projector rattles. That is not how it was. Tap a sign to take it back, or watch again.'))}return}if(b.dataset.o){b.style.visibility='hidden';n++;sfx.chime(n*2);idle();if(n==3){$('ob').hidden=true;setTimeout(()=>{if(panelId=='well')raf=requestAnimationFrame(run)},700)}}};
   return()=>cancelAnimationFrame(raf)}},
-drawers:{t:'The sorting rack',i:'An undelivered telegram is stuck behind this rack. The nine flaps are linked inside: when you move one, its neighbours move too. Only when all nine stand open will the rack let go of it.',
- h:['A flap moves itself and the ones directly above, below, left and right of it. Pulling the same flap twice changes nothing.','The order does not matter, only which flaps you use. Close everything and think about a pattern that looks the same from every side.',()=>{const n=['top left','top middle','top right','middle left','centre','middle right','bottom left','bottom middle','bottom right'];return'From where you are now, tap each of these once: '+PZ.drawers.solve().map(i=>n[i]).join(', ')+'.'}],
+drawers:{t:tr('The sorting rack'),i:tr('An undelivered telegram is stuck behind this rack. The nine flaps are linked inside: when you move one, its neighbours move too. Only when all nine stand open will the rack let go of it.'),
+ h:[tr('A flap moves itself and the ones directly above, below, left and right of it. Pulling the same flap twice changes nothing.'),tr('The order does not matter, only which flaps you use. Close everything and think about a pattern that looks the same from every side.'),()=>{const n=[tr('top left'),tr('top middle'),tr('top right'),tr('middle left'),tr('centre'),tr('middle right'),tr('bottom left'),tr('bottom middle'),tr('bottom right')];return tr('From where you are now, tap each of these once: ')+PZ.drawers.solve().map(i=>n[i]).join(', ')+'.'}],
  st:0,mask:i=>[...Array(9)].reduce((a,_,k)=>a|(Math.abs(i%3-k%3)+Math.abs(Math.floor(i/3)-Math.floor(k/3))<2?1<<k:0),0),
  solve(){for(let m=0;m<512;m++){let x=this.st;for(let i=0;i<9;i++)if(m>>i&1)x^=this.mask(i);if(x==511)return[...Array(9).keys()].filter(i=>m>>i&1)}return[]},
  r(el){const T=PZ.drawers;T.st=0;const env=(c,z)=>R(-30,-18,60,38,c,3)+L('M-30-16L0 6 30-16','#0d2029',2)+C(0,6,5,z),IN=[env('#f6ead2','#8a2b3a'),env('#e9b96f','#2f6fd0'),R(-26,-18,52,38,'#a07a5c',2)+L('M-26 0H26M0-18V20','#f6ead2',4),env('#d8eef0','#0d2029'),env('#f6ead2','#3fae72'),env('#f0c7b6','#8a2b3a'),R(-26,-18,52,38,'#8a5a3c',2)+L('M-26 0H26M0-18V20','#dfb15f',4),env('#f6ead2','#d9652c'),env('#e9b96f','#8a2b3a')];
-  const d=()=>{const n=[...Array(9).keys()].filter(i=>T.st>>i&1).length;el.innerHTML=`<div class="mid" style="gap:10px"><div style="width:min(430px,100%);background:#8a2b3a;border-radius:10px;padding:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:12px solid #8a5a3c">${IN.map((c,i)=>{const o=T.st>>i&1;return`<button data-d="${i}" aria-label="Flap ${i+1}, ${o?'open':'closed'}" aria-pressed="${!!o}" style="border:0;background:none;padding:0">${svg('0 0 120 92',o?R(4,4,112,60,'#03090c',5)+G(60,34,1.1,c)+R(0,60,120,28,'#a07a5c',5)+C(60,74,7,'url(#gBrass)'):R(4,4,112,80,'#4d2c22',5)+R(12,12,96,64,'none',4,'stroke="#8a2b3a" stroke-width="2"')+C(60,44,8,'url(#gBrass)'))}</button>`}).join('')}</div><p style="font-weight:700">${n} of 9 flaps open</p><button class="ghost" id="shut">Close all flaps</button></div>`};d();
+  const d=()=>{const n=[...Array(9).keys()].filter(i=>T.st>>i&1).length;el.innerHTML=`<div class="mid" style="gap:10px"><div style="width:min(430px,100%);background:#8a2b3a;border-radius:10px;padding:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:12px solid #8a5a3c">${IN.map((c,i)=>{const o=T.st>>i&1;return`<button data-d="${i}" aria-label="${tr('Flap')} ${i+1}, ${tr(o?'open':'closed')}" aria-pressed="${!!o}" style="border:0;background:none;padding:0">${svg('0 0 120 92',o?R(4,4,112,60,'#03090c',5)+G(60,34,1.1,c)+R(0,60,120,28,'#a07a5c',5)+C(60,74,7,'url(#gBrass)'):R(4,4,112,80,'#4d2c22',5)+R(12,12,96,64,'none',4,'stroke="#8a2b3a" stroke-width="2"')+C(60,44,8,'url(#gBrass)'))}</button>`}).join('')}</div><p style="font-weight:700">${EN?n+' of 9 flaps open':n+' von 9 Klappen offen'}</p><button class="ghost" id="shut">${tr('Close all flaps')}</button></div>`};d();
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='shut'){T.st=0;sfx.knock();return d()}const i=+b.dataset.d;T.st^=T.mask(i);sfx.knock();d();el.querySelector(`[data-d="${i}"]`).focus({preventScroll:true});if((S.hl.drawers||0)>2)hints();
-   if(T.st==511)win('drawers','All nine flaps stand open, and a crumpled telegram drops out. It is about five bottles.',['note'],3200)}}},
-order:{t:'Five bottles, one poison',i:'The thief peeled the labels off, and one of these bottles is deadly. The telegram tells you where each one stands. Tap a label, then the bottle it belongs to.',
- h:['Begin at the left-hand end with Perfume and Poison. Three bottles are left for Ink, Medicine and Syrup.','Medicine and Syrup need two bottles next to each other. If Medicine stood third, it would be in the middle, and that is not allowed.','From left to right: Perfume, Poison, Ink, Medicine, Syrup.'],
+   if(T.st==511)win('drawers',tr('All nine flaps stand open, and a crumpled telegram drops out. It is about five bottles.'),['note'],3200)}}},
+order:{t:tr('Five bottles, one poison'),i:tr('The thief peeled the labels off, and one of these bottles is deadly. The telegram tells you where each one stands. Tap a label, then the bottle it belongs to.'),
+ h:[tr('Begin at the left-hand end with Perfume and Poison. Three bottles are left for Ink, Medicine and Syrup.'),tr('Medicine and Syrup need two bottles next to each other. If Medicine stood third, it would be in the middle, and that is not allowed.'),tr('From left to right: Perfume, Poison, Ink, Medicine, Syrup.')],
  r(el){const at=[null,null,null,null,null];let sel=null;
-  const RID=['Perfume is vain and leads from the left-hand side.','Poison stands next to it, with nothing to hide.','Straight to the left of Syrup the Medicine stands.','The middle bottle never healed anybody\'s hands.'];
+  const RID=[tr('Perfume is vain and leads from the left-hand side.'),tr('Poison stands next to it, with nothing to hide.'),tr('Straight to the left of Syrup the Medicine stands.'),tr('The middle bottle never healed anybody\'s hands.')];
   const d=()=>{el.innerHTML=`<div class="mid" style="gap:16px"><p class="sheet">${RID.join('<br>')}</p>
-   <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;width:min(520px,100%)">${at.map((k,i)=>`<button data-b="${i}" aria-label="Bottle ${i+1}, ${k||'no label'}" style="border:0;background:none;padding:0">${svg('-44 -142 88 146',bottle(i),'style="width:100%"')}<span style="display:block;border-radius:4px;font-size:14px;font-weight:700;line-height:32px;${k?'background:#f6ead2;color:#0d2029':'background:#0b1f2788;box-shadow:inset 0 0 0 2px #6f98a0'}">${k||'&nbsp;'}</span></button>`).join('')}</div>
-   <div class="wrap">${['Ink','Syrup','Poison','Medicine','Perfume'].map(k=>`<button class="tag" data-k="${k}" aria-pressed="${sel==k}" ${at.includes(k)?'style="opacity:.35"':''}>${k}</button>`).join('')}</div></div>`};d();
+   <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;width:min(520px,100%)">${at.map((k,i)=>`<button data-b="${i}" aria-label="${tr('Bottle')} ${i+1}, ${k||tr('no label')}" style="border:0;background:none;padding:0">${svg('-44 -142 88 146',bottle(i),'style="width:100%"')}<span style="display:block;border-radius:4px;font-size:14px;font-weight:700;line-height:32px;${k?'background:#f6ead2;color:#0d2029':'background:#0b1f2788;box-shadow:inset 0 0 0 2px #6f98a0'}">${k||'&nbsp;'}</span></button>`).join('')}</div>
+   <div class="wrap">${[tr('Ink'),tr('Syrup'),tr('Poison'),tr('Medicine'),tr('Perfume')].map(k=>`<button class="tag" data-k="${k}" aria-pressed="${sel==k}" ${at.includes(k)?'style="opacity:.35"':''}>${k}</button>`).join('')}</div></div>`};d();
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=b.dataset;sfx.click();
    if(q.k){sel=sel==q.k?null:q.k;fb('')}
-   else{const i=+q.b;if(!sel){if(!at[i])return fb('Choose a label first.');sel=at[i];at[i]=null}else{const o=at.indexOf(sel);if(o>=0)at[o]=null;at[i]=sel;sel=null}fb('')}
+   else{const i=+q.b;if(!sel){if(!at[i])return fb(tr('Choose a label first.'));sel=at[i];at[i]=null}else{const o=at.indexOf(sel);if(o>=0)at[o]=null;at[i]=sel;sel=null}fb('')}
    d();el.querySelector(q.k?`[data-k="${q.k}"]`:`[data-b="${q.b}"]`)?.focus({preventScroll:true});
-   if(q.b!=null&&at.every(Boolean)){const n=POT.filter((k,i)=>k==at[i]).length;if(n==5)win('order','Every label is back in its place. Under the shelf a flap falls open: three empty money bags and a heap of old coins.',['vials'],3200);else nope(`Careful, one of them is poison! ${n} of 5 labels ${n==1?'is':'are'} right.`)}}}},
-tears:{t:'The safe on the scales',i:'This safe has no key and no numbers, only three hooks for three bags of coins. How many coins go into each bag is engraved in the door.',
- h:['Start with a small number in the left bag and work out the other two from it. Then count all the coins.','With two coins on the left you would need four in the middle and eight on the right. That makes only fourteen, so the left bag needs a little more.','Left 3, middle 5, right 10.'],
- r(el){const Q=['Eighteen coins will move me, not one less.','The middle bag holds two more than the left, no guess.','The right one holds twice what the middle can hold.','Weigh them well, detective, and watch me unfold.'],n=[0,0,0],NM=['Left','Middle','Right'],V=sack;
-  el.innerHTML=`<div class="mid"><p class="sheet">${Q.join('<br>')}</p><div class="trio">${NM.map((q,i)=>`<div class="mid" style="gap:8px">${svg('0 0 120 184',`<clipPath id="tv${i}"><path d="${V}"/></clipPath><path d="${V}" fill="#a07a5c"/><g clip-path="url(#tv${i})"><rect id="tl${i}" width="120" height="184" y="180" fill="#dfa53a"/></g><path d="${V}" fill="none" stroke="#f6ead2" stroke-width="4"/>${L('M36 40Q60 52 84 40','#8a2b3a',8)}<text id="tn${i}" x="60" y="140" text-anchor="middle" font-size="44" font-weight="700" fill="#fff" stroke="#0b1f27" stroke-width="6" paint-order="stroke" font-family="Limelight,serif">0</text>`,`style="width:min(130px,100%)" role="img" aria-label="${q} bag"`)}<b>${q}</b><div style="display:flex;gap:8px"><button class="ghost" data-m="${i}" aria-label="${q} bag, one coin less" style="width:46px;padding:0;font-size:24px">−</button><button class="ghost" data-p="${i}" aria-label="${q} bag, one coin more" style="width:46px;padding:0;font-size:24px">+</button></div></div>`).join('')}</div><p id="sum" style="font-weight:700">0 coins in all</p><button class="btn" id="setv">Hang the bags on the hooks</button></div>`;
+   if(q.b!=null&&at.every(Boolean)){const n=POT.filter((k,i)=>k==at[i]).length;if(n==5)win('order',tr('Every label is back in its place. Under the shelf a flap falls open: three empty money bags and a heap of old coins.'),['vials'],3200);else nope((EN?`Careful, one of them is poison! ${n} of 5 labels ${n==1?'is':'are'} right.`:`Vorsicht, eines davon ist Gift! ${n} von 5 Etiketten ${n==1?'stimmt':'stimmen'}.`))}}}},
+tears:{t:tr('The safe on the scales'),i:tr('This safe has no key and no numbers, only three hooks for three bags of coins. How many coins go into each bag is engraved in the door.'),
+ h:[tr('Start with a small number in the left bag and work out the other two from it. Then count all the coins.'),tr('With two coins on the left you would need four in the middle and eight on the right. That makes only fourteen, so the left bag needs a little more.'),tr('Left 3, middle 5, right 10.')],
+ r(el){const Q=[tr('Eighteen coins will move me, not one less.'),tr('The middle bag holds two more than the left, no guess.'),tr('The right one holds twice what the middle can hold.'),tr('Weigh them well, detective, and watch me unfold.')],n=[0,0,0],NM=[tr('Left'),tr('Middle'),tr('Right')],V=sack;
+  el.innerHTML=`<div class="mid"><p class="sheet">${Q.join('<br>')}</p><div class="trio">${NM.map((q,i)=>`<div class="mid" style="gap:8px">${svg('0 0 120 184',`<clipPath id="tv${i}"><path d="${V}"/></clipPath><path d="${V}" fill="#a07a5c"/><g clip-path="url(#tv${i})"><rect id="tl${i}" width="120" height="184" y="180" fill="#dfa53a"/></g><path d="${V}" fill="none" stroke="#f6ead2" stroke-width="4"/>${L('M36 40Q60 52 84 40','#8a2b3a',8)}<text id="tn${i}" x="60" y="140" text-anchor="middle" font-size="44" font-weight="700" fill="#fff" stroke="#0b1f27" stroke-width="6" paint-order="stroke" font-family="Limelight,serif">0</text>`,`style="width:min(130px,100%)" role="img" aria-label="${tr('Bag')}: ${q}"`)}<b>${q}</b><div style="display:flex;gap:8px"><button class="ghost" data-m="${i}" aria-label="${tr('Bag')}: ${q}, −1" style="width:46px;padding:0;font-size:24px">−</button><button class="ghost" data-p="${i}" aria-label="${tr('Bag')}: ${q}, +1" style="width:46px;padding:0;font-size:24px">+</button></div></div>`).join('')}</div><p id="sum" style="font-weight:700">0${tr(' coins')}${tr(' in all')}</p><button class="btn" id="setv">${tr('Hang the bags on the hooks')}</button></div>`;
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const sum=()=>n[0]+n[1]+n[2];
-   if(b.id=='setv'){if(!sum())return nope('The bags are still empty.');const k=(sum()==18)+(n[1]==n[0]+2)+(n[2]==2*n[1]);if(k==3)win('tears','The safe swings open. There it is, the Moonfall diamond, wrapped in a ticket to Port Sable! Now you know enough to name the thief.',['dia','stub'],4200);else nope(k?`The safe does not budge. Only ${k} of its 3 rules ${k==1?'is':'are'} kept.`:'The safe does not budge. None of its rules is kept.');return}
-   const i=+(b.dataset.p??b.dataset.m),o=n[i];n[i]=Math.max(0,Math.min(10,o+(b.dataset.p?1:-1)));if(o==n[i])return;fb('');note(b.dataset.p?620+n[i]*60:400,.14,0,'sine',.09);$('tn'+i).textContent=n[i];$('tl'+i).setAttribute('y',180-(n[i]?n[i]*10+8:0));$('sum').textContent=sum()+(sum()==1?' coin':' coins')+' in all'}}},
-accuse:{t:'Who stole the diamond?',i:'All six suspects are sitting in front of you. Your case file holds three pieces of evidence. Only one person fits all of them.',
- h:['Go through the evidence one by one and rule people out. You can look at the faces as well.','The thief wears spectacles. That rules out the Colonel and the Baron. The glove rules out everybody who is right-handed.','Dr Moss is going to Marrowby. Only Miss Pennywhistle wears spectacles, is left-handed and travels to Port Sable.'],
+   if(b.id=='setv'){if(!sum())return nope(tr('The bags are still empty.'));const k=(sum()==18)+(n[1]==n[0]+2)+(n[2]==2*n[1]);if(k==3)win('tears',tr('The safe swings open. There it is, the Moonfall diamond, wrapped in a ticket to Port Sable! Now you know enough to name the thief.'),['dia','stub'],4200);else nope(k?(EN?`The safe does not budge. Only ${k} of its 3 rules ${k==1?'is':'are'} kept.`:`Der Tresor rührt sich nicht. Nur ${k} seiner 3 Regeln ${k==1?'ist':'sind'} erfüllt.`):tr('The safe does not budge. None of its rules is kept.'));return}
+   const i=+(b.dataset.p??b.dataset.m),o=n[i];n[i]=Math.max(0,Math.min(10,o+(b.dataset.p?1:-1)));if(o==n[i])return;fb('');note(b.dataset.p?620+n[i]*60:400,.14,0,'sine',.09);$('tn'+i).textContent=n[i];$('tl'+i).setAttribute('y',180-(n[i]?n[i]*10+8:0));$('sum').textContent=sum()+(sum()==1?tr(' coin'):tr(' coins'))+tr(' in all')}}},
+accuse:{t:tr('Who stole the diamond?'),i:tr('All six suspects are sitting in front of you. Your case file holds three pieces of evidence. Only one person fits all of them.'),
+ h:[tr('Go through the evidence one by one and rule people out. You can look at the faces as well.'),tr('The thief wears spectacles. That rules out the Colonel and the Baron. The glove rules out everybody who is right-handed.'),tr('Dr Moss is going to Marrowby. Only Miss Pennywhistle wears spectacles, is left-handed and travels to Port Sable.')],
  r(el){el.innerHTML=`<div class="mid"><div class="sheet" style="width:100%">${CLUES.map(c=>c[1]).join('<br>')}</div>${lineup(1)}</div>`;
-  el.onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;if(b.dataset.g=='penny')win('accuse','Miss Pennywhistle drops her brushes. "And I would have painted it so beautifully," she sighs. The case is closed!',[],4600);else nope(PL[b.dataset.g].n+' has an answer for everything. One piece of evidence does not fit. Look again.')}}},
-file:{t:'Case file',i:'Everything you know about the Moonfall diamond.',h:[],
- r(el){const c=CLUES.filter(c=>has(c[0]));el.innerHTML=`<div class="mid"><div class="sheet" style="width:100%"><b>Evidence, ${c.length} of 3</b><br>${c.map(x=>x[1]).join('<br>')||'Nothing yet.'}</div>${has('plants')?lineup():'<p>You have not met the other passengers yet.</p>'}</div>`}}
+  el.onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;if(b.dataset.g=='penny')win('accuse',tr('Miss Pennywhistle drops her brushes. "And I would have painted it so beautifully," she sighs. The case is closed!'),[],4600);else nope(PL[b.dataset.g].n+tr(' has an answer for everything. One piece of evidence does not fit. Look again.'))}}},
+file:{t:tr('Case file'),i:tr('Everything you know about the Moonfall diamond.'),h:[],
+ r(el){const c=CLUES.filter(c=>has(c[0]));el.innerHTML=`<div class="mid"><div class="sheet" style="width:100%"><b>${EN?'Evidence, '+c.length+' of 3':'Beweise, '+c.length+' von 3'}</b><br>${c.map(x=>x[1]).join('<br>')||tr('Nothing yet.')}</div>${has('plants')?lineup():'<p>'+tr('You have not met the other passengers yet.')+'</p>'}</div>`}}
 };
 
 /* ---------- flow ---------- */
-const FLOW=()=>[['case',0,has('code')?'You have four coloured numbers. Set them on the coloured wheels of the briefcase lock.':'Look at the briefcase first, then at the tickets on the table.'],['glass',0,'There is a signal lantern on the seat now, with a duty roster and name badges.'],['radio',0,'The wireless has lost its glass cover. Turn the sound up and listen.'],['plants',1,'The guests are standing about. Find out where each of them wants to sit.'],['lock',1,'Lift the silver covers, then look at the lock on the door.'],['wand',2,'There is a torch on the crate.'],['wall',2,'Take your torch to the dark trunks and read the porter\'s rule.'],['mirror',3,'The photographer needs your help first.'],['trace',3,'The route map has lit up.'],['well',3,'The film projector is humming. Put a film on.'],['drawers',4,'Something is stuck behind the sorting rack.'],['order',4,'You have the telegram now. Work out what is in which bottle.'],['tears',4,'You have bags and coins. The safe tells you how many go where.'],['accuse',4,'You have all the evidence. Open your case file and name the thief.']];
+const FLOW=()=>[['case',0,has('code')?tr('You have four coloured numbers. Set them on the coloured wheels of the briefcase lock.'):tr('Look at the briefcase first, then at the tickets on the table.')],['glass',0,tr('There is a signal lantern on the seat now, with a duty roster and name badges.')],['radio',0,tr('The wireless has lost its glass cover. Turn the sound up and listen.')],['plants',1,tr('The guests are standing about. Find out where each of them wants to sit.')],['lock',1,tr('Lift the silver covers, then look at the lock on the door.')],['wand',2,tr('There is a torch on the crate.')],['wall',2,tr('Take your torch to the dark trunks and read the porter\'s rule.')],['mirror',3,tr('The photographer needs your help first.')],['trace',3,tr('The route map has lit up.')],['well',3,tr('The film projector is humming. Put a film on.')],['drawers',4,tr('Something is stuck behind the sorting rack.')],['order',4,tr('You have the telegram now. Work out what is in which bottle.')],['tears',4,tr('You have bags and coins. The safe tells you how many go where.')],['accuse',4,tr('You have all the evidence. Open your case file and name the thief.')]];
 const isDone=k=>k=='wand'?S.inv.includes('wand'):has(k);
-const INTRO=['Midnight on the Luzi Express. You are a detective on holiday, but somebody has put a lock on your briefcase. Take a look at it first.','The dining car. Six guests stand about and glare at the tables. One of them could be the thief.','Pitch dark. Trunks up to the ceiling, and three oil lamps on a shelf.','The saloon car. A photographer waves at you. There is a route map on the wall and an old film projector.','The mail van, the end of the train. If the diamond is still on board, it is in here.'];
-const BLOCK={order:()=>!S.inv.includes('note')&&'Five bottles without labels. One of them smells of almonds. Better not to guess.',radio:()=>!has('glass')&&'The wireless sits under a locked glass cover. Only the steward on watch can open it.',wall:()=>!S.inv.includes('wand')&&'Far too dark. You cannot see your own hand in here.',trace:()=>!has('mirror')&&'The map is dark. The photographer clears his throat.',well:()=>!has('trace')&&'The projector has no power yet.',lock:()=>!has('plants')&&'There is a brass plate, but it stays shut. The guests want their dinner first.',tears:()=>!has('order')&&'Three empty hooks and an engraved riddle. You would need something to hang on them.'};
-const SOLVED={case:'The briefcase is open.',glass:'The roster is complete.',radio:'The wireless plays soft dance music.',plants:'Everybody is chatting happily.',wall:'The trunks have told you everything.',mirror:'The photographer is developing his pictures.',trace:'The route map glows.',well:'The film has run out.',drawers:'All nine flaps are open.',order:'Every bottle has its label again.',tears:'The safe is empty now.'};
+const INTRO=[tr('Midnight on the Luzi Express. You are a detective on holiday, but somebody has put a lock on your briefcase. Take a look at it first.'),tr('The dining car. Six guests stand about and glare at the tables. One of them could be the thief.'),tr('Pitch dark. Trunks up to the ceiling, and three oil lamps on a shelf.'),tr('The saloon car. A photographer waves at you. There is a route map on the wall and an old film projector.'),tr('The mail van, the end of the train. If the diamond is still on board, it is in here.')];
+const BLOCK={order:()=>!S.inv.includes('note')&&tr('Five bottles without labels. One of them smells of almonds. Better not to guess.'),radio:()=>!has('glass')&&tr('The wireless sits under a locked glass cover. Only the steward on watch can open it.'),wall:()=>!S.inv.includes('wand')&&tr('Far too dark. You cannot see your own hand in here.'),trace:()=>!has('mirror')&&tr('The map is dark. The photographer clears his throat.'),well:()=>!has('trace')&&tr('The projector has no power yet.'),lock:()=>!has('plants')&&tr('There is a brass plate, but it stays shut. The guests want their dinner first.'),tears:()=>!has('order')&&tr('Three empty hooks and an engraved riddle. You would need something to hang on them.')};
+const SOLVED={case:tr('The briefcase is open.'),glass:tr('The roster is complete.'),radio:tr('The wireless plays soft dance music.'),plants:tr('Everybody is chatting happily.'),wall:tr('The trunks have told you everything.'),mirror:tr('The photographer is developing his pictures.'),trace:tr('The route map glows.'),well:tr('The film has run out.'),drawers:tr('All nine flaps are open.'),order:tr('Every bottle has its label again.'),tears:tr('The safe is empty now.')};
 const say=t=>{$('msg').textContent=t};
 function act(a){ac();if(fresh.size){fresh=new Set;document.querySelectorAll('.fresh').forEach(h=>h.classList.remove('fresh'))}
  if(a=='exit')return next();
- if(a=='stuckdoor')return sfx.knock(),say('It does not open. Something in this room is not finished yet.');
- if(a=='cab')return sfx.knock(),say('No handle, no hinge, only a brass magnifying glass. The three lamps seem to know more.');
+ if(a=='stuckdoor')return sfx.knock(),say(tr('It does not open. Something in this room is not finished yet.'));
+ if(a=='cab')return sfx.knock(),say(tr('No handle, no hinge, only a brass magnifying glass. The three lamps seem to know more.'));
  if(a=='gate')return has('order')?open('tears'):(sfx.knock(),say('Three round sockets in the gate, about as big as small bottles.'));
- if(a=='takewand'){S.inv.push('wand');save();fanfare();cheer('wand');say('Click. At last, a bit of light.');return draw()}
+ if(a=='takewand'){S.inv.push('wand');save();fanfare();cheer('wand');say(tr('Click. At last, a bit of light.'));return draw()}
  const b=BLOCK[a]&&BLOCK[a]();if(b){sfx.knock();return say(b)}
  if(has(a)&&SOLVED[a])return say(SOLVED[a]);open(a)}
 function open(a){const p=PZ[a];close(1);panelId=a;$('ptitle').textContent=p.t;$('intro').textContent=p.i;fb('');const o=$('body'),n=o.cloneNode(false);n.className='';n.inert=false;o.replaceWith(n);$('veil').hidden=false;$('panel').scrollTop=0;cleanup=p.r(n)||null;hints();$('panel').focus({preventScroll:true})}
 function close(q){if(cleanup)cleanup();cleanup=null;const was=panelId;panelId=null;$('veil').hidden=true;if(!q&&was){draw();const h=document.querySelector(`#scene [data-a="${was}"]`);h&&h.focus({preventScroll:true})}}
 function hints(){const p=PZ[panelId],n=S.hl[panelId]||0;$('hintbox').innerHTML='';for(let i=0;i<n;i++){const e=document.createElement('p'),h=p.h[i];e.textContent=typeof h=='function'?h():h;$('hintbox').append(e)}
- if(n<p.h.length){const b=document.createElement('button');b.className='ghost';b.id='hb';b.textContent=n==0?'Give me a hint':n==1?'Another hint':'Tell me the answer';b.onclick=()=>{S.hl[panelId]=n+1;S.hints++;save();hints();$('hb')?.focus()};$('hintbox').append(b)}}
+ if(n<p.h.length){const b=document.createElement('button');b.className='ghost';b.id='hb';b.textContent=n==0?tr('Give me a hint'):n==1?tr('Another hint'):tr('Tell me the answer');b.onclick=()=>{S.hl[panelId]=n+1;S.hints++;save();hints();$('hb')?.focus()};$('hintbox').append(b)}}
 function flood(){if(calm())return;const e=document.createElement('div');e.style.cssText='inset:0;background:radial-gradient(circle at 75% 50%,#fff6dd,#ffcf7d 45%,#4a7280)';$('fx').append(e);e.animate([{opacity:1},{opacity:0}],{duration:1300,easing:'ease-in'}).onfinish=()=>e.remove()}
 function next(){if(S.room==4)return finish();S.room++;save();sfx.ok();flood();draw();say(INTRO[S.room])}
 const tstr=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
 function draw(){const r=ROOMS[S.room];$('rname').textContent=r.name;$('scene').innerHTML=svg('0 0 1000 600','<svg width="1000" height="600" viewBox="0 0 1000 600">'+r.draw()+'</svg>',`role="group" aria-label="${r.name}" preserveAspectRatio="xMidYMid meet" style="border-radius:8px"`);
  $('chips').innerHTML=[...$('scene').querySelectorAll('.hot')].map(h=>[h.dataset.a,h.getAttribute('aria-label')]).map(([a,l])=>`<button data-a="${a}" class="${a=='exit'?'next':''}">${l}</button>`).join('');
- document.querySelectorAll('#scene .hot,#chips button').forEach(h=>h.classList.toggle('fresh',fresh.has(h.dataset.a)));if(S.inv.includes('case'))$('chips').insertAdjacentHTML('beforeend','<button data-a="file" class="filebtn">Case file</button>');$('case').innerHTML=S.inv.filter(k=>k!='case').map(k=>`<span>${itemSvg(k)}${ITEMS[k][0]}</span>`).join('');$('clock').textContent=tstr(S.t)}
+ document.querySelectorAll('#scene .hot,#chips button').forEach(h=>h.classList.toggle('fresh',fresh.has(h.dataset.a)));if(S.inv.includes('case'))$('chips').insertAdjacentHTML('beforeend','<button data-a="file" class="filebtn">'+tr('Case file')+'</button>');$('case').innerHTML=S.inv.filter(k=>k!='case').map(k=>`<span>${itemSvg(k)}${ITEMS[k][0]}</span>`).join('');$('clock').textContent=tstr(S.t)}
 $('scene').onclick=$('chips').onclick=e=>{const h=e.target.closest('[data-a]');h&&act(h.dataset.a)};
 $('scene').onkeydown=e=>{const h=e.target.closest('[data-a]');if(h&&(e.key=='Enter'||e.key==' ')){e.preventDefault();act(h.dataset.a)}};
 $('close').onclick=()=>close();$('veil').onpointerdown=e=>{if(e.target==$('veil'))close()};
 addEventListener('keydown',e=>{if(!panelId)return;if(e.key=='Escape')close();if(e.key=='Tab'){const f=[...$('panel').querySelectorAll('button:not(:disabled),[tabindex="0"]')].filter(x=>x.getClientRects().length);const a=f[0],z=f[f.length-1];if(e.shiftKey&&(document.activeElement==a||document.activeElement==$('panel'))){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement==z){e.preventDefault();a.focus()}}});
-$('nudge').onclick=()=>{const f=FLOW().find(([k,r])=>r==S.room&&!isDone(k));say(f?f[2]:'The way out is open.')};
-$('snd').onclick=()=>{sound=!sound;$('snd').textContent=sound?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',sound);if(sound)sfx.chime(3)};
+$('nudge').onclick=()=>{const f=FLOW().find(([k,r])=>r==S.room&&!isDone(k));say(f?f[2]:tr('The way out is open.'))};
+$('snd').onclick=()=>{sound=!sound;$('snd').textContent=sound?tr('Sound on'):tr('Sound off');$('snd').setAttribute('aria-pressed',sound);if(sound)sfx.chime(3)};
 function begin(){ac();S.on=1;playing=true;save();$('title').hidden=true;$('fin').hidden=true;$('game').hidden=false;draw();say(INTRO[S.room]);clearInterval(timer);timer=setInterval(()=>{if(playing&&!document.hidden){S.t++;$('clock').textContent=tstr(S.t);if(S.t%5==0)save()}},1000)}
 function finish(){playing=false;S.end=1;save();clearInterval(timer);sfx.ok();[0,1,2,3,4,5,6].forEach(i=>note([523,587,659,784,880,1047,1319][i],.7,.6+i*.16));$('game').hidden=true;$('fin').hidden=false;flood();for(let i=0;i<9;i++)setTimeout(()=>{if(!$('fin').hidden){burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.15+Math.random()*.45),30,.9);note(300+Math.random()*500,.3,0,'sine',.06)}},500+i*520);$('ft').textContent=tstr(S.t);$('fh').textContent=S.hints;
- $('frank').textContent=S.hints==0?'Not a single hint. Scotland Yard would like a word with you.':S.hints<6?'Sharp eyes, sharp mind. The train crew salutes you.':'The thief is caught before breakfast, and that is what counts.'}
+ $('frank').textContent=S.hints==0?tr('Not a single hint. Scotland Yard would like a word with you.'):S.hints<6?tr('Sharp eyes, sharp mind. The train crew salutes you.'):tr('The thief is caught before breakfast, and that is what counts.')}
 function start(d){d=d||{};let s=d.S;if(!s){try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}}
  if(s&&s.done&&s.inv&&s.room>=0&&s.room<5)S={...NEW(),...s,inv:s.inv};if(S.end)S=NEW();
- if(S.on){$('play').textContent='Continue the case';$('fresh').hidden=false}if(d.live)begin()}
+ if(S.on){$('play').dataset.en='Continue the case';$('play').textContent=tr('Continue the case');$('fresh').hidden=false}let go=d.live;try{go=go||sessionStorage.getItem('luzi-express-go');sessionStorage.removeItem('luzi-express-go')}catch(e){}if(go&&S.on)begin()}
 const boot=()=>{window.claude?.hot?.snapshot?.(()=>({S,live:playing}));window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{})};
 $('faces').innerHTML=GUEST.map((g,i)=>`<svg x="${40+i*192}" y="576" width="150" height="112" viewBox="-67 -100 134 100">${R(-67,-100,134,100,'#ffd98f')}${G(0,8,.82,PL[g].a)}${R(-67,-100,134,100,'none',8,'stroke="#dfb15f" stroke-width="7"')}</svg>`).join('');
-$('play').onclick=begin;$('fresh').onclick=()=>{S=NEW();begin()};
+$('play').onclick=begin;
+// the other language: keep the progress, load the page again in that language
+document.querySelectorAll('.lang').forEach(b=>b.onclick=()=>{const l=EN?'de':'en';save();try{localStorage.setItem('luzi-express-lang',l);if(playing)sessionStorage.setItem('luzi-express-go','1')}catch(e){}location.replace('#'+l);location.reload()});$('fresh').onclick=()=>{S=NEW();begin()};
 addEventListener('DOMContentLoaded',()=>{$('again').onclick=()=>{S=NEW();begin()};boot()});
 }
 </script>
@@ -554,8 +886,8 @@ addEventListener('DOMContentLoaded',()=>{$('again').onclick=()=>{S=NEW();begin()
 </style>
 <main id="fin" hidden><div>
 <svg viewBox="-70 -66 140 130" aria-hidden="true"><circle r="62" fill="#0f2a38"/><circle r="62" fill="url(#gGlow)"/><path d="M-26-28H26L46-4 0 46-46-4Z" fill="#bff1ff"/><path d="M-26-28L-14-4H-46ZM26-28L14-4H46Z" fill="#7fd3ee"/><path d="M-14-4H14L0 46Z" fill="#8fe0f7"/><path d="M-26-28H26L14-4H-14Z" fill="#eafcff"/><path d="M14-4H46L0 46Z" fill="#57b4d6"/></svg>
-<h1>Case closed</h1><p id="frank" style="font-size:20px"></p>
-<dl><span><dt>Your time</dt><dd id="ft"></dd></span><span><dt>Hints used</dt><dd id="fh"></dd></span></dl>
-<button class="btn" id="again">Play again</button></div></main>
+<h1 data-en="Case closed">Fall gelöst</h1><p id="frank" style="font-size:20px"></p>
+<dl><span><dt data-en="Your time">Deine Zeit</dt><dd id="ft"></dd></span><span><dt data-en="Hints used">Tipps</dt><dd id="fh"></dd></span></dl>
+<button class="btn" id="again" data-en="Play again">Nochmals spielen</button></div></main>
 </body>
 </html>

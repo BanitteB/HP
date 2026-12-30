@@ -7,5 +7,5 @@
 - Two Rooms, One Escape (2-player escape room): https://banitteb.github.io/HP/escape-duo/
 - Two Rooms, One Escape – SOLO: https://banitteb.github.io/HP/escape-solo/
 - The last train to Wrenfell (online escape room): https://banitteb.github.io/HP/wrenfell/
-- The Luzi Express (online detective escape room): https://banitteb.github.io/HP/luzi-express/
+- Der Luzi-Express / The Luzi Express (online detective escape room, German and English): https://banitteb.github.io/HP/luzi-express/
 - Luzis Gameworld (nine games, German and English): https://banitteb.github.io/HP/luzis-gameworld/
