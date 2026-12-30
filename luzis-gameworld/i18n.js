@@ -1,6 +1,16 @@
 // Language switch. English text is the key; {} (or {1}, {2} to reorder) marks an inserted value.
 {
 const DE={
+"you":"du",
+"the computer":"der Computer",
+"Now playing":"Am Zug",
+"You are in {} and give the clues":"Du bist in {} und gibst die Hinweise",
+"You are in {} and guess":"Du bist in {} und rätst",
+"{} words left":"noch {} Wörter",
+"gives clues":"gibt Hinweise",
+"Your team wins!":"Dein Team gewinnt!",
+"You all play as one team against Luzo, the computer.":"Ihr spielt alle als ein Team gegen Luzo, den Computer.",
+"You all play as one team.":"Ihr spielt alle als ein Team.",
 "English":"Englisch",
 "German":"Deutsch",
 "For the others in {}:":"Für die anderen auf {}:",
