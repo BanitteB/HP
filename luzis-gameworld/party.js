@@ -27,7 +27,7 @@ dog:{name:'Luzi Dog',col:'#3f7d5a',ink:'#fff3e6',line:'Marbles, cards and a part
   tick(){if(Dog.waits(S.d))return[1000,()=>Dog.bot(S.d)]}},
 train:{name:'The Luzi Express',col:'#0f2a38',ink:'#fff3e6',line:'Escape room: who stole the diamond?',who:1},
 codes:{name:'Luzi Codes',col:'#4a4fa3',ink:'#fff',line:'One clue, many words',who:1,min:0,
-  opts:{m:['Who plays?',[['solo','Alone against Luzo'],['fast','Alone, Luzo is fast'],['team','Two teams']]]},
+  opts:{m:['Who plays?',[['solo','Alone, easy'],['fast','Alone, hard'],['team','Two teams']]]},
   start(){const solo=S.o.m!=='team',l=luziLang.get();S.p=solo?[_('You'),'Luzo']:['Team Lu','Team Zi'];S.solo=solo;S.l=l;S.note='';
     S.c=solo?Codes.board(l,S.o.m==='fast'):Codes.make([...Object.values(D.words).flat(),...D.codes]);S.key=false;S.step='play'},
   view(){const c=S.c,t=S.p[c.turn];if(S.solo)return GAMES.codes.alone();
