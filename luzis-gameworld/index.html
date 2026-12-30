@@ -115,6 +115,7 @@ html.noroom :is(#joinHome,#roomCards,[data-a=room],[data-a=room]+h2){display:non
 .past{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;width:100%;font-size:15px}.past b{width:100%}.past span{background:#34102a2b;border-radius:10px;padding:3px 10px}
 .seg span{height:100%;text-align:center;line-height:1.2;padding-block:6px}
 .teams{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.stage .teams p{background:#34102a2b;border-radius:14px;padding:6px 8px;font-size:15px;line-height:1.3;display:flex;flex-wrap:wrap;gap:4px 5px;justify-content:center;align-items:center}.teams b,.teams small{width:100%;font-size:14px}.teams span{color:#34102a;border-radius:9px;padding:2px 9px;font-weight:800}
+.stage .lang{margin:0}.stage .lang .btn{min-height:42px;padding:2px 16px;font-size:15px}.stage .lang .btn[aria-pressed=true]{background:#fff3e6;color:#34102a}.foot{margin-top:16px}.trl{width:100%;display:grid;gap:4px;font-size:15px}.stage small{font-size:.8em;opacity:.85}
 #onet{position:sticky;top:0;background:#c4273c;color:#fff;text-align:center;padding:4px;z-index:3}
 </style>
 <main id="party" class="party" hidden><header><button class="btn" id="phome" data-t>All games</button><b id="pname"></b><button class="btn share" aria-label="Teilen / Share" style="order:3;margin-left:auto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.500 7.500 12 3l4.500 4.500M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button><button class="btn" id="prules" data-t style="order:4">Rules</button></header><div id="stage" class="stage"></div><div id="peek"></div></main>
@@ -212,7 +213,7 @@ dialog .btn{color:var(--ink)}dialog .go{color:#34102a}
 <button class="btn go" id="closeHelp" data-t>Got it</button></dialog>
 <dialog id="end"><div id="endPic"></div><h2 id="endT"></h2><p id="endP"></p><div class="row"><button class="btn go" id="again" data-t>Play again</button><button class="btn" id="endMenu" data-t>Menu</button></div></dialog>
 
-<script src="i18n.js?v=f9b0aa2a"></script>
+<script src="i18n.js?v=9acaf82a"></script>
 <script src="luzi.js?v=3dd06ab0"></script>
 <script>
 {
@@ -412,16 +413,17 @@ window.luziGame={deal,apply,remote,off,state:()=>$('game').hidden||toRoom?null:G
 window.__t={deal,plan,apply};
 }
 </script>
-<script src="content.js?v=72812405"></script>
+<script src="content.js?v=da8cba41"></script>
 <script src="content.de.js?v=b8499fa8"></script>
-<script src="rules.js?v=0b08ad95"></script>
-<script src="clues.js?v=2eff403d"></script>
-<script src="extras.js?v=b2997b9a"></script>
+<script src="rules.js?v=327dd848"></script>
+<script src="clues.js?v=58772ecc"></script>
+<script src="extras.js?v=0c7e6a83"></script>
 <script src="dog.js?v=6e9066e3"></script>
-<script src="party.js?v=da1868ed"></script>
+<script src="party.js?v=89b5cd63"></script>
+<script src="translate.js?v=3f13ec83"></script>
 <script src="room.js?v=60dfdd83"></script>
 <script src="share.js?v=aadce91e"></script>
-<script src="online.js?v=734e4f2a"></script>
+<script src="online.js?v=d01f21f9"></script>
 <script>
 {
 luziLang.fixed();

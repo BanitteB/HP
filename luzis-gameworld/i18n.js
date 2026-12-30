@@ -1,6 +1,13 @@
 // Language switch. English text is the key; {} (or {1}, {2} to reorder) marks an inserted value.
 {
 const DE={
+"English":"Englisch",
+"German":"Deutsch",
+"For the others in {}:":"Für die anderen auf {}:",
+"No translation found. Type it into the {} field, or tap the number again to send it as it is.":"Keine Übersetzung gefunden. Schreib sie ins Feld «{}» oder tippe nochmals auf die Zahl, um den Hinweis so zu schicken.",
+"Each of you can play in your own language.":"Jede Person kann in ihrer Sprache spielen.",
+"Your language:":"Deine Sprache:",
+"You play in two languages. Typed clues and answers are translated with Wiktionary and MyMemory.":"Ihr spielt in zwei Sprachen. Getippte Hinweise und Antworten werden mit Wiktionary und MyMemory übersetzt.",
 "Your team":"Dein Team","Opponents":"Gegner","{} of 8 in the finish":"{} von 8 im Ziel",
 "The clue has to be exactly one word.":"Der Hinweis muss genau ein Wort sein.","Not allowed: {} is still on the table.":"Nicht erlaubt: «{}» liegt noch offen auf dem Tisch.",
 "Who plays?":"Wer spielt?",

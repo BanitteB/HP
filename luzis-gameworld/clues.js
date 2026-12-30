@@ -44,6 +44,7 @@ house|Haus|Door,Window,Kitchen,Bed,House move,Garden
 packing|einpacken|House move,Suitcase
 opening|öffnen|Key,Door,Window,Lock,Letter
 breakfast|Frühstück|Egg,Honey,Bread,Coffee,Pancakes
+autumn|Herbst|Leaf,Hedgehog,Storm
 sweet|süss|Honey,Baklava,Birthday cake,Ice cream,Pancakes
 Italy|Italien|Pizza,Spaghetti,Ice cream,Coffee
 Switzerland|Schweiz|Fondue,Cheese,Ski slope,Bank
@@ -52,7 +53,7 @@ Turkey|Türkei|Baklava,Bridge,Coffee
 melted|geschmolzen|Cheese,Fondue,Candle,Pizza
 fruit|Obst|Apple,Lemon,Watermelon,Avocado
 yellow|gelb|Lemon,Sun,Cheese,Bee,Honey
-green|grün|Avocado,Forest,Turtle,Garden,Dragon
+green|grün|Leaf,Avocado,Forest,Turtle,Garden,Dragon
 red|rot|Rose,Heart,Blood,Apple,Firefighter
 pink|rosa|Flamingo,Rose
 baking|backen|Baker,Bread,Birthday cake,Pancakes,Egg,Pizza
@@ -73,7 +74,7 @@ slow|langsam|Turtle,Sloth
 trap|Falle|Cat,Mouse,Cheese
 hibernation|Winterschlaf|Hedgehog,Bear,Sleep
 sand|Sand|Desert,Beach,Camel,Playground
-woods|Bäume|Forest,Bear,Hedgehog,Apple,Garden,Camping trip
+woods|Bäume|Leaf,Forest,Bear,Hedgehog,Apple,Garden,Camping trip
 outdoors|Draussen|Camping trip,Picnic,Forest,Garden,Playground
 water|Wasser|River,Wave,Ice,Bridge,Boat
 hot|heiss|Fire,Sauna,Sun,Desert,Coffee

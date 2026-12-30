@@ -6,7 +6,7 @@ const left=(c,k)=>c.k.filter((x,i)=>x===k&&!c.o[i]).length;
 const Codes=window.Codes={
   make(words,co){const s=co?0:Math.random()<.5?0:1,A='ab'[s],Z='ab'[1-s];
     return{w:shuffle([...new Set(words)]).slice(0,25),k:shuffle([...Array(9).fill(A),...Array(8).fill(Z),...Array(7).fill('n'),'x']),o:Array(25).fill(0),turn:s,left:null,clue:null,co,over:null}},
-  left,
+  left,name:(w,l)=>typeof w==='number'?LZ.word(w,l):w,
   clue(c,n,w){if(c.left!=null||c.over!=null)return false;c.left=n+1;c.g=0;c.clue=[w||'',n]},
   check(c){if(!left(c,'a'))c.over=0;else if(!left(c,'b'))c.over=1},
   end(c){if(c.left==null||c.over!=null)return false;c.left=null;c.clue=null;
@@ -14,14 +14,14 @@ const Codes=window.Codes={
   // a team has to try at least one word before it may stop
   pass:c=>c.g?Codes.end(c):false,
   // a clue is one word and must not be, contain or be part of a word that still lies open on the table; returns the word in the way
-  clash(c,w){const a=w.toLowerCase();return c.w.find((x,i)=>{if(c.o[i])return false;const b=x.toLowerCase(),[s,l]=a.length<b.length?[a,b]:[b,a];
+  clash(c,w,lang){const a=w.toLowerCase();return c.w.map(x=>Codes.name(x,lang)).find((x,i)=>{if(c.o[i])return false;const b=x.toLowerCase(),[s,l]=a.length<b.length?[a,b]:[b,a];
     return a===b||(s.length>3?l.includes(s):s.length===3&&(l.startsWith(s)||l.endsWith(s)))})},
   tap(c,i){if(c.left==null||c.over!=null||c.o[i])return false;c.o[i]=1;c.g=(c.g||0)+1;const k=c.k[i];
     if(k==='x'){c.over=1-c.turn;c.boo=true;return}
     Codes.check(c);if(c.over!=null)return;
     if(k==='ab'[c.turn]){if(!--c.left)Codes.end(c)}else Codes.end(c)},
   // key = true shows all colours, tap = true makes the words buttons that work
-  view(c,key,tap,esc){return `<div class="codes">${c.w.map((w,i)=>{const o=c.o[i],s=o||key||c.over!=null;return `<button ${tap&&!o?`data-a="tap" data-v="${i}"`:'disabled'} class="${s?'k'+c.k[i]:''} ${o?'open':''} ${w.length>8?'long':''}">${o&&c.k[i]==='x'?_('Boo!'):esc(w)}</button>`}).join('')}</div>`},
+  view(c,key,tap,esc){return `<div class="codes">${c.w.map((n,i)=>{const w=Codes.name(n),o=c.o[i],s=o||key||c.over!=null;return `<button ${tap&&!o?`data-a="tap" data-v="${i}"`:'disabled'} class="${s?'k'+c.k[i]:''} ${o?'open':''} ${w.length>8?'long':''}">${o&&c.k[i]==='x'?_('Boo!'):esc(w)}</button>`}).join('')}</div>`},
   // the words Luzi knows clues for, in one language; German words are found by their position in the English lists
   solo(lang){
     const E=[...Object.values(LUZI.words).flat(),...LUZI.codes],D=[...Object.values(LUZI_DE.words).flat(),...LUZI_DE.codes],tr=w=>{const i=E.indexOf(w);return i<0?null:lang==='de'?D[i]:w};

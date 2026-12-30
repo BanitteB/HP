@@ -160,7 +160,8 @@ function express(){$('home').hidden=true;$('express').hidden=false;$('ename').te
 $('prules').onclick=()=>S&&help(S.g);
 $('ehome').onclick=home;$('phome').onclick=home;$('allGames').onclick=home;
 $('stage').addEventListener('keydown',e=>{const t=e.target.closest('g[data-a]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
-window.LZ={esc,B,board,best,shuffle,range,rnd,GAMES,nameOf,rules,help,home,data:l=>l==='de'?DE:EN};
+const flat={},words=l=>flat[l]??=(d=>[...Object.values(d.words).flat(),...d.codes,...Object.values(d.charades).flat()])(l==='de'?DE:EN),word=(i,l=luziLang.get())=>words(l)[i];
+window.LZ={words,word,esc,B,board,best,shuffle,range,rnd,GAMES,nameOf,rules,help,home,data:l=>l==='de'?DE:EN};
 const ok=s=>s&&GAMES[s.g]?.view&&s.step&&s.step!=='setup';
 window.luziParty={state:()=>S&&S.step!=='setup'?S:null,boot(s){s=ok(s)?s:store.get(KEY);if(ok(s)){S=s;open(GAMES[s.g]);render()}else home()}};
 }
