@@ -156,7 +156,7 @@ $('stage').addEventListener('input',e=>{if(e.target.id==='ans'&&S){S.ans=e.targe
 $('stage').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='ans')document.querySelector('[data-a=lock]').click()});
 // the escape room is a page of its own; it keeps its own progress
 function express(){$('home').hidden=true;$('express').hidden=false;$('ename').textContent=nameOf(GAMES.train);
-  const f=document.createElement('iframe');f.src=luziLang.get()==='de'?'express.de.html':'express.html';f.title=nameOf(GAMES.train);f.allow='autoplay';$('eframe').replaceChildren(f);scrollTo(0,0)}
+  const f=document.createElement('iframe');/* always the current game: change it in ../luzi-express, never here */f.src='../luzi-express/#'+(luziLang.get()==='de'?'de':'en');f.title=nameOf(GAMES.train);f.allow='autoplay';$('eframe').replaceChildren(f);scrollTo(0,0)}
 $('prules').onclick=()=>S&&help(S.g);
 $('ehome').onclick=home;$('phome').onclick=home;$('allGames').onclick=home;
 $('stage').addEventListener('keydown',e=>{const t=e.target.closest('g[data-a]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
