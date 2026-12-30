@@ -21,7 +21,7 @@ dog:{min:2,max:4,opts:{t:['Teams',[['vs','Against each other'],['co','Together']
     if(q.length===2)a=o.t==='co'?[q[0],C[0],q[1],C[1]]:[q[0],q[1],C[0],C[1]];if(q.length===3)a=[...q,C[0]];
     S.p=a;S.d=Dog.newDog(a,a.map(n=>q.includes(n)?0:1));S.step='play'},
   view:(S,me)=>Dog.view(S.d,me,esc)+(S.d.over>=0?B('start',_('Play again'),'go')+B('lobby',_('Back to the room')):''),
-  on:Object.fromEntries(['dc','dv','dm','dto'].map(k=>[k,(S,me,v)=>Dog.on[k](S.d,me,v)])),
+  on:Object.fromEntries(['dc','dg','dv','dm','dto'].map(k=>[k,(S,me,v)=>Dog.on[k](S.d,me,v)])),
   tick(S){if(!Dog.waits(S.d))return;const t=S.d.tick;return[1100,s=>s.d.tick===t?Dog.bot(s.d):false]}},
 codes:{min:2,max:12,
   start(S){const D=dat();S.n=(S.n??-1)+1;S.co=S.p.length<4;S.c=Codes.make([...Object.values(D.words).flat(),...D.codes],S.co);S.step='play'},

@@ -1,4 +1,4 @@
-// Luzi Dog: marbles, cards and partners. Rules first, then the board. Works against Luzi's cousins and in a room.
+// Luzi Dog: marbles, cards and partners. Rules first, then the board. Works against the computer and in a room.
 {
 const SZ=[6,5,4,3,2],VAL=['A','2','3','4','5','6','7','8','9','10','J','Q','K'],R4=[0,1,2,3];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -100,7 +100,13 @@ function field(x,me){const a=(x-me*16+64)%64,s=a>>4,k=a%16;return XY(...[[0,16-k
 const place=(S,o,i,me,x=S.pos[o][i])=>{const r=(o-me+4)%4;return x<0?XY(...turnBy(r,5.3+(i%2)*1.45,13.15+(i>>1)*1.45)):x>=100?XY(...turnBy(r,1.35+(x-100)*1.15,14.65-(x-100)*1.15)):field(x,me)};
 let ui={c:null,v:null,m:null,t:-1};
 const red=c=>/[♥♦]/.test(c);
-const face=(c,w=58)=>`<svg class="dcard" viewBox="0 0 60 84" width="${w}" aria-hidden="true"><rect x="1" y="1" width="58" height="82" rx="7" fill="#fff3e6" stroke="#34102a" stroke-width="2"/>${c==='*'?Luzi.bust(2)+'<text x="30" y="79" text-anchor="middle" font-size="13" font-weight="800" fill="#fff3e6" font-family="Grandstander,sans-serif">Luzi</text>':`<text x="30" y="46" text-anchor="middle" font-size="${val(c)==='10'?34:38}" font-weight="800" fill="${red(c)?'#c4273c':'#34102a'}" font-family="Grandstander,sans-serif">${val(c)}</text><text x="30" y="74" text-anchor="middle" font-size="24" fill="${red(c)?'#c4273c':'#34102a'}">${c.slice(-1)}</text>`}</svg>`;
+// what a card does: a short label printed on it, and a full sentence
+const SHORT={A:'Start · 1 · 11',K:'Start · 13',Q:'12',J:'⇄','4':'+4 / −4','7':'7 = 1+1+…'};
+const tag=v=>v==='*'?_('any card'):v==='J'?_('swap'):v==='7'?_('split 7'):SHORT[v]||_`${v} forward`;
+const about=v=>v==='A'?_('Ace: bring a marble to the start, or move 1 or 11 forward.'):v==='K'?_('King: bring a marble to the start, or move 13 forward.'):v==='Q'?_('Queen: move 12 forward.'):v==='J'?_('Jack: swap one of your marbles with one of another player, also your partner’s. Marbles at home, in the finish or fresh on their start field are safe.'):v==='4'?_('Four: move 4 forward or 4 backward.'):v==='7'?_('Seven: 7 single steps, which you may split between your marbles. Every marble you pass goes home, your own too. All 7 steps must be used.'):v==='*'?_('Joker with Luzi: can be any card. You choose which one, for example an Ace to start or a Seven to split.'):_`${v}: move ${v} forward.`;
+const face=(c,w=58)=>{const v=val(c),k=red(c)?'#c4273c':'#34102a',T='text-anchor="middle" font-weight="800" font-family="Grandstander,Trebuchet MS,sans-serif"',l=tag(v);
+  return `<svg class="dcard" viewBox="0 0 60 84" width="${w}" aria-hidden="true"><rect x="1" y="1" width="58" height="82" rx="7" fill="#fff3e6" stroke="#34102a" stroke-width="2"/>${v==='*'?`<g transform="translate(6 5) scale(.8)">${Luzi.bust(2)}</g>`:`<text x="30" y="36" ${T} font-size="33" fill="${k}">${v}</text><text x="30" y="59" ${T} font-size="21" fill="${k}">${c.slice(-1)}</text>`}<path d="M2 65h56v11a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6z" fill="${v==='*'?'#8d3a6b':/^[AK]$/.test(v)?'#2f7d4f':/^[J47]$/.test(v)?'#4a4fa3':'#e6d3b3'}"/><text x="30" y="77" ${T} font-size="${v==='*'?13:l.length>11?8.6:l.length>8?10:11}" fill="${/^[AKJ47*]$/.test(v)?'#fff':'#34102a'}">${v==='*'?'Joker':l}</text></svg>`};
+const legend=()=>['A','K','*','J','4','7','Q','10'].map(v=>`<li>${face(v==='*'?'*':v+(v==='J'||v==='7'?'♥':'♠'),64)}<span>${v==='10'?_('2, 3, 5, 6, 8, 9 and 10: move that many steps forward.'):about(v)}</span></li>`).join('');
 function current(S,me){
   if(S.step!=='play'||S.turn!==me||S.over>=0)return[];
   if(S.sv)return moves(S,me,'7',S.sv);
@@ -119,20 +125,22 @@ function view(S,me,esc){
   for(const o of R4)for(const i of R4){const[a,c]=place(S,o,i,seat),id=o+'-'+i,can=who.includes(id),on=ui.m===id,tgt=dest.find(m=>m.k==='swap'&&m.x[0]===o&&m.x[1]===i);
     b+=`<g transform="translate(${a} ${c})" ${tgt?`data-a="dto" data-v="${ms.indexOf(tgt)}" role="button" tabindex="0" aria-label="${esc(S.p[o])}" style="cursor:pointer"`:can?`data-a="dm" data-v="${id}" role="button" tabindex="0" aria-label="${esc(S.p[o])} ${i+1}" style="cursor:pointer"`:''}>${can||tgt?'<circle r="15" fill="#ffd36e" opacity=".01"/>':''}<circle r="11.500" fill="${COL[o]}" stroke="${on||tgt?'#c4273c':'#34102a'}" stroke-width="${on||tgt?3.5:can?3:1.5}" ${can&&!on||tgt?'class="blink"':''}/>${Luzi.mini(7.5)}</g>`}
   for(const m of dest)if(m.k!=='swap'){const[a,c]=place(S,m.o,m.i,seat,m.to);b+=`<g transform="translate(${a} ${c})" data-a="dto" data-v="${ms.indexOf(m)}" role="button" tabindex="0" aria-label="${m.n||''}" style="cursor:pointer"><circle r="15" fill="#c4273c" opacity=".01"/><circle r="9.500" fill="#c4273c" stroke="#fff" stroke-width="2.500" class="blink"/><text y="4.500" text-anchor="middle" font-size="12.500" font-weight="800" fill="#fff">${m.n?Math.abs(m.n):'↑'}</text></g>`}
-  const h=S.hands[me]||[],my=S.step==='play'&&S.turn===me,given=S.give?.[me];
-  const line=S.over>=0?'':me<0?'':S.step==='swap'?(given!=null?_('Waiting for the others to swap.'):_`Give ${esc(S.p[mate(me)])} one card. Tap it.`):!my?_`${esc(S.p[S.turn])} is thinking.`:S.sv?_`Seven: ${S.sv} steps left. Tap a marble, then a red field.`:ui.c==null?_('Your turn. Tap a card.'):h[ui.c]==='*'&&!ui.v?_('Which card should Luzi be?'):!ms.length?_('This card does not work right now. Try another.'):!ui.m?_('Tap one of the framed marbles.'):_('Tap a red field.');
-  const e=S.log[S.log.length-1],L=e?(e.t==='fold'?_`${esc(S.p[e.p])} can’t move and puts all cards down.`:e.c==='*'?_`${esc(S.p[e.p])} played Luzi as ${e.v}.`:_`${esc(S.p[e.p])} played ${e.c}.`):'';
+  const h=S.hands[me]||[],my=S.step==='play'&&S.turn===me,given=S.step==='swap'?S.give?.[me]:null;
+  const line=S.over>=0?'':me<0?'':S.step==='swap'?(given!=null?_('Waiting for the others to swap.'):_`Choose a card for ${esc(S.p[mate(me)])}.`):!my?_`${esc(S.p[S.turn])} is thinking.`:S.sv?_`Seven: ${S.sv} steps left. Tap a marble, then a red field.`:ui.c==null?_('Your turn. Tap a card.'):h[ui.c]==='*'&&!ui.v?_('Which card should the Joker be?'):!ms.length?_('This card does not work right now. Try another.'):!ui.m?_('Tap one of the framed marbles.'):_('Tap a red field.');
+  const e=S.log[S.log.length-1],L=e?(e.t==='fold'?_`${esc(S.p[e.p])} can’t move and puts all cards down.`:e.c==='*'?_`${esc(S.p[e.p])} played the Joker as ${e.v}.`:_`${esc(S.p[e.p])} played ${e.c}.`):'';
   return `<svg class="board4" viewBox="0 0 346 346" role="group" aria-label="Luzi Dog">${b}</svg><p class="dl" aria-live="polite">${L?`<small>${L}</small><br>`:''}<strong>${line}</strong></p>`+
    (S.over>=0?`<h2 class="big">${_`${esc(S.p[S.over])} & ${esc(S.p[S.over+2])} win`}</h2>`:me<0?'':
-   `<div class="dh">${h.map((c,i)=>`<button data-a="dc" data-v="${i}" class="${ui.c===i?'up':''} ${given===i?'gone':''}" aria-label="${c==='*'?'Luzi':c}">${face(c)}</button>`).join('')}</div>`+(my&&!S.sv&&h[ui.c]==='*'?`<div class="vals">${VAL.map(v=>`<button class="btn ${ui.v===v?'picked':''}" data-a="dv" data-v="${v}" ${moves(S,me,v).length?'':'disabled'}>${v}</button>`).join('')}</div>`:''));
+   `<div class="dh">${h.map((c,i)=>`<button data-a="dc" data-v="${i}" class="${ui.c===i?'up':''} ${given===i?'gone':''}" aria-label="${c==='*'?'Joker':c}">${face(c)}</button>`).join('')}</div>`+(h[ui.c]!=null&&given==null?`<p class="dx">${about(ui.v||val(h[ui.c]))}</p>`:'')+(S.step==='swap'&&given==null&&h[ui.c]!=null?`<button class="btn go" data-a="dg">${_('Give this card')}</button>`:'')+(my&&!S.sv&&h[ui.c]==='*'?`<div class="vals">${VAL.map(v=>`<button class="btn ${ui.v===v?'picked':''}" data-a="dv" data-v="${v}" ${moves(S,me,v).length?'':'disabled'}>${v}</button>`).join('')}</div>`:'')+`<button class="btn" data-legend>${_('What do the cards do?')}</button>`);
 }
 // taps; returns false when only the selection changed
 const on={
-  dc(S,me,i){i=+i;if(S.step==='swap')return give(S,me,i);if(S.turn!==me||S.sv)return false;ui={c:ui.c===i?null:i,v:null,m:null,t:S.tick};return false},
+  dc(S,me,i){i=+i;if(S.step==='swap'?S.give[me]!=null:S.turn!==me||S.sv)return false;ui={c:ui.c===i?null:i,v:null,m:null,t:S.tick};return false},
+  dg(S,me){return ui.c==null?false:give(S,me,ui.c)},
   dv(S,me,v){ui.v=v;ui.m=null;return false},
   dm(S,me,id){ui.m=id;const ms=current(S,me).filter(m=>m.o+'-'+m.i===id);if(ms.length===1)return on.go(S,me,ms[0]);return false},
   dto(S,me,k){const m=current(S,me)[+k];return m?on.go(S,me,m):false},
   go(S,me,m){return play(S,me,ui.c,S.sv?'7':ui.v||val(S.hands[me][ui.c]),m)}
 };
+document.addEventListener('click',e=>{if(!e.target.closest('[data-legend]'))return;const $=i=>document.getElementById(i);$('rulesT').textContent=_('The cards');$('rulesL').className='legend';$('rulesL').innerHTML=legend();$('rulesD').showModal();$('rulesD').scrollTop=0});
 window.Dog={newDog,view,on,bot,waits,moves,best,play};
 }

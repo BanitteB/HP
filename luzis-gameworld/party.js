@@ -23,7 +23,7 @@ cards:{name:'luziBoo',col:'#8d3a6b',ink:'#fff3e6',line:'Stack your cards from 1 
 dog:{name:'Luzi Dog',col:'#3f7d5a',ink:'#fff3e6',line:'Marbles, cards and a partner',who:'1 to 4 players',min:0,solo:1,
   start(){S.p=[_('You'),'Luza','Luzo','Luzette'];S.d=Dog.newDog(S.p,[0,1,1,1]);S.step='play'},
   view(){return Dog.view(S.d,0,esc)+(S.d.over>=0?B('again',_('Play again'),'go'):'')},
-  on:{...Object.fromEntries(['dc','dv','dm','dto'].map(k=>[k,v=>Dog.on[k](S.d,0,v)])),again(){GAMES.dog.start()}},
+  on:{...Object.fromEntries(['dc','dg','dv','dm','dto'].map(k=>[k,v=>Dog.on[k](S.d,0,v)])),again(){GAMES.dog.start()}},
   tick(){if(Dog.waits(S.d))return[1000,()=>Dog.bot(S.d)]}},
 train:{name:'The Luzi Express',col:'#0f2a38',ink:'#fff3e6',line:'Escape room: who stole the diamond?',who:1},
 codes:{name:'Luzi Codes',col:'#4a4fa3',ink:'#fff',line:'One clue, many words',who:'2 teams',min:0,
@@ -98,7 +98,7 @@ det:{name:'Detective Luzi',col:'#b9a3e3',line:'Dark riddles: how did it happen?'
 
 // ---------- shell ----------
 const rules=k=>(LUZI_RULES[k]?.[luziLang.get()]||[]).map(x=>`<li>${x}</li>`).join('');
-const help=k=>{$('rulesT').textContent=nameOf(GAMES[k]);$('rulesL').innerHTML=rules(k);$('rulesD').showModal()};
+const help=k=>{$('rulesT').textContent=nameOf(GAMES[k]);$('rulesL').className='steps';$('rulesL').innerHTML=rules(k);$('rulesD').showModal();$('rulesD').scrollTop=0};
 $('rulesX').onclick=()=>$('rulesD').close();
 const SAYS=['Luzi sees everything.','No cheating. Luzi would know.','Luzi is on your side. Maybe.','Boo! Only me, Luzi.','Luzi is very proud of you.','Luzi needs a snack break.','Luzi never lies. Well, rarely.','Go, team Luzi!','Luzi is getting nervous.','Everyone is a little bit Luzi.','Luzi smells drama.'];
 let quip=0;
@@ -111,7 +111,7 @@ function setup(k){
   const g=GAMES[k],o={};S={g:k,step:'setup',o};
   for(const[n,[,l]]of Object.entries(g.opts||{}))o[n]=l[0][0];
   if(k==='act')o.t=60;
-  $('peek').innerHTML='';$('stage').innerHTML=luzi(k)+`<ol class="steps">${rules(k)}</ol>`+(k==='train'?'':B('room',_('Play on several phones')))+`<h2>${g.solo?_('Or against Luzis'):_('Or on this one phone')}</h2>`+(g.min?`<h2>${_('Who is playing?')}</h2><ul id="people"></ul>${B('add',_('Add a player'))}`:'')+
+  $('peek').innerHTML='';$('stage').innerHTML=luzi(k)+`<ol class="steps">${rules(k)}</ol>`+(k==='dog'?`<button class="btn" data-legend>${_('What do the cards do?')}</button>`:'')+(k==='train'?'':B('room',_('Play on several phones')))+`<h2>${g.solo?_('Or against Luzis'):_('Or on this one phone')}</h2>`+(g.min?`<h2>${_('Who is playing?')}</h2><ul id="people"></ul>${B('add',_('Add a player'))}`:'')+
    Object.entries(g.opts||{}).map(([n,[t,l]])=>`<fieldset><legend>${_(t)}</legend><div class="seg">${l.map(([v,x])=>`<label><input type="radio" id="o${n}${v}" name="o${n}" value="${v}" ${v===o[n]?'checked':''}><span>${/\d/.test(x)?x:_(x)}</span></label>`).join('')}</div></fieldset>`).join('')+B('begin',_('Let’s play'),'go');
   if(g.min){const a=(store.get(NK)||[]).slice(0,16);while(a.length<g.min)a.push('');people(a)}
   $('prules').hidden=true;open(g);
