@@ -33,18 +33,18 @@ codes:{name:'Luzi Codes',col:'#4a4fa3',ink:'#fff',line:'One clue, many words',wh
   view(){const c=S.c,t=S.p[c.turn];if(S.solo)return GAMES.codes.alone();
     const h=c.over!=null?`<h2 class="big">${_`${S.p[c.over]} wins`}</h2>${c.boo?`<p>${_('Somebody found the Boo!')}</p>`:''}${B('again',_('Play again'),'go')}`
      :c.left==null?(S.key?`<p>${_('Say one word that fits several of your words. How many?')}</p>${Codes.numbers()}${B('key',_('Hide the colours'))}`:`<h2>${_`${t} gives a clue`}</h2>${B('key',_('Show the colours, only for the clue givers'),'go')}`)
-     :`<h2>${_`${t}: up to ${c.left} more words`}</h2>${B('pass',_('End turn'))}`;
+     :`<h2>${_`${t}: up to ${c.left} more words`}</h2>${c.g?B('pass',_('End turn')):''}`;
     return Codes.score(c,S.p)+h+Codes.view(c,S.key,c.left!=null,esc)},
   // one player: Luzi gives the clues, Luzo uncovers one of his words after every turn
   alone(){const c=S.c,U=c.used||[],past=U.slice(0,c.over!=null?undefined:-1);
     const h=c.over!=null?`<h2 class="big">${c.over?_('Luzo wins'):_('You won!')}</h2><p>${c.boo?_('That was the Boo!'):c.over?_('Luzo found all his words first.'):_`Luzi is proud of you. Clues needed: ${U.length}`}</p>${B('again',_('Play again'),'go')}`
      :c.left==null?`<div class="says">${luzi('codes')}<p>${S.note?S.note+'<br>':''}${_('Luzi is thinking of a clue …')}</p></div>`
-     :`<div class="says">${luzi('codes')}<p>${S.note?`<small>${S.note}</small><br>`:''}${_('Luzi says:')}<br><strong>${esc(c.clue[0])}, ${c.clue[1]}</strong></p></div>${B('pass',_('End turn'))}`;
+     :`<div class="says">${luzi('codes')}<p>${S.note?`<small>${S.note}</small><br>`:''}${_('Luzi says:')}<br><strong>${esc(c.clue[0])}, ${c.clue[1]}</strong></p></div>${c.g?B('pass',_('End turn')):''}`;
     return Codes.score(c,S.p)+h+Codes.view(c,false,c.left!=null,esc)+(past.length?`<div class="past"><b>${c.over!=null?_('What Luzi meant'):_('Earlier clues')}</b>${past.map(u=>`<span>${esc(u[0])}, ${u[1]}${c.over!=null?': '+u[2].map(i=>esc(c.w[i])).join(', '):''}</span>`).join('')}</div>`:'')},
   tick(){if(S.solo&&S.c.over==null&&S.c.left==null)return[S.c.used?1500:700,()=>{Codes.auto(S.c,S.l)}]},
   on:{key(){S.key=!S.key},clue(v){Codes.clue(S.c,+v);S.key=false},
     tap(v){const c=S.c,w=c.w[v],k=c.k[v];c.zo=null;if(Codes.tap(c,+v)===false)return;GAMES.codes.tell(k==='a'?_`${esc(w)} is right!`:k==='b'?_`${esc(w)} belongs to Luzo.`:_`${esc(w)} belongs to nobody.`)},
-    pass(){S.c.zo=null;Codes.end(S.c);GAMES.codes.tell('')},again(){GAMES.codes.start()}},
+    pass(){S.c.zo=null;if(Codes.pass(S.c)===false)return;GAMES.codes.tell('')},again(){GAMES.codes.start()}},
   tell(t){const c=S.c;S.note=[t,c.zo?.length?_`Luzo uncovers ${c.zo.map(i=>esc(c.w[i])).join(' & ')}.`:''].filter(Boolean).join(' ')}},
 draw:{name:'Luzi Draws',col:'#ff9a5c',line:'Draw it, guess it',who:'2+ players',min:0,
   opts:{t:['Seconds',[[60,'60'],[90,'90'],[120,'120']]],r:['Rounds',[[3,'3'],[2,'2'],[5,'5']]]},

@@ -14,14 +14,14 @@ night|Nacht|Moon,Star,Dream,Sleep,Bed,Shadow,Ghost
 tired|müde|Sleep,Bed,Pillow,Sloth,Coffee,Dream
 bedroom|Schlafzimmer|Bed,Pillow,Dream,Sleep
 horror|Grusel|Ghost,Witch,Halloween,Shadow,Blood,Bone
-fairy tale|Märchen|Witch,Queen,Knight,Dragon,Castle,Crown,Rose
-Middle Ages|Mittelalter|Knight,Sword,Castle,Queen,Dragon,Horse
+fairytale|Märchen|Witch,Queen,Knight,Dragon,Castle,Crown,Rose
+medieval|Mittelalter|Knight,Sword,Castle,Queen,Dragon,Horse
 royal|königlich|Queen,Crown,Castle,Gold
 treasure|Schatz|Pirate,Gold,Diamond,Island,Key,Money
 jewellery|Schmuck|Ring,Chain,Gold,Diamond,Crown
 rich|reich|Money,Gold,Diamond,Bank,Queen
 paying|bezahlen|Money,Bank,Supermarket,Ticket
-theft|Diebstahl|Bank,Money,Diamond,Judge
+thief|Dieb|Bank,Money,Diamond,Judge
 love|Liebe|Kiss,Heart,Rose,Wedding,First date,Ring
 bride|Braut|Wedding,Ring,Dress,Kiss,Dance
 flowers|Blumen|Rose,Garden,Bee,Gardener,Wedding
@@ -41,7 +41,7 @@ tool|Werkzeug|Hammer,Nail,Ladder,Hook
 climbing|klettern|Ladder,Hook,Playground,Sloth
 closed|geschlossen|Lock,Key,Door,Chain
 house|Haus|Door,Window,Kitchen,Bed,House move,Garden
-moving box|Umzugskarton|House move,Suitcase
+packing|einpacken|House move,Suitcase
 opening|öffnen|Key,Door,Window,Lock,Letter
 breakfast|Frühstück|Egg,Honey,Bread,Coffee,Pancakes
 sweet|süss|Honey,Baklava,Birthday cake,Ice cream,Pancakes
@@ -62,7 +62,7 @@ seasoning|würzen|Salt,Garlic,Lemon,Honey
 drinking|trinken|Glass,Wine,Coffee
 restaurant|Restaurant|Wine,Pizza,Sushi,First date,Glass
 farm|Bauernhof|Horse,Duck,Egg,Bee,Cat
-egg-laying|Eier legen|Duck,Penguin,Turtle,Parrot,Flamingo
+nest|Nest|Duck,Penguin,Turtle,Parrot,Flamingo
 feathers|Federn|Parrot,Duck,Flamingo,Pillow,Penguin
 pet|Haustier|Cat,Mouse,Parrot,Turtle,Vet,Horse
 fur|Fell|Bear,Cat,Mouse,Sloth,Horse
@@ -70,7 +70,7 @@ zoo|Zoo|Elephant,Penguin,Flamingo,Bear,Camel,Parrot,Sloth
 Africa|Afrika|Elephant,Desert,Camel
 grey|grau|Elephant,Mouse,Cloud,Shark
 slow|langsam|Turtle,Sloth
-hunting mice|Mäusejagd|Cat,Mouse,Cheese
+trap|Falle|Cat,Mouse,Cheese
 hibernation|Winterschlaf|Hedgehog,Bear,Sleep
 sand|Sand|Desert,Beach,Camel,Playground
 woods|Bäume|Forest,Bear,Hedgehog,Apple,Garden,Camping trip
@@ -96,14 +96,14 @@ technology|Technik|Robot,Phone,Camera,Remote control,Rocket
 battery|Batterie|Remote control,Robot,Phone,Clock,Camera
 television|Fernseher|Remote control
 photo|Foto|Camera,Photographer,Wedding,Phone
-picture frame|Bilderrahmen|Photographer,Mirror
+portrait|Porträt|Photographer,Mirror
 film|Film|Cinema,Popcorn,Camera,Ticket
 stage|Bühne|Theatre,Circus,Magician,Karaoke night,Dance,Music
 clown|Clown|Circus,Theatre
 trick|Trick|Magician,Hat
 singing|singen|Karaoke night,Music,Theatre
 instrument|Instrument|Piano,Guitar,Music
-keys to press|Tasten|Piano,Phone,Remote control
+buttons|Tasten|Piano,Phone,Remote control
 strings|Saiten|Guitar,Piano
 nightclub|Disco|DJ,Dance,Music,Party
 celebrating|feiern|Party,Wedding,New Year’s Eve,Birthday cake,Halloween
@@ -113,9 +113,9 @@ fireworks|Feuerwerk|New Year’s Eve,Rocket
 time|Zeit|Clock,Exam
 travel|Reise|Suitcase,Airport,Holiday,Hotel,Road trip,Ticket
 flying|fliegen|Pilot,Airport,Rocket,Bee,Dragon,Witch
-public transport|Verkehrsmittel|Bus,Train,Ticket
+station|Haltestelle|Bus,Train,Ticket
 driving|fahren|Bus,Train,Road trip,Wheel
-overnight stay|Übernachtung|Hotel,Camping trip,Bed
+overnight|übernachten|Hotel,Camping trip,Bed
 tent|Zelt|Camping trip,Circus
 crossing|überqueren|Bridge,River
 glasses|Brille|Sunglasses,Eye
@@ -124,17 +124,17 @@ transparent|durchsichtig|Glass,Window,Ice
 shopping|einkaufen|Supermarket,Money,Bread
 queue|Warteschlange|Supermarket,Airport,Cinema
 court|Gericht|Judge
-animals ill|Tierklinik|Vet,Cat,Horse
+vaccination|Impfung|Vet,Cat,Horse
 eight|acht|Octopus
 fish|Fisch|Sushi,Net,Shark,Hook
 catching|fangen|Net,Hook,Ball
 spider|Spinne|Net,Thread
 weighing|wiegen|Scale,Elephant
-lucky charm|Glücksbringer|Luck
+clover|Klee|Luck
 winning|gewinnen|Luck,Gold,Money
 fingers|Finger|Hand,Ring,Piano
 walking|gehen|Shoe
-putting on|anziehen|Shoe,Dress,Hat
+wearing|anziehen|Shoe,Dress,Hat
 blanket|Decke|Picnic,Bed,Pillow
 basket|Korb|Picnic,Ball
 planting|pflanzen|Gardener,Garden,Rose
@@ -143,6 +143,26 @@ smile|Lächeln|Tooth,Kiss,Photographer
 necktie|Krawatte|Job interview,Wedding
 handbag|Handtasche|Pocket,Key,Money
 colourful|bunt|Rainbow,Parrot,Circus
+snack|Snack|Popcorn,Apple,Pizza,Cheese
+corn|Mais|Popcorn
+uniform|Uniform|Pilot,Firefighter,Judge
+cockpit|Cockpit|Pilot
+dough|Teig|Baker,Pizza,Bread,Pancakes
+early|früh|Baker,Bread,Coffee
+headphones|Kopfhörer|DJ,Music,Phone
+turntable|Plattenspieler|DJ,Music
+kilogram|Kilogramm|Scale,Gym,Suitcase
+hitting|schlagen|Hammer,Ball,Clock
+wall|Wand|Nail,Hammer,Window
+suit|Anzug|Wedding,Job interview,Pilot
+rescue|Rettung|Lifeguard,Firefighter,Doctor
+whistle|Pfeife|Lifeguard,Train
+goal|Tor|Ball,Net
+stripes|Streifen|Bee
+wool|Wolle|Thread,Needle
+steps|Stufen|Ladder
+desk|Schreibtisch|Teacher,Library,Phone,Letter
+melody|Melodie|Piano,Guitar,Music
 quiet|leise|Library,Yoga class,Mouse
 throne|Thron|Queen,Crown
 `.trim().split('\n').map(l=>{const[en,de,w]=l.split('|');return{en,de,w:w.split(',')}});

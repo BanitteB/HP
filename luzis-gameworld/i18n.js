@@ -1,6 +1,8 @@
 // Language switch. English text is the key; {} (or {1}, {2} to reorder) marks an inserted value.
 {
 const DE={
+"Your team":"Dein Team","Opponents":"Gegner","{} of 8 in the finish":"{} von 8 im Ziel",
+"The clue has to be exactly one word.":"Der Hinweis muss genau ein Wort sein.","Not allowed: {} is still on the table.":"Nicht erlaubt: «{}» liegt noch offen auf dem Tisch.",
 "Who plays?":"Wer spielt?",
 "Alone against Luzo":"Allein gegen Luzo",
 "Alone, Luzo is fast":"Allein, Luzo ist schnell","Two teams":"Zwei Teams",

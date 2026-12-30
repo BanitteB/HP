@@ -1,7 +1,7 @@
 // Playing on several phones: room page, lobby, and what each phone shows in each game.
 {
 const{esc,B,board,best,shuffle,range,rnd,GAMES,nameOf,data,rules}=window.LZ,$=i=>document.getElementById(i),st=$('ostage');
-let name='',pick='cards',peek=false,err='',busy=false,down=false,timer=0,clock=0;
+let warn='',name='',pick='cards',peek=false,err='',busy=false,down=false,timer=0,clock=0;
 try{name=localStorage.getItem('luzi-me')||''}catch{}
 const keep=(k,v)=>{try{sessionStorage.setItem(k,v)}catch{}try{localStorage.setItem(k,v)}catch{}};
 try{name=sessionStorage.getItem('luzi-me')||name}catch{}
@@ -31,11 +31,13 @@ codes:{min:2,max:12,
     const who=S.co?'':`<p>${[0,1].map(q=>`<strong>${T[q]}</strong>: ${range(S.p.length).filter(i=>i%2===q).map(i=>esc(S.p[i])+(i===G.chief(S,q)?' ★':'')).join(', ')}`).join('<br>')}</p>`;
     let h;
     if(c.over!=null)h=`<h2 class="big">${_`${T[c.over]} wins`}</h2>${c.boo?`<p>${_('Somebody found the Boo!')}</p>`:''}${B('start',_('Play again'),'go')}${B('lobby',_('Back to the room'))}`;
-    else if(c.left==null)h=me===ch?`<p>${_('You give the clue: one word, and how many cards it fits.')}</p><input id="clueW" data-k="c${S.n}" maxlength="24" autocomplete="off" placeholder="${_('Your clue')}" aria-label="${_('Your clue')}">${Codes.numbers()}`:`<p class="wait">${_`${esc(S.p[ch])} is thinking of a clue.`}</p>`;
-    else h=`<h2>${esc(c.clue[0]||'')} ${c.clue[1]}</h2><p>${my&&!boss?_`Tap the words you mean. Up to ${c.left} more.`:_`${T[c.turn]} is guessing.`}</p>${my&&!boss?B('pass',_('End turn')):''}`;
+    else if(c.left==null)h=me===ch?`<p>${_('You give the clue: one word, and how many cards it fits.')}</p><input id="clueW" data-k="c${S.n}" maxlength="24" autocomplete="off" placeholder="${_('Your clue')}" aria-label="${_('Your clue')}">${warn?`<p class="note" role="alert">${warn}</p>`:''}${Codes.numbers()}`:`<p class="wait">${_`${esc(S.p[ch])} is thinking of a clue.`}</p>`;
+    else h=`<h2>${esc(c.clue[0]||'')} ${c.clue[1]}</h2><p>${my&&!boss?_`Tap the words you mean. Up to ${c.left} more.`:_`${T[c.turn]} is guessing.`}</p>${my&&!boss&&c.g?B('pass',_('End turn')):''}`;
     return Codes.score(c,T)+h+Codes.view(c,boss,my&&!boss&&c.left!=null,esc)+(boss?`<p>${_('You see the colours. Don’t let your face show anything.')}</p>`:'')+who},
-  on:{clue(S,me,v){return me===ON.codes.chief(S,S.c.turn)?Codes.clue(S.c,+v,$('clueW')?.value.trim()):false},
-    tap(S,me,v){return ON.codes.team(S,me)===S.c.turn&&me!==ON.codes.chief(S,S.c.turn)?Codes.tap(S.c,+v):false},pass(S,me){return ON.codes.team(S,me)===S.c.turn?Codes.end(S.c):false}}},
+  on:{clue(S,me,v){const w=$('clueW')?.value.trim()||'',x=w&&Codes.clash(S.c,w);
+      warn=!w?'':!/^[\p{L}\p{N}’']+$/u.test(w)?_('The clue has to be exactly one word.'):x?_`Not allowed: ${esc(x)} is still on the table.`:'';if(warn)return false;
+      return me===ON.codes.chief(S,S.c.turn)?Codes.clue(S.c,+v,w):false},
+    tap(S,me,v){return ON.codes.team(S,me)===S.c.turn&&me!==ON.codes.chief(S,S.c.turn)?Codes.tap(S.c,+v):false},pass(S,me){return ON.codes.team(S,me)===S.c.turn?Codes.pass(S.c):false}}},
 draw:{min:2,max:10,opts:{t:['Seconds',[[80,'80'],[60,'60'],[120,'120']]],r:['Rounds',[[2,'2'],[1,'1'],[3,'3']]]},
   words(){const D=dat();return[...new Set([...D.charades[Object.keys(D.charades)[1]],...D.charades[Object.keys(D.charades)[3]],...D.words[Object.keys(D.words)[0]],...D.words[Object.keys(D.words)[2]],...D.words[Object.keys(D.words)[3]]])]},
   start(S){S.sc=S.p.map(()=>0);S.i=-1;ON.draw.turn(S)},
@@ -131,7 +133,7 @@ function render(){
   const t=G.tick?.(S,me);if(t)timer=setTimeout(()=>Room.act(d=>d.S&&d.S.g===S.g?t[1](d.S):false).then(ok=>{if(!ok)render()}),Math.max(t[0],50)+(me>0?me*350:0));
 }
 let step='';
-Room.on=()=>{const R=Room.data,s=(R?.g||'')+(R?.S?.step||'')+(R?.S?.i??'');render();if(s!==step){step=s;peek=false;if(R?.S?.g!=='dog')scrollTo(0,0)}};
+Room.on=()=>{const R=Room.data,s=(R?.g||'')+(R?.S?.step||'')+(R?.S?.i??'');render();if(s!==step){step=s;peek=false;warn='';if(R?.S?.g!=='dog')scrollTo(0,0)}};
 Room.net=ok=>{if(down===ok){down=!ok;$('onet').hidden=ok}};
 Room.gone=()=>{err=_('This room no longer exists.');luziGame.off();show()};
 Room.live=p=>{const S=Room.data?.S;if(S?.g==='draw'&&S.step==='draw'&&p.i===S.i)Pad.live(p)};

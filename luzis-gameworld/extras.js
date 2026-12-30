@@ -7,11 +7,16 @@ const Codes=window.Codes={
   make(words,co){const s=co?0:Math.random()<.5?0:1,A='ab'[s],Z='ab'[1-s];
     return{w:shuffle([...new Set(words)]).slice(0,25),k:shuffle([...Array(9).fill(A),...Array(8).fill(Z),...Array(7).fill('n'),'x']),o:Array(25).fill(0),turn:s,left:null,clue:null,co,over:null}},
   left,
-  clue(c,n,w){if(c.left!=null||c.over!=null)return false;c.left=n+1;c.clue=[w||'',n]},
+  clue(c,n,w){if(c.left!=null||c.over!=null)return false;c.left=n+1;c.g=0;c.clue=[w||'',n]},
   check(c){if(!left(c,'a'))c.over=0;else if(!left(c,'b'))c.over=1},
   end(c){if(c.left==null||c.over!=null)return false;c.left=null;c.clue=null;
     if(c.co){const b=shuffle(c.k.map((k,i)=>k==='b'&&!c.o[i]?i:-1).filter(i=>i>=0));c.zo=b.slice(0,c.fast?2:1);c.zo.forEach(i=>c.o[i]=1);Codes.check(c)}else c.turn=1-c.turn},
-  tap(c,i){if(c.left==null||c.over!=null||c.o[i])return false;c.o[i]=1;const k=c.k[i];
+  // a team has to try at least one word before it may stop
+  pass:c=>c.g?Codes.end(c):false,
+  // a clue is one word and must not be, contain or be part of a word that still lies open on the table; returns the word in the way
+  clash(c,w){const a=w.toLowerCase();return c.w.find((x,i)=>{if(c.o[i])return false;const b=x.toLowerCase(),[s,l]=a.length<b.length?[a,b]:[b,a];
+    return a===b||(s.length>3?l.includes(s):s.length===3&&(l.startsWith(s)||l.endsWith(s)))})},
+  tap(c,i){if(c.left==null||c.over!=null||c.o[i])return false;c.o[i]=1;c.g=(c.g||0)+1;const k=c.k[i];
     if(k==='x'){c.over=1-c.turn;c.boo=true;return}
     Codes.check(c);if(c.over!=null)return;
     if(k==='ab'[c.turn]){if(!--c.left)Codes.end(c)}else Codes.end(c)},
@@ -29,18 +34,24 @@ const Codes=window.Codes={
       for(const q of shuffle(Q.slice())){if(mine.length>=9)break;const f=shuffle(q.w.filter(w=>!mine.includes(w)&&!bar.has(w))),n=Math.min(f.length,9-mine.length,2+Math.floor(Math.random()*3));
         if(n<2&&9-mine.length>1)continue;if(q.w.some(w=>mine.includes(w)))continue;mine.push(...f.slice(0,n));q.w.forEach(w=>{if(!mine.includes(w))bar.add(w)})}
       if(mine.length===9)break}
-    const rest=shuffle(all.filter(w=>!mine.includes(w)&&!bar.has(w))),w=shuffle([...mine,...rest.slice(0,16)]),k=shuffle([...Array(8).fill('b'),...Array(7).fill('n'),'x']);
-    return{w,k:w.map(x=>mine.includes(x)?'a':k.pop()),o:Array(25).fill(0),turn:0,left:null,clue:null,co:true,fast,over:null}},
+    // the Boo never shares a clue with your words, and each of your words has at least one allowed clue
+    const danger=new Set(Q.filter(q=>q.w.some(w=>mine.includes(w))).flatMap(q=>q.w)),rest=shuffle(all.filter(w=>!mine.includes(w)&&!bar.has(w))),boo=rest.find(w=>!danger.has(w));
+    if(mine.length<9||!boo)return Codes.board(lang,fast);
+    const w=shuffle([...mine,boo,...rest.filter(x=>x!==boo).slice(0,15)]),k=shuffle([...Array(8).fill('b'),...Array(7).fill('n')]);
+    const c={w,k:w.map(x=>mine.includes(x)?'a':x===boo?'x':k.pop()),o:Array(25).fill(0),turn:0,left:null,clue:null,co:true,fast,over:null};
+    return w.length===25&&mine.every(m=>Q.some(q=>q.w.includes(m)&&Codes.legal(c,q.c)))?c:Codes.board(lang,fast)},
   // Luzi picks a clue that fits as many of your words as possible and nothing dangerous
+  // It is always a real word about the meaning. An earlier clue may come again when words from it are left.
   auto(c,lang){
-    const low=s=>s.toLowerCase(),shut=c.w.map((w,i)=>({w,i,k:c.k[i]})).filter(x=>!c.o[x.i]);let best=null;
+    const shut=c.w.map((w,i)=>({w,i,k:c.k[i]})).filter(x=>!c.o[x.i]);let best=null;c.used||=[];
     for(const q of Codes.solo(lang)){
-      if((c.used||=[]).some(u=>u[0]===q.c)||shut.some(x=>low(x.w).includes(low(q.c))||low(q.c).includes(low(x.w))))continue;
+      if(!Codes.legal(c,q.c))continue;
       const on=shut.filter(x=>q.w.includes(x.w)),mine=on.filter(x=>x.k==='a');if(!mine.length||on.some(x=>x.k==='x'))continue;
-      const seen=mine.filter(x=>c.used.some(u=>u[2].includes(x.i))).length,bad=on.length-mine.length;
-      const v=Math.min(mine.length,4)*10-bad*9-seen*4-(q.w.length>6?1:0)+Math.random()*3;if(!best||v>best.v)best={v,c:q.c,n:mine.length,m:mine.map(x=>x.i)}}
-    if(!best){const x=shut.find(x=>x.k==='a');best={c:x.w.slice(0,2)+' …',n:1,m:[x.i]}}
+      const again=c.used.some(u=>u[0]===q.c)?12:0,seen=mine.filter(x=>c.used.some(u=>u[2].includes(x.i))).length,bad=on.length-mine.length;
+      const v=Math.min(mine.length,4)*10-bad*9-seen*4-again-(q.w.length>6?1:0)+Math.random()*3;if(!best||v>best.v)best={v,c:q.c,n:mine.length,m:mine.map(x=>x.i)}}
     c.used.push([best.c,best.n,best.m]);Codes.clue(c,best.n,best.c)},
+  // stricter for Luzi herself: not even the same beginning as an open word, like Feuerwerk and Feuerwehrmann
+  legal:(c,w)=>!Codes.clash(c,w)&&!c.w.some((x,i)=>!c.o[i]&&x.slice(0,4).toLowerCase()===w.slice(0,4).toLowerCase()),
   score(c,names){return `<p class="cs"><span class="ka">${names[0]}: ${left(c,'a')}</span> <span class="kb">${names[1]}: ${left(c,'b')}</span></p>`},
   numbers:()=>`<div class="vals">${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="btn" data-a="clue" data-v="${n}">${n}</button>`).join('')}</div>`
 };
