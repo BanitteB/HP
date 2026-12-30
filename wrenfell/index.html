@@ -173,7 +173,16 @@ let S=NEW(),sound=true,panelId=null,cleanup=null,playing=false,timer;
 const has=x=>!!S.done[x],save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 /* ---------- sound ---------- */
-let AC;const ac=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume().catch(()=>{})}catch(e){}return AC};
+let AC,quiet;
+// iPhones mute web sound while the silent switch is on, unless the page counts as media playback
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const playback=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ if(!IOS||!sound)return;if(!quiet){const n=8000,h=[82,73,70,70,...le(36+n,4),87,65,86,69,102,109,116,32,...le(16,4),...le(1,2),...le(1,2),...le(8000,4),...le(8000,4),...le(1,2),...le(8,2),100,97,116,97,...le(n,4)];quiet=new Audio('data:audio/wav;base64,'+btoa(String.fromCharCode(...h)+'\x80'.repeat(n)));quiet.loop=true;quiet.setAttribute('playsinline','')}
+ if(quiet.paused&&!document.hidden)quiet.play().catch(()=>{})},
+le=(v,n)=>[...Array(n)].map((_,i)=>v>>8*i&255);
+const ac=()=>{playback();try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!='running')AC.resume().catch(()=>{})}catch(e){}return AC};
+for(const t of['touchend','click'])addEventListener(t,()=>{if(playing&&sound)ac()},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)quiet?.pause();else if(playing&&sound)ac()});
 function note(f,d=.25,at=0,type='triangle',v=.13){if(!sound||!ac())return;const t=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.05)}
 const sfx={click:()=>note(420,.06,0,'square',.03),no:()=>{note(150,.2,0,'sawtooth',.05);note(110,.3,.1,'sawtooth',.05)},knock:()=>note(95,.16,0,'sine',.4),ok:()=>[523,659,784,1047].forEach((f,i)=>note(f,.5,i*.11)),chime:i=>note([392,440,523,587,659,784,880][i%7],.5)};
 
@@ -349,14 +358,16 @@ glass:{t:'Hourglass, timetable and toffee newts',i:'Ten teachers collect toffee 
   return()=>tm.forEach(clearTimeout)}},
 radio:{t:'The radio on the shelf',i:'Somewhere in all this noise there is a station. No lamp and no needle will help you, only your ears. Turn the four dials and listen closely.',
  h:['Every dial whistles while you turn it. The closer you get, the lower the whistle. Exactly on the frequency it falls silent.','Work on one dial at a time. When its whistle is gone, a new instrument joins the music. The first dial belongs on 6.','The station is 649.2.'],
- r(el){const v=[1,8,3,7];let on=0,nz,ng,o1,wg,loop,step=0,over=0;
+ r(el){const v=[1,8,3,7];let on=0,nz,ng,o1,wg,loop,step=0,over=0,eyes=0;
   el.innerHTML=`<div class="mid">${svg('0 0 420 110',R(0,0,420,110,'#5a2a22',10)+R(12,12,396,86,'#ffd98f',6)+[...Array(21)].map((_,i)=>R(30+i*18-1,20,2,i%5?10:20,'#5a2a22')).join('')+`<text x="210" y="84" text-anchor="middle" font-size="36" font-weight="700" fill="#5a2a22" id="fq" font-family="Almendra,serif"></text>`,'style="width:min(420px,100%)"')}
-   <div class="knobs">${v.map((_,i)=>`<div class="knob"><svg viewBox="-50 -50 100 100" data-k="${i}" role="slider" tabindex="0" aria-label="Dial ${i+1}" aria-valuemin="0" aria-valuemax="9"><circle id="kr${i}" r="47" stroke-width="5" fill="#2b0d24"/>${C(0,0,38,'url(#gBrass)')}<g id="kn${i}">${R(-3,-36,6,24,'#2b0d24',3)}</g><text id="kv${i}" y="9" text-anchor="middle" font-size="26" font-weight="700" fill="#2b0d24" font-family="Almendra,serif"></text></svg><div><button data-m="${i}" aria-label="Dial ${i+1} down">−</button> <button data-p="${i}" aria-label="Dial ${i+1} up">+</button></div></div>`).join('')}</div><p id="lis" style="text-align:center"></p><button class="btn" id="son">Turn the sound on</button></div>`;
+   <div class="knobs">${v.map((_,i)=>`<div class="knob"><svg viewBox="-50 -50 100 100" data-k="${i}" role="slider" tabindex="0" aria-label="Dial ${i+1}" aria-valuemin="0" aria-valuemax="9"><circle id="kr${i}" r="47" stroke-width="5" fill="#2b0d24"/>${C(0,0,38,'url(#gBrass)')}<g id="kn${i}">${R(-3,-36,6,24,'#2b0d24',3)}</g><text id="kv${i}" y="9" text-anchor="middle" font-size="26" font-weight="700" fill="#2b0d24" font-family="Almendra,serif"></text></svg><div><button data-m="${i}" aria-label="Dial ${i+1} down">−</button> <button data-p="${i}" aria-label="Dial ${i+1} up">+</button></div></div>`).join('')}</div><p id="lis" style="text-align:center"></p><button class="btn" id="son">Turn the sound on</button><button class="ghost" id="deaf">I cannot hear anything</button><div id="wave" class="mid" style="width:100%" hidden></div></div>`;
   if(ac()){const b=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;nz=AC.createBufferSource();nz.buffer=b;nz.loop=true;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;f.Q.value=.5;ng=AC.createGain();ng.gain.value=0;nz.connect(f).connect(ng).connect(AC.destination);nz.start();
    o1=AC.createOscillator();o1.type='sine';wg=AC.createGain();wg.gain.value=0;o1.connect(wg).connect(AC.destination);o1.start()}
   const right=i=>v[i]==TUNE[i],
   // whistle of the dial in hand: pitch follows the distance, silent when exact
-  tone=()=>{$('son').hidden=sound;$('lis').textContent=sound?`You are listening to dial ${on+1}.`:'You need sound for this one.';if(!ng)return;const t=AC.currentTime,d=Math.abs(v[on]-TUNE[on]),ok=[0,1,2,3].filter(right).length;
+  // for anybody without sound: the whistle of the dial as a line, flat when exact
+  wave=()=>{if(!eyes)return;const d=Math.abs(v[on]-TUNE[on]);$('wave').innerHTML=svg('0 0 420 70',R(0,0,420,70,'#190615',8)+L('M10 35'+(d?[...Array(200)].map((_,i)=>`L${10+(i+1)*2} ${(35-22*Math.sin((i+1)/200*Math.PI*2*(1+d*2))).toFixed(1)}`).join(''):'H410'),d?'#e6ad62':'#5fe0ca',3),'style="width:min(420px,100%)" role="img" aria-label="'+d+'"')+'<p>'+'Turn up the volume and switch off silent mode. If there is still no sound, use your eyes: this line shows the whistle of the dial. The fewer waves, the closer you are.'+'</p>'},
+  tone=()=>{wave();$('son').hidden=sound;$('lis').textContent=sound?`You are listening to dial ${on+1}.`:'You need sound for this one.';if(!ng)return;const t=AC.currentTime,d=Math.abs(v[on]-TUNE[on]),ok=[0,1,2,3].filter(right).length;
    if(d)o1.frequency.setTargetAtTime(330*Math.pow(1.3,d),t,.05);wg.gain.setTargetAtTime(sound&&d&&!over?.11:0,t,.03);ng.gain.setTargetAtTime(sound&&!over?.1-ok*.022:0,t,.08)};
   // each tuned dial adds one instrument
   const BAR=[[196,[392,494,587]],[165,[330,392,494]],[131,[330,392,523]],[147,[370,440,587]]],MEL=[784,0,988,880,784,0,659,740,784,0,659,587,740,880,988,0];
@@ -364,6 +375,7 @@ radio:{t:'The radio on the shelf',i:'Somewhere in all this noise there is a stat
   const d=()=>{v.forEach((x,i)=>{$('kn'+i).setAttribute('transform',`rotate(${x*36})`);$('kv'+i).textContent=x;$('kr'+i).setAttribute('stroke',i==on?'#5fe0ca':'#2b0d24');el.querySelector(`[data-k="${i}"]`).setAttribute('aria-valuenow',x)});$('fq').textContent=`${v[0]}${v[1]}${v[2]}.${v[3]}`;
    if(TUNE.every((x,i)=>x==v[i])){over=1;win('radio','The hiss is gone and a whole dance band is playing. "Good evening, passengers for Wrenfell!" A little door springs open under the shelf: a travelling case, just right for lucky things. The compartment door unlocks.',['case'],6000)}tone()};
   const turn=(i,n)=>{on=i;v[i]=Math.max(0,Math.min(9,v[i]+n));d()};d();
+  $('deaf').onclick=()=>{eyes=1;$('deaf').hidden=true;$('wave').hidden=false;d()};
   $('son').onclick=()=>{$('snd').click();tone()};
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m)turn(+b.dataset.m,-1);if(b.dataset.p)turn(+b.dataset.p,1)};
   el.onkeydown=e=>{const k=e.target.dataset?.k;if(k==null)return;const n={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(n){e.preventDefault();turn(+k,n)}};
@@ -522,7 +534,7 @@ $('scene').onkeydown=e=>{const h=e.target.closest('[data-a]');if(h&&(e.key=='Ent
 $('close').onclick=()=>close();$('veil').onpointerdown=e=>{if(e.target==$('veil'))close()};
 addEventListener('keydown',e=>{if(!panelId)return;if(e.key=='Escape')close();if(e.key=='Tab'){const f=[...$('panel').querySelectorAll('button:not(:disabled),[tabindex="0"]')].filter(x=>x.getClientRects().length);const a=f[0],z=f[f.length-1];if(e.shiftKey&&(document.activeElement==a||document.activeElement==$('panel'))){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement==z){e.preventDefault();a.focus()}}});
 $('nudge').onclick=()=>{const f=FLOW().find(([k,r])=>r==S.room&&!isDone(k));say(f?f[2]:'The way out is open.')};
-$('snd').onclick=()=>{sound=!sound;$('snd').textContent=sound?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',sound);if(sound)sfx.chime(3)};
+$('snd').onclick=()=>{sound=!sound;$('snd').textContent=sound?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',sound);if(sound)sfx.chime(3);else quiet?.pause()};
 function begin(){ac();S.on=1;playing=true;save();$('title').hidden=true;$('fin').hidden=true;$('game').hidden=false;draw();say(INTRO[S.room]);clearInterval(timer);timer=setInterval(()=>{if(playing&&!document.hidden){S.t++;$('clock').textContent=tstr(S.t);if(S.t%5==0)save()}},1000)}
 function finish(){playing=false;S.end=1;save();clearInterval(timer);sfx.ok();[0,1,2,3,4,5,6].forEach(i=>note([523,587,659,784,880,1047,1319][i],.7,.6+i*.16));$('game').hidden=true;$('fin').hidden=false;flood();for(let i=0;i<9;i++)setTimeout(()=>{if(!$('fin').hidden){burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.15+Math.random()*.45),30,.9);note(300+Math.random()*500,.3,0,'sine',.06)}},500+i*520);$('ft').textContent=tstr(S.t);$('fh').textContent=S.hints;
  $('frank').textContent=S.hints==0?'Not a single hint. The brass wren sings your name.':S.hints<6?'The gatekeeper is impressed, and does not say so often.':'You made it before dawn, and that is what counts.'}
