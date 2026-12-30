@@ -27,23 +27,16 @@ dog:{name:'Luzi Dog',col:'#3f7d5a',ink:'#fff3e6',line:'Marbles, cards and a part
   tick(){if(Dog.waits(S.d))return[1000,()=>Dog.bot(S.d)]}},
 train:{name:'The Luzi Express',col:'#0f2a38',ink:'#fff3e6',line:'Escape room: who stole the diamond?',who:1},
 codes:{name:'Luzi Codes',col:'#4a4fa3',ink:'#fff',line:'One clue, many words',who:1,min:0,
-  opts:{m:['Who plays?',[['solo','Alone, easy'],['fast','Alone, hard'],['team','Two teams']]]},
-  start(){const solo=S.o.m!=='team',l=luziLang.get();S.p=solo?[_('You'),'Luzo']:['Team Lu','Team Zi'];S.solo=solo;S.l=l;S.note='';
-    S.c=solo?Codes.board(l,S.o.m==='fast'):Codes.make([...Object.values(D.words).flat(),...D.codes]);S.key=false;S.step='play'},
-  view(){const c=S.c,t=S.p[c.turn];if(S.solo)return GAMES.codes.alone();
-    const h=c.over!=null?`<h2 class="big">${_`${S.p[c.over]} wins`}</h2>${c.boo?`<p>${_('Somebody found the Boo!')}</p>`:''}${B('again',_('Play again'),'go')}`
-     :c.left==null?(S.key?`<p>${_('Say one word that fits several of your words. How many?')}</p>${Codes.numbers()}${B('key',_('Hide the colours'))}`:`<h2>${_`${t} gives a clue`}</h2>${B('key',_('Show the colours, only for the clue givers'),'go')}`)
-     :`<h2>${_`${t}: up to ${c.left} more words`}</h2>${c.g?B('pass',_('End turn')):''}`;
-    return Codes.score(c,S.p)+h+Codes.view(c,S.key,c.left!=null,esc)},
+  opts:{m:['How hard?',[['solo','Easy'],['fast','Hard']]]},  // teams play on several phones, see online.js
+  start(){const l=luziLang.get();Object.assign(S,{p:[_('You'),'Luzo'],solo:true,l,note:'',c:Codes.board(l,S.o.m==='fast'),step:'play'})},
   // one player: Luzi gives the clues, Luzo uncovers one of his words after every turn
-  alone(){const c=S.c,U=c.used||[],past=U.slice(0,c.over!=null?undefined:-1);
+  view(){const c=S.c,U=c.used||[],past=U.slice(0,c.over!=null?undefined:-1);
     const h=c.over!=null?`<h2 class="big">${c.over?_('Luzo wins'):_('You won!')}</h2><p>${c.boo?_('That was the Boo!'):c.over?_('Luzo found all his words first.'):_`Luzi is proud of you. Clues needed: ${U.length}`}</p>${B('again',_('Play again'),'go')}`
      :c.left==null?`<div class="says">${luzi('codes')}<p>${S.note?S.note+'<br>':''}${_('Luzi is thinking of a clue …')}</p></div>`
      :`<div class="says">${luzi('codes')}<p>${S.note?`<small>${S.note}</small><br>`:''}${_('Luzi says:')}<br><strong>${esc(c.clue[0])}, ${c.clue[1]}</strong></p></div>${c.g?B('pass',_('End turn')):''}`;
     return Codes.score(c,S.p)+h+Codes.view(c,false,c.left!=null,esc)+(past.length?`<div class="past"><b>${c.over!=null?_('What Luzi meant'):_('Earlier clues')}</b>${past.map(u=>`<span>${esc(u[0])}, ${u[1]}${c.over!=null?': '+u[2].map(i=>esc(c.w[i])).join(', '):''}</span>`).join('')}</div>`:'')},
-  tick(){if(S.solo&&S.c.over==null&&S.c.left==null)return[S.c.used?1500:700,()=>{Codes.auto(S.c,S.l)}]},
-  on:{key(){S.key=!S.key},clue(v){Codes.clue(S.c,+v);S.key=false},
-    tap(v){const c=S.c,w=c.w[v],k=c.k[v];c.zo=null;if(Codes.tap(c,+v)===false)return;GAMES.codes.tell(k==='a'?_`${esc(w)} is right!`:k==='b'?_`${esc(w)} belongs to Luzo.`:_`${esc(w)} belongs to nobody.`)},
+  tick(){if(S.c.over==null&&S.c.left==null)return[S.c.used?1500:700,()=>{Codes.auto(S.c,S.l)}]},
+  on:{tap(v){const c=S.c,w=c.w[v],k=c.k[v];c.zo=null;if(Codes.tap(c,+v)===false)return;GAMES.codes.tell(k==='a'?_`${esc(w)} is right!`:k==='b'?_`${esc(w)} belongs to Luzo.`:_`${esc(w)} belongs to nobody.`)},
     pass(){S.c.zo=null;if(Codes.pass(S.c)===false)return;GAMES.codes.tell('')},again(){GAMES.codes.start()}},
   tell(t){const c=S.c;S.note=[t,c.zo?.length?_`Luzo uncovers ${c.zo.map(i=>esc(c.w[i])).join(' & ')}.`:''].filter(Boolean).join(' ')}},
 draw:{name:'Luzi Draws',col:'#ff9a5c',line:'Draw it, guess it',who:'2+ players',min:0,
@@ -111,7 +104,7 @@ function setup(k){
   const g=GAMES[k],o={};S={g:k,step:'setup',o};
   for(const[n,[,l]]of Object.entries(g.opts||{}))o[n]=l[0][0];
   if(k==='act')o.t=60;
-  $('peek').innerHTML='';$('stage').innerHTML=luzi(k)+`<ol class="steps">${rules(k)}</ol>`+(k==='dog'?`<button class="btn" data-legend>${_('What do the cards do?')}</button>`:'')+(k==='train'?'':B('room',_('Play on several phones')))+`<h2>${g.solo?_('Or against Luzis'):_('Or on this one phone')}</h2>`+(g.min?`<h2>${_('Who is playing?')}</h2><ul id="people"></ul>${B('add',_('Add a player'))}`:'')+
+  $('peek').innerHTML='';$('stage').innerHTML=luzi(k)+`<ol class="steps">${rules(k)}</ol>`+(k==='dog'?`<button class="btn" data-legend>${_('What do the cards do?')}</button>`:'')+(k==='train'?'':B('room',k==='codes'?_('With others: on several phones'):_('Play on several phones'),k==='codes'?'go':''))+`<h2>${k==='codes'?_('Alone on this phone'):g.solo?_('Or against Luzis'):_('Or on this one phone')}</h2>`+(g.min?`<h2>${_('Who is playing?')}</h2><ul id="people"></ul>${B('add',_('Add a player'))}`:'')+
    Object.entries(g.opts||{}).map(([n,[t,l]])=>`<fieldset><legend>${_(t)}</legend><div class="seg">${l.map(([v,x])=>`<label><input type="radio" id="o${n}${v}" name="o${n}" value="${v}" ${v===o[n]?'checked':''}><span>${/\d/.test(x)?x:_(x)}</span></label>`).join('')}</div></fieldset>`).join('')+B('begin',_('Let’s play'),'go');
   if(g.min){const a=(store.get(NK)||[]).slice(0,16);while(a.length<g.min)a.push('');people(a)}
   $('prules').hidden=true;open(g);
@@ -152,6 +145,6 @@ const flat={},words=l=>flat[l]??=(d=>[...Object.values(d.words).flat(),...d.code
 // things that are easy to draw and are one single word in both languages
 const DRAW=[0,1,2,3,4,6,8,10,11,13,20,24,25,26,27,28,29,30,31,32,34,35,36,37,38,39,40,42,43,45,46,47,50,70,72,73,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,92,93,94,95,96,97,98,100,101,102,103,104,105,107,108,110,113,114,115,116,117,118,119,120,121,123,124,127,128,129,130,132,133,135,136,137,138,139,142,143,149,151,152,153,154,155,156,160,161,162,163,164,165,166,167,169,188,189,190,193,195,196,197,202,203,207,212,216,222,223,225,227,228,230,233];
 window.LZ={DRAW,words,word,esc,B,board,best,shuffle,range,rnd,GAMES,nameOf,rules,help,home,data:l=>l==='de'?DE:EN};
-const ok=s=>s&&GAMES[s.g]?.view&&s.step&&s.step!=='setup';
+const ok=s=>s&&(s.g!=='codes'||s.solo)&&GAMES[s.g]?.view&&s.step&&s.step!=='setup';
 window.luziParty={state:()=>S&&S.step!=='setup'?S:null,boot(s){s=ok(s)?s:store.get(KEY);if(ok(s)){S=s;open(GAMES[s.g]);render()}else home()}};
 }

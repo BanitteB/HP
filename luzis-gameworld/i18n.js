@@ -1,6 +1,11 @@
 // Language switch. English text is the key; {} (or {1}, {2} to reorder) marks an inserted value.
 {
 const DE={
+"How hard?":"Wie schwer?",
+"Easy":"Leicht",
+"Hard":"Schwer",
+"With others: on several phones":"Zu zweit oder mehr: auf mehreren Handys",
+"Alone on this phone":"Allein auf diesem Handy",
 "Right!":"Richtig!",
 "+{} points for you":"+{} Punkte für dich",
 "Not guessed this time":"Diesmal nicht erraten",
