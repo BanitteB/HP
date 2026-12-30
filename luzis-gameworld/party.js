@@ -102,10 +102,10 @@ fact:{name:'Fact or Luzi?',col:'#ffb35c',line:'True, or did Luzi make it up?',wh
   on:{say(v){S.right=+v===D.facts[S.qi][0];if(S.right)S.sc[S.i%S.p.length]++;S.step='told'},next(){S.i++;if(S.i>=S.o.r*S.p.length)S.step='end';else{S.qi=pull('facts',D.facts.length);S.step='ask'}},again(){GAMES.fact.start()}}},
 det:{name:'Detective Luzi',col:'#b9a3e3',line:'Dark riddles: how did it happen?',who:2,min:0,
   start(){Object.assign(S,{step:'list'})},
-  view(){const done=store.get('luzi-cases')||[],c=D.cases[S.c];
+  view(){const done=store.get('luzi-cases2')||[],c=D.cases[S.c];
     if(S.step==='list')return `<h2>${_('Pick a case')}</h2><div class="names">${D.cases.map((x,i)=>`<button class="btn" data-a="case" data-v="${i}">${x[0]}${done.includes(i)?` (${_('solved')})`:''}</button>`).join('')}</div>`;
     return `<p>${_('Read this aloud')}</p><h2>${c[0]}</h2><p class="story">${c[1]}</p><p>${_('Questions asked:')} <strong>${S.n}</strong></p><div class="two">${B('ask',_('Count a question'))}${B('hint',S.h?_('Hide hint'):_('Show hint'))}</div>${S.h?`<p class="note">${c[2]}</p>`:''}${B('sol',S.sol?_('Hide solution'):_('Solution, only for Detective Luzi'))}${S.sol?`<p class="note">${c[3]}</p>`:''}${B('solved',_('Case solved'),'go')}`},
-  on:{case(v){Object.assign(S,{step:'case',c:+v,n:0,h:false,sol:false})},ask(){S.n++},hint(){S.h=!S.h},sol(){S.sol=!S.sol},solved(){store.set('luzi-cases',[...new Set([...(store.get('luzi-cases')||[]),S.c])]);S.step='list'}}}
+  on:{case(v){Object.assign(S,{step:'case',c:+v,n:0,h:false,sol:false})},ask(){S.n++},hint(){S.h=!S.h},sol(){S.sol=!S.sol},solved(){store.set('luzi-cases2',[...new Set([...(store.get('luzi-cases2')||[]),S.c])]);S.step='list'}}}
 };
 
 // ---------- shell ----------
