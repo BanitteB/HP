@@ -164,7 +164,7 @@ st.addEventListener('click',e=>{
   if(a==='create')return enter(async()=>{await Room.create({g:pick,p:[name],pl:{[name]:lang()},o:{},S:null});keepRoom()});
   if(a==='join')return enter(async()=>{const c=$('code').value.trim();if(!/^[a-z]{4}$/i.test(c)||!await Room.join(c)){err=_('There is no room with this code.');return}
     await Room.act(d=>{if(!d.p.includes(name)){if(d.p.length>=14)return false;d.p.push(name)}(d.pl??={})[name]=lang()});keepRoom()});
-  if(a==='lang')return luziLang.set(v);
+  if(a==='lang'){const n=$('me')?.value,c=$('code')?.value;luziLang.set(v);if(n!=null&&$('me'))$('me').value=n;if(c&&$('code'))$('code').value=c;return}
   if(a==='peek'){peek=!peek;return render()}
   if(a==='lobby')return Room.act(d=>{d.S=null});
   if(a==='start')return Room.act(d=>{const n=d.p.length,g=ON[d.g];if(n<g.min||n>g.max||(d.S&&!/end|told|play/.test(d.S.step)))return false;begin(d)});
