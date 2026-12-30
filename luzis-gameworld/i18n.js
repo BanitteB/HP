@@ -1,6 +1,17 @@
 // Language switch. English text is the key; {} (or {1}, {2} to reorder) marks an inserted value.
 {
 const DE={
+"Right!":"Richtig!",
+"+{} points for you":"+{} Punkte für dich",
+"Not guessed this time":"Diesmal nicht erraten",
+"No guess from you":"Du hast nichts geraten",
+"“{}” is wrong.":"«{}» ist falsch.",
+"Try again!":"Rate weiter!",
+"{} letters":"{} Buchstaben",
+"Your drawing was guessed!":"Deine Zeichnung wurde erraten!",
+"Nobody guessed it":"Niemand hat es erraten",
+"guessed right":"hat richtig geraten",
+"did not guess it":"hat es nicht erraten",
 "you":"du",
 "the computer":"der Computer",
 "Now playing":"Am Zug",

@@ -49,7 +49,7 @@ codes:{name:'Luzi Codes',col:'#4a4fa3',ink:'#fff',line:'One clue, many words',wh
 draw:{name:'Luzi Draws',col:'#ff9a5c',line:'Draw it, guess it',who:'2+ players',min:0,
   opts:{t:['Seconds',[[60,'60'],[90,'90'],[120,'120']]],r:['Rounds',[[3,'3'],[2,'2'],[5,'5']]]},
   start(){Object.assign(S,{p:['Team Lu','Team Zi'],sc:[0,0],i:0,step:'ready'})},
-  words(){const c=Object.values(D.charades),w=Object.values(D.words);return[...new Set([...c[1],...c[3],...w[0],...w[2],...w[3]])]},
+  words:()=>DRAW.map(i=>word(i)),
   view(){const t=S.p[S.i%2];
     if(S.step==='ready')return `<p>${_`Round ${(S.i>>1)+1} of ${S.o.r}`}</p><h2 class="big">${_`${t}, get ready`}</h2><p>${_('One of you draws. Only that person may look now.')}</p>${B('look',_('Show my word'),'go')}`;
     if(S.step==='word')return `<p>${_('Draw this:')}</p><h2 class="big">${S.word}</h2>${B('go',_`Start ${S.o.t} seconds`,'go')}${B('swap',_('Another word'))}`;
@@ -161,7 +161,9 @@ $('prules').onclick=()=>S&&help(S.g);
 $('ehome').onclick=home;$('phome').onclick=home;$('allGames').onclick=home;
 $('stage').addEventListener('keydown',e=>{const t=e.target.closest('g[data-a]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 const flat={},words=l=>flat[l]??=(d=>[...Object.values(d.words).flat(),...d.codes,...Object.values(d.charades).flat()])(l==='de'?DE:EN),word=(i,l=luziLang.get())=>words(l)[i];
-window.LZ={words,word,esc,B,board,best,shuffle,range,rnd,GAMES,nameOf,rules,help,home,data:l=>l==='de'?DE:EN};
+// things that are easy to draw and are one single word in both languages
+const DRAW=[0,1,2,3,4,6,8,10,11,13,20,24,25,26,27,28,29,30,31,32,34,35,36,37,38,39,40,42,43,45,46,47,50,70,72,73,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,92,93,94,95,96,97,98,100,101,102,103,104,105,107,108,110,113,114,115,116,117,118,119,120,121,123,124,127,128,129,130,132,133,135,136,137,138,139,142,143,149,151,152,153,154,155,156,160,161,162,163,164,165,166,167,169,188,189,190,193,195,196,197,202,203,207,212,216,222,223,225,227,228,230,233];
+window.LZ={DRAW,words,word,esc,B,board,best,shuffle,range,rnd,GAMES,nameOf,rules,help,home,data:l=>l==='de'?DE:EN};
 const ok=s=>s&&GAMES[s.g]?.view&&s.step&&s.step!=='setup';
 window.luziParty={state:()=>S&&S.step!=='setup'?S:null,boot(s){s=ok(s)?s:store.get(KEY);if(ok(s)){S=s;open(GAMES[s.g]);render()}else home()}};
 }
