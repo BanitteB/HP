@@ -12,8 +12,6 @@ draw:{en:['One person draws a secret word, the others guess.','No letters, no nu
  de:['Eine Person zeichnet ein geheimes Wort, die anderen raten.','Keine Buchstaben, keine Zahlen, nicht reden.','Schnell sein lohnt sich: Der erste richtige Tipp gibt am meisten Punkte.','Im Spielraum sehen alle die Wörter in ihrer Sprache, und du darfst auf Deutsch oder Englisch raten.']},
 imp:{en:['Everyone secretly sees the same word, except the impostor Luzi.','Take turns saying one word that fits, without giving too much away.','Then vote: who is only pretending?'],
  de:['Alle sehen heimlich dasselbe Wort, nur die falsche Luzi nicht.','Sagt reihum ein Wort, das dazu passt, ohne zu viel zu verraten.','Dann stimmt ihr ab: Wer tut nur so?']},
-know:{en:['Each round one of you is “the Luzi” and secretly answers a question.','The others guess what the answer is.','“The Luzi” decides which guesses count. Each scores a point.'],
- de:['In jeder Runde ist jemand «die Luzi» und beantwortet heimlich eine Frage.','Die anderen raten, was die Antwort ist.','«Die Luzi» entscheidet, was zählt. Dafür gibt es je einen Punkt.']},
 act:{en:['One person acts out or explains words, the team guesses against the clock.','Acting: no sounds. Explaining: don’t say any part of the word.','Every word is one point, a Luzi bonus is two.'],
  de:['Eine Person spielt oder erklärt Wörter, das Team rät auf Zeit.','Vorspielen: keine Geräusche. Erklären: keinen Teil des Wortes sagen.','Jedes Wort gibt einen Punkt, ein Luzi-Bonus zwei.']},
 fact:{en:['Read the sentence. Is it a real fact, or did Luzi make it up?','Every right answer scores a point.'],

@@ -68,18 +68,6 @@ imp:{name:'The Impostor Luzi',col:'#ff8069',line:'One Luzi doesn’t know the wo
     if(S.step==='talk')return `<p>${_`Category: ${S.cat}`}</p><h2 class="big">${_`${esc(S.p[S.first])} starts`}</h2><p>${_('Go round twice. Each player says one word that fits, without giving it away. Then everybody points at their impostor Luzi.')}</p>${B('reveal',_('We voted. Show the truth'),'go')}`;
     return `<p>${S.bad.length>1?_('The impostor Luzis were'):_('The impostor Luzi was')}</p><h2 class="big">${S.bad.map(i=>esc(S.p[i])).join(' & ')}</h2><p>${_`The word was <strong>${S.word}</strong>. If you caught the impostor, they get one last guess at the word. A right guess still wins.`}</p>${B('again',_('Next round'),'go')}`},
   on:{open(){S.show=true},hide(){S.show=false;if(++S.i>=S.p.length)S.step='talk'},reveal(){S.step='end'},again(){GAMES.imp.start()}}},
-know:{name:'How well do you know Luzi?',col:'#ffd36e',line:'One of you is Luzi, the rest guess',who:2,min:2,
-  opts:{r:['Turns as Luzi',[[1,'1×'],[2,'2×'],[3,'3×']]]},
-  start(){Object.assign(S,{sc:S.p.map(()=>0),i:-1});GAMES.know.next()},
-  next(){S.i++;if(S.i>=S.p.length*S.o.r){S.step='end';return}S.seat=S.i%S.p.length;S.qi=pull('know',D.know.length);S.step='pass';S.ans='';S.ok=[]},
-  view(){const n=esc(S.p[S.seat]),q=()=>esc(D.know[S.qi]).replace('{n}',()=>n);
-    if(S.step==='pass')return pass(S.seat,_('I am Luzi now'));
-    if(S.step==='write')return `<p>${_`${n}, you are Luzi. Answer secretly.`}</p><h2>${q()}</h2><label for="ans">${_('Your answer')}</label><input id="ans" maxlength="80" autocomplete="off" value="${esc(S.ans)}">${B('lock',_('Lock it in'),'go')}${B('swap',_('Another question'))}`;
-    if(S.step==='guess')return `<p>${_`Read it out. Everyone but ${n} guesses.`}</p><h2>${q()}</h2>${B('reveal',_('Show Luzi’s answer'),'go')}`;
-    if(S.step==='score')return `<p>${_`Luzi (${n}) says`}</p><h2 class="big">${esc(S.ans)}</h2><p>${_('Who got it right?')}</p>${nameList('ok',range(S.p.length).filter(i=>i!==S.seat),S.ok)}${B('next',_('Next Luzi'),'go')}`;
-    return `<p>${_('Knows Luzi best')}</p><h2 class="big">${best(S.sc,S.p)}</h2>${board(S.sc,S.p)}${B('again',_('Play again'),'go')}`},
-  on:{open(){S.step='write'},swap(){S.qi=pull('know',D.know.length)},lock(){const v=$('ans').value.trim();if(!v){$('ans').focus();return}S.ans=v;S.step='guess'},reveal(){S.step='score'},
-    ok(v){v=+v;S.ok=S.ok.includes(v)?S.ok.filter(x=>x!==v):[...S.ok,v]},next(){S.ok.forEach(i=>S.sc[i]++);GAMES.know.next()},again(){GAMES.know.start()}}},
 act:{name:'Luzi Charades',col:'#4cc3c9',line:'Act or explain against the clock',who:'2 teams',min:0,
   opts:{m:['How',[['act','Act it out'],['say','Explain it']]],t:['Seconds',[[45,'45'],[60,'60'],[90,'90']]],r:['Rounds',[[2,'2'],[3,'3'],[5,'5']]]},
   start(){Object.assign(S,{p:['Team Lu','Team Zi'],sc:[0,0],i:0,step:'ready'})},

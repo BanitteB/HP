@@ -8,5 +8,5 @@
 - Two Rooms, One Escape – SOLO: https://banitteb.github.io/HP/escape-solo/
 - The last train to Wrenfell (online escape room): https://banitteb.github.io/HP/wrenfell/
 - Der Luzi-Express / The Luzi Express (online detective escape room, German and English): https://banitteb.github.io/HP/luzi-express/
-- Luzis Gameworld (ten games, German and English): https://banitteb.github.io/HP/luzis-gameworld/
+- Luzis Gameworld (nine games, German and English): https://banitteb.github.io/HP/luzis-gameworld/
   - The Luzi Express tile opens `luzi-express/` directly. Change the game only there; `luzis-gameworld/express*.html` are just redirects.

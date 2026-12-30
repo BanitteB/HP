@@ -8,17 +8,6 @@ words: {
   Jobs: ['Pilot','Hairdresser','Magician','Teacher','Firefighter','Baker','DJ','Vet','Lifeguard','Judge','Gardener','Photographer'],
   Occasions: ['Wedding','First date','Camping trip','Job interview','Halloween','House move','Karaoke night','Exam','New Year’s Eve','Road trip','Picnic','Yoga class']
 },
-know: [
-  'What would {n} never eat, not even for money?','What is the first thing {n} does in the morning?','Which song does {n} secretly love?','What is {n} most afraid of?',
-  'What would {n} buy first after winning the lottery?','What can {n} talk about for hours?','What annoys {n} most about other people?','Which film can {n} watch again and again?',
-  'What did {n} want to be as a child?','Where would {n} go tomorrow if everything was free?','What is {n}’s most used emoji?','What does {n} order in a café?',
-  'What is {n} better at than anyone else here?','What does {n} always forget?','Which animal is {n} most like?','What makes {n} laugh every time?',
-  'Which household chore does {n} hate most?','What would {n} save first from the house, after people and pets?','What was {n}’s worst haircut or outfit?','What is {n}’s perfect Sunday?',
-  'Which smell does {n} love?','What would {n}’s own TV show be about?','Which famous person would {n} like to have dinner with?','What is {n} proud of but rarely mentions?',
-  'What does {n} do when nobody is watching?','What is the best present {n} ever got?','Which superpower would {n} choose?','What would {n} do first as boss of the country?',
-  'What is {n}’s favourite snack at midnight?','Which word does {n} say far too often?','Beach, mountains or city: what does {n} pick, and why?','What was {n}’s favourite game as a child?',
-  'Who in this room would {n} call at 3 a.m.?','What would {n} write on a T-shirt?','What does {n} still want to learn?','If Luzi moved in with {n}, what would they argue about?'
-],
 charades: {
   Actions: ['Brushing teeth','Missing the bus','Taking a selfie','Building a snowman','Assembling a wardrobe','Walking on hot sand','Threading a needle','Losing a contact lens','Changing a nappy','Parallel parking','Eating spaghetti','Waiting for a parcel','Trying on tight jeans','Killing time at the airport','Untangling Christmas lights','Sneaking home late'],
   Animals: ['Kangaroo','Crab','Peacock','Sloth','Mosquito','Snake','Gorilla','Ostrich','Jellyfish','Woodpecker','Cat with a cucumber','Angry goose','Hamster in a wheel','Sleeping dog','Dolphin','Spider'],
@@ -28,8 +17,8 @@ charades: {
 codes: ['Bridge','Ring','Bank','Star','Crown','Snow','Fire','Ghost','Bus','Train','Moon','Sun','Rose','Ball','Glass','Queen','Knight','Witch','Pirate','Doctor','Robot','Dragon','Bear','Horse','Mouse','Duck','Egg','Honey','Cheese','Coffee','Wine','Apple','Lemon','Bread','Salt','River','Island','Desert','Forest','Garden','Kitchen','Bed','Door','Window','Clock','Phone','Camera','Letter','Newspaper','Book','Music','Piano','Guitar','Dance','Theatre','Circus','Hat','Shoe','Dress','Pocket','Button','Needle','Thread','Scale','Leaf','Net','Hook','Chain','Lock','Nail','Hammer','Sword','Shadow','Dream','Sleep','Party','Holiday','Gift','Luck','Kiss','Heart','Eye','Hand','Tooth','Bone','Blood','Ice','Storm','Rainbow','Cloud','Wave','Boat','Anchor','Wheel','Rocket','Planet','Gold','Diamond','Money','Ticket'],
 facts: [
   [1,'Octopuses have three hearts.','Two pump blood through the gills, one through the body.'],
-  [1,'Botanically, a banana is a berry and a strawberry is not.','A berry grows from a single ovary; a strawberry does not.'],
-  [1,'One day on Venus lasts longer than one year on Venus.','It takes about 243 Earth days to spin once, but only 225 to circle the sun.'],
+  [1, "Bananas are very slightly radioactive.", "They contain potassium, and a tiny part of it gives off radiation. It is completely harmless."],
+  [1, "One day on Venus lasts longer than one year on Venus.", "Venus spins so slowly that it gets round the sun before it has turned once."],
   [1,'Wombats do cube-shaped poos.','Their stretchy intestine shapes it that way.'],
   [0,'You can see the Great Wall of China from the Moon with the naked eye.','It is long, but far too narrow.'],
   [0,'Goldfish forget everything after three seconds.','They can remember things for months.'],
@@ -38,12 +27,12 @@ facts: [
   [1,'Babies have more bones than adults.','Many of them grow together; adults end up with about 206.'],
   [1,'Sharks existed before trees.','Sharks are older by tens of millions of years.'],
   [0,'Bulls get angry because the cape is red.','They cannot see red well. The movement provokes them.'],
-  [1,'Oxford University is older than the Aztec Empire.','Teaching there goes back to about 1096.'],
+  [1, "Oxford University is older than the Aztec Empire.", "Teaching in Oxford goes back to about 1096. The Aztec Empire began more than 300 years later."],
   [0,'Humans use only ten percent of their brain.','Scans show that we use practically all of it.'],
-  [1,'Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid.','About 2,000 years against about 2,500.'],
+  [1, "Cleopatra lived closer to our time than to the building of the Great Pyramid.", "The pyramid was already about 2,500 years old when she was born. Cleopatra lived about 2,050 years ago."],
   [0,'Ostriches bury their heads in the sand when they are afraid.','They run, or lie down flat.'],
   [0,'Flamingos hatch bright pink.','Chicks are grey or white. The pink comes from their food.'],
-  [1,'Butterflies taste with their feet.','Sensors on their legs tell them what they landed on.'],
+  [1, "Butterflies taste with their feet.", "That way they know at once what they have landed on."],
   [1,'Sound travels faster in water than in air.','More than four times as fast.'],
   [0,'Napoleon was tiny for his time.','At about 1.69 m he was average or a little taller.'],
   [0,'Vikings wore helmets with horns into battle.','That image comes from 19th-century art and opera.'],
@@ -57,7 +46,7 @@ facts: [
   [0,'Water always boils at 100 °C.','High up in the mountains it boils at a lower temperature.'],
   [1,'The Eiffel Tower gets taller in summer.','The iron expands in the heat, by up to about 15 cm.'],
   [0,'Swallowed chewing gum stays in your stomach for seven years.','It leaves the body like other things you cannot digest.'],
-  [0,'Botanically, peanuts are nuts.','They are legumes, related to peas and beans.'],
+  [0, "Peanuts grow on trees.", "They grow under the ground and are related to peas and beans."],
   [0,'Shaved hair grows back thicker.','The blunt ends only make it feel that way.'],
   [1,'Some turtles can breathe through their bottoms.','They take oxygen from the water that way, for example in winter.'],
   [1,'The shortest war in history lasted less than an hour.','Britain against Zanzibar in 1896, around 40 minutes.'],
@@ -65,7 +54,7 @@ facts: [
   [1,'Nintendo was founded in the 19th century.','In 1889, as a maker of playing cards.'],
   [0,'The Swiss national flag is a rectangle, wider than it is tall.','It is square.'],
   [1,'Dolphins sleep with only half of their brain at a time.','The other half stays awake so that they keep breathing.'],
-  [0,'Coffee beans are beans.','They are the seeds of a fruit, the coffee cherry.'],
+  [0, "Coffee beans are related to green beans.", "They are the seeds of a small red fruit, the coffee cherry."],
   [1,'There are more trees on Earth than stars in the Milky Way.','About 3 trillion trees against a few hundred billion stars.']
 ],
 cases: [
