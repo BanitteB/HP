@@ -1,6 +1,17 @@
 // Language switch. English text is the key; {} (or {1}, {2} to reorder) marks an inserted value.
 {
 const DE={
+"Send this link to everyone who wants to play:":"Schick diesen Link an alle, die mitspielen wollen:",
+"Copy the link":"Link kopieren",
+"Share by WhatsApp":"Per WhatsApp teilen",
+"Share another way":"Anders teilen",
+"Close":"Schliessen",
+"Invite to this room":"In diesen Raum einladen",
+"Share the games":"Spiele teilen",
+"Whoever opens this link joins your room {}.":"Wer diesen Link öffnet, kommt in deinen Raum {}.",
+"This link opens Luzi’s Gameworld with all games.":"Dieser Link öffnet Luzis Gameworld mit allen Spielen.",
+"Come and play {} with us! Room {}:":"Spiel mit uns {}! Raum {}:",
+"Come and play! Luzi’s Gameworld:":"Spiel mit! Luzis Gameworld:",
 "Luzi Dog":"Luzi Dog","Luzi Codes":"Luzi Codes","2+ players":"Ab 2 Personen",
 "Ten games, one Luzi.<br>Happy 30th birthday, Luzi!":"Zehn Spiele, eine Luzi.<br>Happy 30th birthday, Luzi!",
 "Join a room with a code":"Mit Code in einen Raum",

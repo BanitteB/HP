@@ -47,7 +47,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 <h1 data-t>Luzi’s Gameworld</h1>
 <p data-t>Ten games, one Luzi.<br>Happy 30th birthday, Luzi!</p>
 <div class="lang" role="group" aria-label="Sprache / Language"><button class="btn" id="langDe" data-lang="de">Deutsch</button><button class="btn" id="langEn" data-lang="en">English</button></div>
-<div class="row"><button class="btn go" id="joinHome" data-t>Join a room with a code</button></div>
+<div class="row"><button class="btn go" id="joinHome" data-t>Join a room with a code</button><button class="btn share" aria-label="Teilen / Share"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.500 7.500 12 3l4.500 4.500M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button></div>
 <div id="tiles"></div>
 </main>
 
@@ -104,18 +104,24 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .dh{display:flex;justify-content:center;gap:4px;width:100%}.dh button{flex:0 1 62px;transition:transform .15s}.dh svg{width:100%;height:auto;display:block}.dh .up{transform:translateY(-10px)}.dh .gone{opacity:.35}
 .blink{animation:blink 1s infinite alternate}@keyframes blink{to{stroke-width:6}}
 html.noroom :is(#joinHome,#roomCards,[data-a=room],[data-a=room]+h2){display:none!important}
+.btn.share{padding:4px 11px;display:inline-grid;place-items:center;flex:none}
+.sharebox{display:grid;gap:10px;width:100%;margin:4px 0 14px}.sharebox a.url{display:block;background:#fff3e6;color:#34102a;border:2px dashed #34102a;border-radius:14px;padding:12px;overflow-wrap:anywhere;text-align:center;font-size:16px;line-height:1.3}
+.sharebox .btn{background:#34102a;color:#fff3e6;display:grid;place-items:center;text-decoration:none;font-weight:800;min-height:48px;border-radius:24px}.sharebox .wa{background:#1f8f4e;color:#fff}
+#shareP{margin:0 0 10px}
+#game header{gap:6px}#game header b{font-size:20px}
 #onet{position:sticky;top:0;background:#c4273c;color:#fff;text-align:center;padding:4px;z-index:3}
 </style>
-<main id="party" class="party" hidden><header><button class="btn" id="phome" data-t>All games</button><b id="pname"></b><button class="btn" id="prules" data-t style="order:3;margin-left:auto">Rules</button></header><div id="stage" class="stage"></div><div id="peek"></div></main>
+<main id="party" class="party" hidden><header><button class="btn" id="phome" data-t>All games</button><b id="pname"></b><button class="btn share" aria-label="Teilen / Share" style="order:3;margin-left:auto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.500 7.500 12 3l4.500 4.500M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button><button class="btn" id="prules" data-t style="order:4">Rules</button></header><div id="stage" class="stage"></div><div id="peek"></div></main>
 
 <style>
 #express{height:100%;display:flex;flex-direction:column;background:#0b1f27}
 #express header{padding:6px 12px}#express header b{font-size:18px;line-height:1.1;margin:0;order:2}#express .btn{background:#153c47}
 #eframe{flex:1;min-height:0}#eframe iframe{display:block;width:100%;height:100%;border:0}
 </style>
-<main id="online" class="party" hidden><p id="onet" hidden data-t>No connection. Trying again …</p><header><button class="btn" id="oleave" data-t>All games</button><b id="oname"></b><button class="btn" id="orules" data-t style="order:3;margin-left:auto">Rules</button></header><div id="ostage" class="stage"></div></main>
+<main id="online" class="party" hidden><p id="onet" hidden data-t>No connection. Trying again …</p><header><button class="btn" id="oleave" data-t>All games</button><b id="oname"></b><button class="btn share" aria-label="Teilen / Share" style="order:3;margin-left:auto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.500 7.500 12 3l4.500 4.500M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button><button class="btn" id="orules" data-t style="order:4">Rules</button></header><div id="ostage" class="stage"></div></main>
+<dialog id="shareD"><h2 id="shareT"></h2><p id="shareP"></p><div class="sharebox" id="shareB"></div><button class="btn" id="shareX" data-t>Close</button></dialog>
 <dialog id="rulesD"><h2 id="rulesT"></h2><ol id="rulesL" class="steps"></ol><button class="btn go" id="rulesX" data-t>Got it</button></dialog>
-<main id="express" hidden><header><button class="btn" id="ehome" data-t>All games</button><b id="ename"></b></header><div id="eframe"></div></main>
+<main id="express" hidden><header><button class="btn" id="ehome" data-t>All games</button><b id="ename"></b><button class="btn share" aria-label="Teilen / Share" style="order:3;margin-left:auto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.500 7.500 12 3l4.500 4.500M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button></header><div id="eframe"></div></main>
 
 
 <style>
@@ -138,7 +144,7 @@ fieldset{border:0;margin:0;padding:0}legend{margin:0 auto 6px;padding:0}
 <p data-t>Be the first to empty your stock pile. Luzi is wild and can be any number.</p>
 <fieldset><legend data-t>Luzi’s cousins to play against</legend><div class="seg" id="opps"></div></fieldset>
 <fieldset><legend data-t>Cards in each stock pile</legend><div class="seg" id="sizes"></div></fieldset>
-<div class="row"><button class="btn go" id="play" data-t>Deal the cards</button><button class="btn" id="resume" data-t hidden>Continue game</button><button class="btn rules" data-t>How to play</button><button class="btn" id="roomCards" data-t>Play on several phones</button><button class="btn" id="allGames" data-t>All games</button></div>
+<div class="row"><button class="btn go" id="play" data-t>Deal the cards</button><button class="btn" id="resume" data-t hidden>Continue game</button><button class="btn rules" data-t>How to play</button><button class="btn" id="roomCards" data-t>Play on several phones</button><button class="btn share" aria-label="Teilen / Share"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.500 7.500 12 3l4.500 4.500M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button><button class="btn" id="allGames" data-t>All games</button></div>
 <div id="wins"></div>
 </main>
 
@@ -180,7 +186,7 @@ dialog .btn{color:var(--ink)}dialog .go{color:#34102a}
 #end{text-align:center}#end svg{width:120px;height:auto}
 </style>
 <main id="game" hidden>
-<header><b>luziBoo</b><button class="btn" id="hint" data-t>Ask Luzi</button><button class="btn rules" data-t>Rules</button><button class="btn" id="menu" data-t>Menu</button></header>
+<header><b>luziBoo</b><button class="btn" id="hint" data-t>Ask Luzi</button><button class="btn share" aria-label="Teilen / Share"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.500 7.500 12 3l4.500 4.500M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button><button class="btn rules" aria-label="Regeln / Rules">?</button><button class="btn" id="menu" data-t>Menu</button></header>
 <section id="ops" aria-label="Opponents"></section>
 <section class="table" aria-label="Shared piles"><div class="five" id="mid"></div></section>
 <div id="say" role="status"></div>
@@ -407,6 +413,7 @@ window.__t={deal,plan,apply};
 <script src="dog.js"></script>
 <script src="party.js"></script>
 <script src="room.js"></script>
+<script src="share.js"></script>
 <script src="online.js"></script>
 <script>
 {

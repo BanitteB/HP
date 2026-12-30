@@ -98,7 +98,7 @@ det:{min:2,max:14,
 };
 
 // ---------- pages ----------
-const link=()=>location.href.split('#')[0]+'#'+Room.code,SITE='https://banitteb.github.io/HP/luzis-gameworld/';
+const SITE=Share.site;
 function begin(d){const g=ON[d.g],o={};for(const[k,[,l]]of Object.entries(g.opts||{}))o[k]=d.o[d.g]?.[k]??l[0][0];const old=d.S&&d.S.g===d.g&&d.g!=='dog'&&d.S.p.join()===d.p.join()?d.S:{};d.S={...old,g:d.g,p:d.p.slice(),o};g.start(d.S,o)}
 function entry(){
   $('oname').textContent=_('Game room');
@@ -108,7 +108,7 @@ function entry(){
 }
 function lobby(R){
   const g=ON[R.g],n=R.p.length,big=n>g.max;
-  st.innerHTML=`<p>${_('Room code')}</p><h2 class="big roomcode">${Room.code}</h2>${B('copy',_('Copy the invitation link'),'go')}<h2>${_`In the room: ${n}`}</h2><p>${R.p.map(esc).join(', ')}</p><label for="gsel">${_('Game')}</label><select id="gsel">${Object.keys(ON).map(k=>`<option value="${k}" ${k===R.g?'selected':''}>${esc(nameOf(GAMES[k]))}</option>`).join('')}</select>${Object.entries(g.opts||{}).map(([k,[t,l]])=>`<fieldset><legend>${_(t)}</legend><div class="seg">${l.map(([v,x])=>`<label><input type="radio" name="r${k}" id="r${k}${v}" data-o="${k}" value="${v}" ${(R.o[R.g]?.[k]??l[0][0])===v?'checked':''}><span>${/\d/.test(x)?x:_(x)}</span></label>`).join('')}</div></fieldset>`).join('')}${n<g.min?`<p class="wait">${_`This game needs ${g.min} players or more.`}</p>`:big?`<p class="wait">${_`This game is for ${g.max} players at most.`}</p>`:B('start',_('Start the game'),'go')}<ol class="steps">${rules(R.g)}</ol>`;
+  st.innerHTML=`<p>${_('Room code')}</p><h2 class="big roomcode">${Room.code}</h2><p>${_('Send this link to everyone who wants to play:')}</p><div class="sharebox">${Share.box()}</div><h2>${_`In the room: ${n}`}</h2><p>${R.p.map(esc).join(', ')}</p><label for="gsel">${_('Game')}</label><select id="gsel">${Object.keys(ON).map(k=>`<option value="${k}" ${k===R.g?'selected':''}>${esc(nameOf(GAMES[k]))}</option>`).join('')}</select>${Object.entries(g.opts||{}).map(([k,[t,l]])=>`<fieldset><legend>${_(t)}</legend><div class="seg">${l.map(([v,x])=>`<label><input type="radio" name="r${k}" id="r${k}${v}" data-o="${k}" value="${v}" ${(R.o[R.g]?.[k]??l[0][0])===v?'checked':''}><span>${/\d/.test(x)?x:_(x)}</span></label>`).join('')}</div></fieldset>`).join('')}${n<g.min?`<p class="wait">${_`This game needs ${g.min} players or more.`}</p>`:big?`<p class="wait">${_`This game is for ${g.max} players at most.`}</p>`:B('start',_('Start the game'),'go')}<ol class="steps">${rules(R.g)}</ol>`;
 }
 function render(){
   clearTimeout(timer);clearInterval(clock);if($('online').hidden&&$('game').hidden)return;
@@ -144,7 +144,6 @@ st.addEventListener('click',e=>{
   if(a==='create')return enter(async()=>{await Room.create({g:pick,l:luziLang.get(),p:[name],o:{},S:null});keepRoom()});
   if(a==='join')return enter(async()=>{const c=$('code').value.trim();if(!/^[a-z]{4}$/i.test(c)||!await Room.join(c)){err=_('There is no room with this code.');return}
     if(!Room.data.p.includes(name))await Room.act(d=>{if(d.p.includes(name)||d.p.length>=14)return false;d.p.push(name)});keepRoom()});
-  if(a==='copy')return navigator.clipboard.writeText(link()).then(()=>b.textContent=_('Copied!'),()=>b.textContent=link());
   if(a==='peek'){peek=!peek;return render()}
   if(a==='lobby')return Room.act(d=>{d.S=null});
   if(a==='start')return Room.act(d=>{const n=d.p.length,g=ON[d.g];if(n<g.min||n>g.max||(d.S&&!/end|told|play/.test(d.S.step)))return false;begin(d)});
