@@ -20,13 +20,13 @@ const pass=(i,label=_('I have the phone'))=>`<p>${_('Pass the phone to')}</p><h2
 let S=null;
 const GAMES={
 cards:{name:'luziBoo',col:'#7a3f98',ink:'#fff3e6',line:'Stack your cards from 1 to 12',who:'1 to 4 players'},
-dog:{name:'Luzi Dog',col:'#3f7d5a',ink:'#fff3e6',line:'Marbles, cards and a partner',who:'1 to 4 players',min:0,solo:1,
+dog:{name:'Luzi Dog',col:'#3f7d5a',ink:'#fff3e6',line:'Marbles, cards and a partner',who:'1 to 4 players, 2 teams',min:0,solo:1,
   start(){S.p=[_('You'),'Luza','Luzo','Luzette'];S.d=Dog.newDog(S.p,[0,1,1,1]);S.step='play'},
   view(){return Dog.view(S.d,0,esc)+(S.d.over>=0?B('again',_('Play again'),'go'):'')},
   on:{...Object.fromEntries(['dc','dg','dv','dm','dto'].map(k=>[k,v=>Dog.on[k](S.d,0,v)])),again(){GAMES.dog.start()}},
   tick(){if(Dog.waits(S.d))return[1000,()=>Dog.bot(S.d)]}},
-train:{name:'The Luzi Express',col:'#0f2a38',ink:'#fff3e6',line:'Escape room: who stole the diamond?',who:1},
-codes:{name:'Luzi Codes',col:'#4a4fa3',ink:'#fff',line:'One clue, many words',who:1,min:0,
+train:{name:'The Luzi Express',col:'#0f2a38',ink:'#fff3e6',line:'Escape room: who stole the diamond?',who:'1 or more players'},
+codes:{name:'Luzi Codes',col:'#4a4fa3',ink:'#fff',line:'One clue, many words',who:'1 or more players or 2 teams',min:0,
   opts:{m:['How hard?',[['solo','Easy'],['fast','Hard']]]},  // teams play on several phones, see online.js
   start(){const l=luziLang.get();Object.assign(S,{p:[_('You'),'Luzo'],solo:true,l,note:'',c:Codes.board(l,S.o.m==='fast'),step:'play'})},
   // one player: Luzi gives the clues, Luzo uncovers one of his words after every turn
@@ -39,7 +39,7 @@ codes:{name:'Luzi Codes',col:'#4a4fa3',ink:'#fff',line:'One clue, many words',wh
   on:{tap(v){const c=S.c,w=c.w[v],k=c.k[v];c.zo=null;if(Codes.tap(c,+v)===false)return;GAMES.codes.tell(k==='a'?_`${esc(w)} is right!`:k==='b'?_`${esc(w)} belongs to Luzo.`:_`${esc(w)} belongs to nobody.`)},
     pass(){S.c.zo=null;if(Codes.pass(S.c)===false)return;GAMES.codes.tell('')},again(){GAMES.codes.start()}},
   tell(t){const c=S.c;S.note=[t,c.zo?.length?_`Luzo uncovers ${c.zo.map(i=>esc(c.w[i])).join(' & ')}.`:''].filter(Boolean).join(' ')}},
-draw:{name:'Luzi Draws',col:'#ff9a5c',line:'Draw it, guess it',who:'2+ players',min:0,
+draw:{name:'Luzi Draws',col:'#ff9a5c',line:'Draw it, guess it',who:'2 or more players',min:0,
   opts:{t:['Seconds',[[60,'60'],[90,'90'],[120,'120']]],r:['Rounds',[[3,'3'],[2,'2'],[5,'5']]]},
   start(){Object.assign(S,{p:['Team Lu','Team Zi'],sc:[0,0],i:0,step:'ready'})},
   words:()=>DRAW.map(i=>word(i)),
@@ -52,7 +52,7 @@ draw:{name:'Luzi Draws',col:'#ff9a5c',line:'Draw it, guess it',who:'2+ players',
   after(){if($('pad'))Pad.mount($('pad'),S.ink,S.step==='run',{stroke(){store.set(KEY,S)},undo(){S.ink.pop();render()},clear(){S.ink=[];render()}})},
   on:{look(){const W=GAMES.draw.words();S.word=W[pull('draw',W.length)];S.step='word'},swap(){GAMES.draw.on.look()},go(){S.ink=[];S.got=false;S.until=Date.now()+S.o.t*1000;S.step='run'},yes(){S.got=true;S.sc[S.i%2]++;S.step='sum'},cont(){S.i++;S.step=S.i>=S.o.r*2?'end':'ready'},again(){GAMES.draw.start()}},
   time(){const s=Math.ceil((S.until-Date.now())/1000);if(s<=0){Pad.busy=false;S.step='sum';render();return}if($('clock'))$('clock').textContent=s}},
-imp:{name:'The Impostor Luzi',col:'#ff8069',line:'One Luzi doesn’t know the word',who:3,min:3,
+imp:{name:'The Impostor Luzi',col:'#ff8069',line:'One Luzi doesn’t know the word',who:'3 or more players',min:3,
   opts:{n:['Impostors',[[1,'1'],[2,'2']]]},
   start(){const cats=Object.keys(D.words),all=cats.flatMap(c=>D.words[c].map(w=>[c,w])),[c,w]=all[pull('words',all.length)];
     const n=S.p.length<5?1:S.o.n;Object.assign(S,{step:'deal',i:0,show:false,cat:c,word:w,bad:shuffle(range(S.p.length)).slice(0,n),first:rnd(S.p.length)})},
@@ -73,7 +73,7 @@ act:{name:'Luzi Charades',col:'#8a1f45',ink:'#fff3e6',line:'Act or explain again
   on:{go(){S.got=[];S.until=Date.now()+S.o.t*1000;GAMES.act.draw();S.step='run'},skip(){GAMES.act.draw()},yes(){S.got.push(S.word==='★'?['Luzi',2]:[S.word,1]);GAMES.act.draw()},
     cont(){S.i++;S.step=S.i>=S.o.r*2?'end':'ready'},again(){GAMES.act.start()}},
   time(){const s=Math.ceil((S.until-Date.now())/1000);if(s<=0){S.sc[S.i%2]+=S.got.reduce((a,x)=>a+x[1],0);S.step='sum';render();return}if($('clock'))$('clock').textContent=s}},
-fact:{name:'Fact or Luzi?',col:'#ffb35c',line:'True, or did Luzi make it up?',who:1,min:1,
+fact:{name:'Fact or Luzi?',col:'#ffb35c',line:'True, or did Luzi make it up?',who:'1 or more players',min:1,
   opts:{r:['Questions each',[[3,'3'],[5,'5'],[8,'8']]]},
   start(){Object.assign(S,{sc:S.p.map(()=>0),i:0,step:'ask',qi:pull('facts',D.facts.length)})},
   view(){const f=D.facts[S.qi],n=esc(S.p[S.i%S.p.length]);
@@ -81,7 +81,7 @@ fact:{name:'Fact or Luzi?',col:'#ffb35c',line:'True, or did Luzi make it up?',wh
     if(S.step==='told')return `<p>${S.right?_`Right, ${n}!`:_`Wrong, ${n}!`}</p><h2 class="big">${f[0]?_('It’s a fact'):_('Luzi made it up')}</h2><p>${f[1]}</p><p><strong>${f[2]}</strong></p>${B('next',_('Next'),'go')}`;
     return `<p>${_('Can’t be fooled by Luzi')}</p><h2 class="big">${best(S.sc,S.p)}</h2>${board(S.sc,S.p)}${B('again',_('Play again'),'go')}`},
   on:{say(v){S.right=+v===D.facts[S.qi][0];if(S.right)S.sc[S.i%S.p.length]++;S.step='told'},next(){S.i++;if(S.i>=S.o.r*S.p.length)S.step='end';else{S.qi=pull('facts',D.facts.length);S.step='ask'}},again(){GAMES.fact.start()}}},
-det:{name:'Detective Luzi',col:'#b9a3e3',line:'Dark riddles: how did it happen?',who:2,min:0,
+det:{name:'Detective Luzi',col:'#b9a3e3',line:'Dark riddles: how did it happen?',who:'2 or more players',min:0,
   start(){Object.assign(S,{step:'list'})},
   view(){const done=store.get('luzi-cases2')||[],c=D.cases[S.c];
     if(S.step==='list')return `<h2>${_('Pick a case')}</h2><div class="names">${D.cases.map((x,i)=>`<button class="btn" data-a="case" data-v="${i}">${x[0]}${done.includes(i)?` (${_('solved')})`:''}</button>`).join('')}</div>`;
@@ -97,8 +97,8 @@ const help=k=>{$('rulesT').textContent=nameOf(GAMES[k]);$('rulesL').className='s
 $('rulesX').onclick=()=>$('rulesD').close();
 const SAYS=['Luzi sees everything.','No cheating. Luzi would know.','Luzi is on your side. Maybe.','Boo! Only me, Luzi.','Luzi is very proud of you.','Luzi needs a snack break.','Luzi never lies. Well, rarely.','Go, team Luzi!','Luzi is getting nervous.','Everyone is a little bit Luzi.','Luzi smells drama.'];
 let quip=0;
-const T=g=>g.who===1?_('1 or more'):typeof g.who==='number'?_`${g.who}+ players`:_(g.who),nameOf=g=>g===GAMES.cards?g.name:_(g.name);
-const tiles=()=>{const T1=([k,g])=>`<button class="tile" data-g="${k}" style="background:${g.col};color:${g.ink||'#34102a'}">${luzi(k)}<span><b>${nameOf(g)}</b><em>${_(g.line)}</em><small>${T(g)}</small></span></button>`,E=Object.entries(GAMES);$('tiles').innerHTML=`<h2>${_('Play together')}</h2>${E.filter(e=>!e[1].one).map(T1).join('')}<h2>${_('Just for you')}</h2>${E.filter(e=>e[1].one).map(T1).join('')}`};
+const T=g=>_(g.who),nameOf=g=>g===GAMES.cards?g.name:_(g.name);
+const tiles=()=>{const T1=([k,g])=>`<button class="tile" data-g="${k}" style="background:${g.col};color:${g.ink||'#34102a'}">${luzi(k)}<span><b>${nameOf(g)}</b><em>${_(g.line)}</em><small>${T(g)}</small></span></button>`,E=Object.entries(GAMES);$('tiles').innerHTML=E.map(T1).join('')};
 tiles();luziLang.on.push(()=>{D=luziLang.get()==='de'?DE:EN;tiles()});
 const names=()=>[...document.querySelectorAll('#people input')].map(x=>x.value.trim());
 function people(a){$('people').innerHTML=a.map((n,i)=>`<li><input id="pl${i}" maxlength="14" autocomplete="off" aria-label="${_`Name of player ${i+1}`}" placeholder="Luzi ${i+1}" value="${esc(n)}">${a.length>GAMES[S.g].min?`<button class="btn" data-rm="${i}" aria-label="${_`Remove player ${i+1}`}">${_('Remove')}</button>`:''}</li>`).join('')}

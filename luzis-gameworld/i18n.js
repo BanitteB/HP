@@ -1,6 +1,7 @@
 // Language switch. English text is the key; {} (or {1}, {2} to reorder) marks an inserted value.
 {
 const DE={
+"1 to 4 players":"1 bis 4 Spieler","1 to 4 players, 2 teams":"1 bis 4 Spieler, 2 Teams","1 or more players":"Ab 1 Spieler","1 or more players or 2 teams":"Ab 1 Spieler oder 2 Teams","2 or more players":"Ab 2 Spielern","3 or more players":"Ab 3 Spielern","2 teams":"2 Teams","1 player":"1 Spieler",
 "Luzidoku":"Luzidoku",
 "Help me":"Tipp",
 "Coming up":"Als Nächstes",
@@ -151,7 +152,7 @@ const DE={
 "Or on this one phone":"Oder nur auf diesem Handy",
 "Or against Luzis":"Oder gegen Luzis",
 "Stack your cards from 1 to 12":"Karten stapeln von 1 bis 12",
-"1 to 4 players":"1 bis 4 Personen",
+
 "Marbles, cards and a partner":"Kugeln, Karten und eine Partnerin",
 "One clue, many words":"Ein Hinweis, viele Wörter",
 "Luzi Draws":"Luzi zeichnet",
@@ -276,8 +277,8 @@ const DE={
 "Tap a glowing pile, or a discard pile to end your turn.":"Tippe einen leuchtenden Stapel an, oder eine Ablage, um den Zug zu beenden.","Tap a glowing pile.":"Tippe einen leuchtenden Stapel an.","No pile fits. You can discard it to end your turn.":"Kein Stapel passt. Du kannst sie ablegen und den Zug beenden.","No pile fits this card yet.":"Für diese Karte passt noch kein Stapel.",
 "Luzi says: try your {} on shared pile {}.":"Luzi sagt: Leg {} auf den gemeinsamen Stapel {}.","Luzi says: nothing useful to play. Discard the {} on discard pile {}.":"Luzi sagt: Nichts Sinnvolles zu spielen. Leg {} auf Ablage {}.","{} is thinking.":"{} überlegt.",
 // tiles and set-up
-"Stack 1 to 12 against ghosts":"Stapeln von 1 bis 12 gegen Gespenster","1 player":"Allein",
-"The Impostor Luzi":"Die falsche Luzi","One Luzi doesn’t know the word":"Eine Luzi kennt das Wort nicht","1 or more":"Ab 1 Person","{}+ players":"Ab {} Personen","2 teams":"2 Teams",
+"Stack 1 to 12 against ghosts":"Stapeln von 1 bis 12 gegen Gespenster",
+"The Impostor Luzi":"Die falsche Luzi","One Luzi doesn’t know the word":"Eine Luzi kennt das Wort nicht","1 or more":"Ab 1 Person","{}+ players":"Ab {} Personen",
 "How well do you know Luzi?":"Wie gut kennst du Luzi?","One of you is Luzi, the rest guess":"Jemand ist Luzi, die anderen raten",
 "Luzi Charades":"Luzi-Scharade","Act or explain against the clock":"Vorspielen oder erklären, auf Zeit",
 "Most Luzily to…":"Wer ist am luzigsten?","Who’s most likely to do it?":"Wer würde das am ehesten tun?",
