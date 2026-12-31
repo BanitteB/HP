@@ -6,6 +6,8 @@
 <meta name="claude:search" content="An online detective escape room on a night train. The player searches five illustrated carriages, solves puzzles with punched tickets, a wireless, seating plans, torchlight, a film projector and a safe, collects evidence in a case file and accuses one of six suspects. Petrol, burgundy and brass art deco look, with timer, hints and sound. A browser whodunit in German and English, with a language button.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<style>/* the page is dark already: this keeps Android browsers from recolouring it */:root{color-scheme:dark}@media (prefers-color-scheme:dark){:root{color-scheme:dark}}</style>
 <link href="https://fonts.googleapis.com/css2?family=Limelight&family=Jost:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b1f27;--deep:#06141a;--plum:#153c47;--rose:#8a2b3a;--brass:#dfb15f;--cream:#f6ead2;--teal:#ff8a6b;--ink:#0d2029}
@@ -66,10 +68,10 @@ svg{display:block}
 </main>
 
 <style>
-#game{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-width:1240px;margin:auto}
+#game{min-height:100%;display:grid;grid-template-rows:auto minmax(200px,1fr) auto;max-width:1240px;margin:auto;grid-template-columns:minmax(0,1fr)}
 #bar{display:flex;align-items:center;gap:8px;padding:8px 14px}
 #bar h2{font-size:clamp(20px,3vw,28px);flex:1}
-@media(max-width:480px){#bar h2{font-size:18px}#bar .ghost{padding:6px 10px;font-size:15px}}
+@media(max-width:600px){#bar{flex-wrap:wrap;gap:6px 8px;padding:6px 14px 8px}#bar h2{flex:1 1 100%;font-size:22px}#clock{margin-right:auto}#bar .ghost{padding:6px 12px;font-size:15px}}
 #clock{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;margin-right:4px}
 #sceneWrap{display:grid;place-items:center;position:relative;align-content:center}
 #sceneWrap{min-height:200px;margin:0 14px}#scene{position:absolute;inset:0}
@@ -101,6 +103,7 @@ svg{display:block}
 #panel{width:min(860px,100%);max-height:100%;overflow:auto;background:var(--plum);border-radius:10px;box-shadow:0 0 0 3px var(--brass),0 24px 60px #000a;padding:18px clamp(14px,3vw,30px) 22px;outline:none}
 #panel header{display:flex;gap:12px;align-items:start;justify-content:space-between}
 #panel h2{font-size:clamp(27px,4vw,38px);padding-top:4px}
+@media(max-width:480px){#panel h2{font-size:clamp(21px,6.4vw,27px);hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:14 5 5;overflow-wrap:anywhere}#panel header{gap:10px}}
 #intro{margin:8px 0 14px;max-width:64ch}
 #fb{min-height:1.6em;margin-top:12px;font-weight:700;color:var(--teal)}
 #hintbox{margin-top:10px;display:grid;gap:8px;justify-items:start}
@@ -296,6 +299,14 @@ const EN=LANG=='en',DE={
 "The code is ": "Der Code ist ",
 "The door swings open. Cold air, a smell of leather, and no light at all.": "Die Tür schwingt auf. Kalte Luft, der Geruch von Leder und überhaupt kein Licht.",
 "The four faces look unimpressed. Not that.": "Die vier Gesichter schauen unbeeindruckt. Das ist es nicht.",
+"Knock on this trunk": "An diesen Koffer klopfen",
+"Tap a trunk to shine the torch on it.": "Tippe einen Koffer an, um ihn zu beleuchten.",
+"Sign under the lamp:": "Schild unter der Lampe:",
+"Chalk mark:": "Kreidezeichen:",
+"You have already knocked on this one. Choose another trunk.": "Hier hast du schon geklopft. Wähle einen anderen Koffer.",
+"Knock, knock. Two more trunks.": "Klopf, klopf. Noch zwei Koffer.",
+"Knock, knock. One more trunk.": "Klopf, klopf. Noch ein Koffer.",
+"Tap the trunks one by one. Each has a chalk mark. Then look closely at the signs under the three lamps.": "Tippe die Koffer nacheinander an. Auf jedem steht ein Kreidezeichen. Schau dir dann die Schilder unter den drei Lampen genau an.",
 "Chalk marks in the dark": "Kreidezeichen im Dunkeln",
 "A porter's rule is nailed to the shelf: \"Every lamp has a trunk with the same chalk mark. Knock on all three. Begin with the lamp that has the least oil.\"": "Am Regal hängt eine Regel für die Gepäckträger: «Zu jeder Lampe gehört ein Koffer mit demselben Kreidezeichen. Klopfe an alle drei. Beginne bei der Lampe mit dem wenigsten Öl.»",
 "Move the torch slowly over the dark trunks. Something is written on them. Then look closely at the signs under the three lamps.": "Bewege die Taschenlampe langsam über die dunklen Koffer. Da steht etwas drauf. Schau dir dann die Zeichen unter den drei Lampen genau an.",
@@ -662,7 +673,7 @@ const NODES=[0,1,2,3,4,5,6].map(i=>{const a=-Math.PI/2+i*Math.PI*2/7;return[Math
 const CLUES=[['radio',tr('From the wireless: the thief was wearing spectacles. ')],['wall',tr('From the wardrobe trunk: a single left glove, its fingers stained with ink.')],['tears',tr('From the safe: a ticket to Port Sable, the harbour at the end of the line.')]];
 
 /* ---------- puzzle helpers ---------- */
-const fb=t=>{$('fb').textContent=t||''};
+const fb=t=>{$('fb').textContent=t||'';if(t)$('fb').scrollIntoView({block:'nearest'})};
 const nope=t=>{sfx.no();fb(t);const b=$('body');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')};
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 let fresh=new Set;
@@ -765,23 +776,32 @@ lock:{t:tr('A lock with four faces'),i:tr('Four wheels, and above each one a sma
  h:[tr('The guests themselves know the numbers. Have a look under the silver covers.'),tr('Count the cherries of each guest, then enter them in the order shown on the lock.'),()=>tr('The code is ')+CODE2+'.'],
  r(el){lockUI(el,4,LOCKP.map(p=>svg('-50 -134 100 138',PL[p].a,`role="img" aria-label="${PL[p].n}"`)),c=>c==CODE2?win('lock',tr('The door swings open. Cold air, a smell of leather, and no light at all.')):nope(tr('The four faces look unimpressed. Not that.')))}},
 wall:{t:tr('Chalk marks in the dark'),i:tr('A porter\'s rule is nailed to the shelf: "Every lamp has a trunk with the same chalk mark. Knock on all three. Begin with the lamp that has the least oil."'),
- h:[tr('Move the torch slowly over the dark trunks. Something is written on them. Then look closely at the signs under the three lamps.'),tr('Both the sign and its colour must match a lamp. Knock on those three trunks, and begin with the lamp that holds the least oil.'),tr('Red eye, gold key, white hat.')],
- r(el){let q=[],near=-1,dn=null;const X=c=>76+c*118,Y=r=>176+r*84,w=x=>[0,1,2].map(i=>glassCup(i,130+i*180,76,.9,'pc',x)).join('');
-  el.innerHTML=`<div class="mid" style="gap:8px">${svg('0 0 620 400',R(0,0,620,400,'#071419',8)+R(60,4,500,126,'#0d2029',50)+`<g id="cups">${w('')}</g>`+CUPR.map(([a,c],i)=>R(130+i*180-28,105,56,31,'#dfb15f',4)+R(130+i*180-26,107,52,27,'#06141a',3)+G(130+i*180,121,.68,IC[a](RUNE[c]))).join('')
-   +STONES.map(([a,c],i)=>`<g class="stoneb" data-i="${i}" role="button" tabindex="0" aria-label="${tr('Trunk')}: ${tr(a)}, ${tr(c)}"><path d="M${24+i%5*118} ${138+Math.floor(i/5)*84}h100q8 0 8 8v60q0 8-8 8h-100q-8 0-8-8v-60q0-8 8-8z" fill="${['#4d2c22','#4a1a24','#1d3b45'][(i*2+Math.floor(i/5))%3]}"/>${[14,78].map(k=>R(24+i%5*118+k,138+Math.floor(i/5)*84,9,76,'#0d1a20',0,'opacity=".55" pointer-events="none"')).join('')}<g id="ru${i}" opacity="0" pointer-events="none">${G(X(i%5),Y(Math.floor(i/5)),1.35,IC[a](RUNE[c]))}</g></g>`).join('')
-   +`<circle id="lt" r="105" cx="-200" cy="0" fill="url(#gGlow)" opacity=".28" pointer-events="none"/><g id="wd" pointer-events="none" transform="translate(560 352)">${wand}</g>`,'class="big" id="ws"')}<div class="wrap" id="kn" style="min-height:34px" role="img" aria-label="${tr('Knocks so far')}"></div></div>`;
+ h:[tr('Tap the trunks one by one. Each has a chalk mark. Then look closely at the signs under the three lamps.'),tr('Both the sign and its colour must match a lamp. Knock on those three trunks, and begin with the lamp that holds the least oil.'),tr('Red eye, gold key, white hat.')],
+ r(el){let q=[],near=-1,sel=-1,dn=null,busy=0;const seen=keep('wall',[]),X=c=>76+c*118,Y=r=>176+r*84,at=i=>[X(i%5),Y(Math.floor(i/5))],w=x=>[0,1,2].map(i=>glassCup(i,130+i*180,76,.9,'pc',x)).join('');
+  el.innerHTML=`<div class="mid" style="gap:10px">${svg('0 0 620 400',R(0,0,620,400,'#071419',8)+R(60,4,500,126,'#0d2029',50)+`<g id="cups">${w('')}</g>`+CUPR.map(([a,c],i)=>R(130+i*180-31,101,62,35,'#dfb15f',4)+R(130+i*180-29,103,58,31,'#06141a',3)+G(130+i*180,119,.78,IC[a](RUNE[c]))).join('')
+   +STONES.map(([a,c],i)=>`<g class="stoneb" data-i="${i}" role="button" tabindex="0" aria-label="${tr('Trunk')} ${i+1}"><path d="M${24+i%5*118} ${138+Math.floor(i/5)*84}h100q8 0 8 8v60q0 8-8 8h-100q-8 0-8-8v-60q0-8 8-8z" fill="${['#4d2c22','#4a1a24','#1d3b45'][(i*2+Math.floor(i/5))%3]}"/>${[14,78].map(k=>R(24+i%5*118+k,138+Math.floor(i/5)*84,9,76,'#0d1a20',0,'opacity=".55" pointer-events="none"')).join('')}<g id="ru${i}" opacity="0" pointer-events="none">${C(...at(i),33,'#06141a')}${G(...at(i),1.35,IC[a](RUNE[c]))}</g><g id="kn${i}" pointer-events="none"></g></g>`).join('')
+   +`<rect id="fr" width="118" height="84" rx="10" fill="none" stroke="#ffd9a0" stroke-width="6" x="-300" y="0" pointer-events="none"/><circle id="lt" r="105" cx="-200" cy="0" fill="url(#gGlow)" opacity=".28" pointer-events="none"/><g id="wd" pointer-events="none" transform="translate(560 352)">${wand}</g>`,'class="big" id="ws" style="touch-action:pan-y"')}
+   <p id="wc" aria-live="polite" style="min-height:1.5em;text-align:center"></p><button class="btn" id="kb" disabled>${tr('Knock on this trunk')}</button><div class="wrap" id="kn" style="min-height:34px" role="img" aria-label="${tr('Knocks so far')}"></div></div>`;
   const s=$('ws'),pt=e=>{const m=s.getScreenCTM();return[(e.clientX-m.e)/m.a,(e.clientY-m.f)/m.d]},
-  dots=()=>$('kn').innerHTML=[0,1,2].map(i=>svg('-20 -20 40 40',C(0,0,12,i<q.length?'#ffd9a0':'#8a2b3a'),'width="30"')).join(''),
-  mv=(x,y)=>{$('wd').setAttribute('transform',`translate(${x-33} ${y+32})`);$('lt').setAttribute('cx',x);$('lt').setAttribute('cy',y);near=-1;let best=70;STONES.forEach((_,i)=>{const d=Math.hypot(X(i%5)-x,Y(Math.floor(i/5))-y);$('ru'+i).setAttribute('opacity',Math.max(0,Math.min(1,1.35-d/75)).toFixed(2));if(d<best){best=d;near=i}})};dots();
-  const knock=i=>{if(q.length==3)return;q.push(i);sfx.knock();dots();fb('');if(q.length<3)return;
+  // marks that have been found stay faintly visible, the chosen trunk is always clear
+  light=()=>STONES.forEach((_,i)=>{const[a,b]=at(i),d=Math.hypot(a-lx,b-ly),o=i==sel?1:Math.max(seen.includes(i)?.45:0,Math.min(1,1.35-d/75));$('ru'+i).setAttribute('opacity',Math.max(0,o).toFixed(2));if(o>.8&&!seen.includes(i))seen.push(i)}),
+  dots=()=>{$('kn').innerHTML=[0,1,2].map(i=>svg('-20 -20 40 40',C(0,0,14,i<q.length?'#ffd9a0':'#8a2b3a')+(i<q.length?`<text y="7" text-anchor="middle" font-size="20" font-weight="700" fill="#0d2029">${i+1}</text>`:''),'width="34"')).join('');
+   STONES.forEach((_,i)=>{const k=q.indexOf(i),[a,b]=at(i);$('kn'+i).innerHTML=k<0?'':C(a+42,b-26,14,'#ffd9a0')+`<text x="${a+42}" y="${b-19}" text-anchor="middle" font-size="20" font-weight="700" fill="#0d2029">${k+1}</text>`})},
+  pick=i=>{sel=i;const[a,b]=i<0?[-300,0]:at(i);$('fr').setAttribute('x',a-59);$('fr').setAttribute('y',b-42);$('kb').disabled=i<0||busy;$('wc').textContent=i<0?tr('Tap a trunk to shine the torch on it.'):tr('Chalk mark:')+' '+STONES[i].map(x=>tr(x)).join(', ');if(i>=0&&!seen.includes(i))seen.push(i);light()},
+  mv=(x,y)=>{lx=x;ly=y;$('wd').setAttribute('transform',`translate(${x-66} ${y+64})`);$('lt').setAttribute('cx',x);$('lt').setAttribute('cy',y);near=-1;let best=70;STONES.forEach((_,i)=>{const[a,b]=at(i),d=Math.hypot(a-x,b-y);if(d<best){best=d;near=i}});light()};
+  let lx=-300,ly=0;dots();pick(-1);
+  const knock=i=>{if(busy||i<0)return;if(q.includes(i))return fb(tr('You have already knocked on this one. Choose another trunk.'));q.push(i);sfx.knock();dots();
+   if(q.length<3)return fb(q.length==1?tr('Knock, knock. Two more trunks.'):tr('Knock, knock. One more trunk.'));
+   busy=1;$('kb').disabled=true;
    if(q.every((v,k)=>v==KNOCK[k])){$('cups').innerHTML=w('spin');win('wall',tr('The tall wardrobe trunk springs open. In it lies a single glove for the left hand, stained with ink. That goes into your case file. Behind it: a hidden door.'),['wren'],4000)}
-   else{nope(KNOCK.every(k=>q.includes(k))?tr('Something clicks. The right trunks, but not the right order.'):tr('Three dull thuds. Only old shirts in there. Begin again.'));setTimeout(()=>{if(panelId=='wall'){q=[];dots()}},700)}};
-  // a stone answers only when the wand already shines on it, so a first touch just lights it up
-  s.onpointerdown=e=>{const lit=near,[x,y]=pt(e);mv(x,y);dn={x:e.clientX,y:e.clientY,ok:near>=0&&lit==near}};
-  s.onpointermove=e=>mv(...pt(e));
-  s.onpointerup=e=>{if(dn&&dn.ok&&near>=0&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)<12)knock(near);dn=null};
-  s.addEventListener('focusin',e=>{const b=e.target.closest('[data-i]');if(b&&b.matches(':focus-visible')){const i=+b.dataset.i;mv(X(i%5),Y(Math.floor(i/5)))}});
-  s.onkeydown=e=>{const b=e.target.closest('[data-i]');if(b&&(e.key=='Enter'||e.key==' ')){e.preventDefault();knock(+b.dataset.i)}}}},
+   else{nope(KNOCK.every(k=>q.includes(k))?tr('Something clicks. The right trunks, but not the right order.'):tr('Three dull thuds. Only old shirts in there. Begin again.'));setTimeout(()=>{if(panelId=='wall'){busy=0;q=[];dots();pick(-1)}},1200)}};
+  // tapping a trunk lights it up and chooses it, the button knocks
+  $('kb').onclick=()=>knock(sel);
+  s.onpointerdown=e=>{mv(...pt(e));dn=1};
+  s.onpointermove=e=>{if(dn||e.pointerType=='mouse')mv(...pt(e))};
+  s.onpointerup=e=>{if(!dn)return;dn=null;const[x,y]=pt(e);mv(x,y);if(y<138){const l=Math.max(0,Math.min(2,Math.round((x-130)/180)));$('wc').textContent=tr('Sign under the lamp:')+' '+CUPR[l].map(z=>tr(z)).join(', ');return}if(near>=0&&!busy){if(near!=sel)sfx.click();pick(near)}};s.onpointercancel=()=>dn=null;
+  s.addEventListener('focusin',e=>{const b=e.target.closest('[data-i]');if(b&&b.matches(':focus-visible'))mv(...at(+b.dataset.i))});
+  s.onkeydown=e=>{const b=e.target.closest('[data-i]');if(b&&!busy&&(e.key=='Enter'||e.key==' ')){e.preventDefault();const i=+b.dataset.i;i==sel?knock(i):pick(i)}}}},
 mirror:{t:tr('Smile, please'),i:tr('The photographer needs three portraits for your file. Press the shutter at the very moment somebody walks past with the same hat and the same colour as in the frame.'),
  h:[tr('Hat and colour must both match. Many passers-by share only one of them.'),tr('They always walk past in the same order. Count the beat and press just as yours appears.'),tr('Every miss slows them down a little. After a few misses it is comfortably slow.')],
  r(el){const T=[[2,0],[1,1],[0,2]],SP=[700,560,450];let r=0,slow=1,i=0,cur,tm,wait=0;const lists=T.map(([a,b],k)=>[[(a+1)%3,b],[a,(b+1)%3],[(a+2)%3,(b+1)%3],[a,b],[a,(b+2)%3],[(a+2)%3,b],[(a+1)%3,(b+2)%3]]);

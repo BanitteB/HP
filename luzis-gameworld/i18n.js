@@ -1,6 +1,7 @@
 // Language switch. English text is the key; {} (or {1}, {2} to reorder) marks an inserted value.
 {
 const DE={
+"Next up":"Neu",
 "1 to 4 players":"1 bis 4 Spieler","1 to 4 players, 2 teams":"1 bis 4 Spieler, 2 Teams","1 or more players":"Ab 1 Spieler","1 or more players or 2 teams":"Ab 1 Spieler oder 2 Teams","2 or more players":"Ab 2 Spielern","3 or more players":"Ab 3 Spielern","2 teams":"2 Teams","1 player":"1 Spieler",
 "Luzidoku":"Luzidoku",
 "Help me":"Tipp",
