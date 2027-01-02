@@ -51,5 +51,5 @@ window.Room={
   send:p=>tell('live',p),
   leave(){code=null;data=null;v=0;clearTimeout(timer);if(chan&&client)client.removeChannel(chan.c);chan=null}
 };
-Room.ready=test?Promise.resolve(true):/github\.io$/.test(location.hostname)?rpc('luzi_get',{p_code:'AAAA',p_v:0}).then(()=>Room.enabled=true,()=>false):Promise.resolve(false);
+Room.ready=test?Promise.resolve(true):/github\.io$/.test(location.hostname)?(async()=>{for(const ms of[0,1000,3000]){if(ms)await new Promise(r=>setTimeout(r,ms));try{await rpc('luzi_get',{p_code:'AAAA',p_v:0});return Room.enabled=true}catch{}}return false})():Promise.resolve(false);
 }
