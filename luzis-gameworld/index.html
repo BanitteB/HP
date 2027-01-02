@@ -147,7 +147,7 @@ html.noroom :is(#joinHome,#roomCards,[data-a=room],[data-a=room]+h2){display:non
 <main id="party" class="party" hidden><header><button class="btn" id="phome" data-t>All games</button><b id="pname"></b><button class="btn share" aria-label="Teilen / Share" style="order:3;margin-left:auto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.500 7.500 12 3l4.500 4.500M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button><button class="btn" id="prules" data-t style="order:4">Rules</button></header><div id="stage" class="stage"></div><div id="peek"></div></main>
 
 <style>
-#express{height:100%;display:flex;flex-direction:column;background:#0b1f27;color:#fff3e6}
+#express{position:fixed;inset:0;display:flex;flex-direction:column;background:#0b1f27;color:#fff3e6}
 #express header{padding:6px 12px}#express header b{font-size:18px;line-height:1.1;margin:0;order:2}#express .btn{background:#153c47}
 #eframe{flex:1;min-height:0}#eframe iframe{display:block;width:100%;height:100%;border:0}
 </style>

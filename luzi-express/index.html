@@ -106,6 +106,8 @@ svg{display:block}
 @media(max-width:480px){#panel h2{font-size:clamp(21px,6.4vw,27px);hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:14 5 5;overflow-wrap:anywhere}#panel header{gap:10px}}
 #intro{margin:8px 0 14px;max-width:64ch}
 #fb{min-height:1.6em;margin-top:12px;font-weight:700;color:var(--teal)}
+/* the message sticks to the lower edge, so it is always seen and nothing has to scroll */
+#fb:not(:empty){position:sticky;bottom:-22px;background:var(--plum);margin:6px -6px 0;padding:6px 6px 14px;z-index:3}
 #hintbox{margin-top:10px;display:grid;gap:8px;justify-items:start}
 #hintbox p{background:var(--deep);border-radius:6px;padding:8px 14px;max-width:62ch}
 .mid{display:grid;justify-items:center;gap:14px}
@@ -113,13 +115,13 @@ svg{display:block}
 #close{white-space:nowrap;flex:none}
 .lock{display:flex;gap:8px;justify-content:center;background:linear-gradient(#f3c47d,#a9682f);padding:12px;border-radius:12px}
 .lock div{display:grid;justify-items:center}
-.lock b{font:700 38px/54px Limelight,serif;width:52px;text-align:center;background:#0d2029;color:var(--cream);border-radius:4px}
+.lock b{font:700 36px/54px Jost,sans-serif;width:52px;text-align:center;background:#0d2029;color:var(--cream);border-radius:4px}
 .lock button{width:52px;height:44px;border:0;background:none;color:var(--ink);font-size:20px;line-height:1}
 .lock svg{width:46px;height:46px}
 .tk{border:0;background:none;padding:0;transition:transform .15s}.tk svg{width:104px}
 .tk[aria-pressed=true]{transform:translateY(-8px)}.tk[aria-pressed=true] .pap{fill:#ff8a6b}
 .plate{display:grid;grid-template-columns:repeat(6,1fr);width:min(420px,100%);background:#e9c78f;border-radius:10px;padding:12px;gap:4px;color:var(--ink);transition:background .2s}
-.plate i{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:700 clamp(20px,5vw,30px)/1 Limelight,serif}
+.plate i{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:700 clamp(20px,5vw,30px)/1 Jost,sans-serif}
 .plate i{background:var(--c);color:var(--t)}.plate.cov i{background:#e2cf9f}.plate.cov i.open{background:var(--c);color:var(--t);box-shadow:0 0 0 3px #0d2029}
 .note{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}.note b,.dot{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid #0d2029;font:700 24px/1 Limelight,serif}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:18px;align-items:center}
@@ -280,7 +282,7 @@ const EN=LANG=='en',DE={
 "You need sound for this one.": "Für dieses Rätsel brauchst du Ton.",
 "\"Attention, Luzi Express! The Moonfall diamond has been stolen on board. A witness saw the thief wearing spectacles. Detective Luzi, please help!\" You open a case file, and the door to the dining car unlocks.": "«Achtung, Luzi-Express! An Bord wurde der Moonfall-Diamant gestohlen. Laut einem Zeugen trug die gesuchte Person eine Brille. Detektivin Luzi, bitte helfen Sie uns!» Du legst eine Fallakte an, und die Tür zum Speisewagen geht auf.",
 "A table for six": "Ein Tisch für sechs",
-"Nobody talks to Luzi on an empty stomach. Seat all six guests where they are happy. Tap a guest to hear about them, work out what they need, and drag them to their place.": "Mit leerem Magen redet niemand mit Luzi. Gib allen sechs Gästen einen Platz, an dem sie sich wohlfühlen. Tippe einen Gast an, finde heraus, was er braucht, und ziehe ihn an seinen Platz.",
+"Nobody talks to Luzi on an empty stomach. Seat all six guests where they are happy. Tap a guest to hear about them, work out what they need, then drag them to their place or tap it.": "Mit leerem Magen redet niemand mit Luzi. Gib allen sechs Gästen einen Platz, an dem sie sich wohlfühlen. Tippe einen Gast an, finde heraus, was er braucht, und ziehe ihn an seinen Platz oder tippe den Platz an.",
 "Ask yourself what each guest needs most: warmth, light, music, a view, privacy or speed.": "Überlege, was jeder Gast am meisten braucht: Wärme, Licht, Musik, Aussicht, Ruhe vor Blicken oder schnelles Essen.",
 "The Colonel is cold, so he belongs by the stove. The Baron wants to hide, and tired eyes need the chandelier.": "Der Oberst friert, also gehört er an den Ofen. Der Baron will sich verstecken, und müde Augen brauchen den Kronleuchter.",
 "Miss Pennywhistle: window. Dr Moss: chandelier. Colonel Brisk: stove. Baron Quill: dark alcove. Madame Orlova: piano. Mr Tock: kitchen.": "Miss Pennywhistle: Fenster. Dr. Moss: Kronleuchter. Oberst Brisk: Ofen. Baron Quill: dunkle Nische. Madame Orlova: Klavier. Herr Tock: Küche.",
@@ -300,7 +302,7 @@ const EN=LANG=='en',DE={
 "The door swings open. Cold air, a smell of leather, and no light at all.": "Die Tür schwingt auf. Kalte Luft, der Geruch von Leder und überhaupt kein Licht.",
 "The four faces look unimpressed. Not that.": "Die vier Gesichter schauen unbeeindruckt. Das ist es nicht.",
 "Knock on this trunk": "An diesen Koffer klopfen",
-"Tap a trunk to shine the torch on it.": "Tippe einen Koffer an, um ihn zu beleuchten.",
+"Move the torch over the trunks or tap one.": "Bewege die Taschenlampe über die Koffer oder tippe einen an.",
 "Sign under the lamp:": "Schild unter der Lampe:",
 "Chalk mark:": "Kreidezeichen:",
 "You have already knocked on this one. Choose another trunk.": "Hier hast du schon geklopft. Wähle einen anderen Koffer.",
@@ -325,7 +327,7 @@ const EN=LANG=='en',DE={
 "Got it!": "Im Kasten!",
 "Blurred! They walk a little slower for you now.": "Verwackelt! Sie gehen jetzt etwas langsamer für dich.",
 "The secret stops": "Die geheimen Halte",
-"The train made stops tonight that are on no timetable. The stations light up one after another. Trace the same route with your finger or mouse, or tap the stations in order.": "Der Zug hat heute Nacht an Orten gehalten, die in keinem Fahrplan stehen. Die Bahnhöfe leuchten nacheinander auf. Fahre dieselbe Strecke mit dem Finger oder der Maus nach oder tippe die Bahnhöfe der Reihe nach an.",
+"The train made stops tonight that are on no timetable. Watch which stations light up, then tap them in the same order.": "Der Zug hat heute Nacht an Orten gehalten, die in keinem Fahrplan stehen. Schau, welche Bahnhöfe aufleuchten, und tippe sie in derselben Reihenfolge an.",
 "Say the route out loud as a shape: across, back, across.": "Sag dir die Strecke laut als Form vor: hinüber, zurück, hinüber.",
 "You can replay the route as often as you like before you begin.": "Du kannst dir die Strecke beliebig oft zeigen lassen, bevor du beginnst.",
 "Number the stations clockwise from the top, 1 to 7. This route is ": "Nummeriere die Bahnhöfe von oben im Uhrzeigersinn, 1 bis 7. Diese Strecke ist ",
@@ -673,7 +675,7 @@ const NODES=[0,1,2,3,4,5,6].map(i=>{const a=-Math.PI/2+i*Math.PI*2/7;return[Math
 const CLUES=[['radio',tr('From the wireless: the thief was wearing spectacles. ')],['wall',tr('From the wardrobe trunk: a single left glove, its fingers stained with ink.')],['tears',tr('From the safe: a ticket to Port Sable, the harbour at the end of the line.')]];
 
 /* ---------- puzzle helpers ---------- */
-const fb=t=>{$('fb').textContent=t||'';if(t)$('fb').scrollIntoView({block:'nearest'})};
+const fb=t=>{$('fb').textContent=t||''};
 const nope=t=>{sfx.no();fb(t);const b=$('body');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')};
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 let fresh=new Set;
@@ -750,7 +752,7 @@ radio:{t:tr('The wireless on the shelf'),i:tr('Somewhere in all this noise there
   let g=null;el.onpointerdown=e=>{const k=e.target.closest('[data-k]');if(k){g={i:+k.dataset.k,p:e.clientX-e.clientY};turn(g.i,0);try{k.setPointerCapture(e.pointerId)}catch(_){}}};
   el.onpointermove=e=>{if(!g||over)return;const q=e.clientX-e.clientY,n=Math.trunc((q-g.p)/22);if(n){g.p+=n*22;turn(g.i,n)}};el.onpointerup=el.onpointercancel=()=>g=null;
   return()=>{clearInterval(loop);try{nz.stop();o1.stop()}catch(e){}}}},
-plants:{t:tr('A table for six'),i:tr('Nobody talks to Luzi on an empty stomach. Seat all six guests where they are happy. Tap a guest to hear about them, work out what they need, and drag them to their place.'),
+plants:{t:tr('A table for six'),i:tr('Nobody talks to Luzi on an empty stomach. Seat all six guests where they are happy. Tap a guest to hear about them, work out what they need, then drag them to their place or tap it.'),
  h:[tr('Ask yourself what each guest needs most: warmth, light, music, a view, privacy or speed.'),tr('The Colonel is cold, so he belongs by the stove. The Baron wants to hide, and tired eyes need the chandelier.'),tr('Miss Pennywhistle: window. Dr Moss: chandelier. Colonel Brisk: stove. Baron Quill: dark alcove. Madame Orlova: piano. Mr Tock: kitchen.')],
  r(el){let sel=null,g=null;const at=keep('plants',{});
   el.innerHTML=`<div class="mid" style="gap:10px"><div id="gh" style="width:min(100%,62vh)"></div><p class="sheet" id="nt" style="width:100%" aria-live="polite"></p><div id="tray"></div></div>`;
@@ -777,19 +779,19 @@ lock:{t:tr('A lock with four faces'),i:tr('Four wheels, and above each one a sma
  r(el){lockUI(el,4,LOCKP.map(p=>svg('-50 -134 100 138',PL[p].a,`role="img" aria-label="${PL[p].n}"`)),c=>c==CODE2?win('lock',tr('The door swings open. Cold air, a smell of leather, and no light at all.')):nope(tr('The four faces look unimpressed. Not that.')))}},
 wall:{t:tr('Chalk marks in the dark'),i:tr('A porter\'s rule is nailed to the shelf: "Every lamp has a trunk with the same chalk mark. Knock on all three. Begin with the lamp that has the least oil."'),
  h:[tr('Tap the trunks one by one. Each has a chalk mark. Then look closely at the signs under the three lamps.'),tr('Both the sign and its colour must match a lamp. Knock on those three trunks, and begin with the lamp that holds the least oil.'),tr('Red eye, gold key, white hat.')],
- r(el){let q=[],near=-1,sel=-1,dn=null,busy=0;const seen=keep('wall',[]),X=c=>76+c*118,Y=r=>176+r*84,at=i=>[X(i%5),Y(Math.floor(i/5))],w=x=>[0,1,2].map(i=>glassCup(i,130+i*180,76,.9,'pc',x)).join('');
+ r(el){let q=[],near=-1,sel=-1,dn=null,busy=0,lx=-300,ly=0;const X=c=>76+c*118,Y=r=>176+r*84,at=i=>[X(i%5),Y(Math.floor(i/5))],w=x=>[0,1,2].map(i=>glassCup(i,130+i*180,76,.9,'pc',x)).join('');
   el.innerHTML=`<div class="mid" style="gap:10px">${svg('0 0 620 400',R(0,0,620,400,'#071419',8)+R(60,4,500,126,'#0d2029',50)+`<g id="cups">${w('')}</g>`+CUPR.map(([a,c],i)=>R(130+i*180-31,101,62,35,'#dfb15f',4)+R(130+i*180-29,103,58,31,'#06141a',3)+G(130+i*180,119,.78,IC[a](RUNE[c]))).join('')
-   +STONES.map(([a,c],i)=>`<g class="stoneb" data-i="${i}" role="button" tabindex="0" aria-label="${tr('Trunk')} ${i+1}"><path d="M${24+i%5*118} ${138+Math.floor(i/5)*84}h100q8 0 8 8v60q0 8-8 8h-100q-8 0-8-8v-60q0-8 8-8z" fill="${['#4d2c22','#4a1a24','#1d3b45'][(i*2+Math.floor(i/5))%3]}"/>${[14,78].map(k=>R(24+i%5*118+k,138+Math.floor(i/5)*84,9,76,'#0d1a20',0,'opacity=".55" pointer-events="none"')).join('')}<g id="ru${i}" opacity="0" pointer-events="none">${C(...at(i),33,'#06141a')}${G(...at(i),1.35,IC[a](RUNE[c]))}</g><g id="kn${i}" pointer-events="none"></g></g>`).join('')
-   +`<rect id="fr" width="118" height="84" rx="10" fill="none" stroke="#ffd9a0" stroke-width="6" x="-300" y="0" pointer-events="none"/><circle id="lt" r="105" cx="-200" cy="0" fill="url(#gGlow)" opacity=".28" pointer-events="none"/><g id="wd" pointer-events="none" transform="translate(560 352)">${wand}</g>`,'class="big" id="ws" style="touch-action:pan-y"')}
+   +STONES.map(([a,c],i)=>`<g class="stoneb" data-i="${i}" role="button" tabindex="0" aria-label="${tr('Trunk')} ${i+1}"><path d="M${24+i%5*118} ${138+Math.floor(i/5)*84}h100q8 0 8 8v60q0 8-8 8h-100q-8 0-8-8v-60q0-8 8-8z" fill="${['#4d2c22','#4a1a24','#1d3b45'][(i*2+Math.floor(i/5))%3]}"/>${[14,78].map(k=>R(24+i%5*118+k,138+Math.floor(i/5)*84,9,76,'#0d1a20',0,'opacity=".55" pointer-events="none"')).join('')}<g id="ru${i}" opacity="0" style="display:none" pointer-events="none">${C(...at(i),33,'#06141a')}${G(...at(i),1.35,IC[a](RUNE[c]))}</g><g id="kn${i}" pointer-events="none"></g></g>`).join('')
+   +`<rect id="fr" width="118" height="84" rx="10" fill="none" stroke="#ffd9a0" stroke-width="6" x="-300" y="0" pointer-events="none"/><circle id="lt" r="105" cx="-200" cy="0" fill="url(#gGlow)" opacity=".28" pointer-events="none"/><g id="wd" pointer-events="none" transform="translate(560 352)">${wand}</g>`,'class="big" id="ws" style="touch-action:none;max-width:calc((100dvh - 330px)*1.55);min-width:min(100%,290px)"')}
    <p id="wc" aria-live="polite" style="min-height:1.5em;text-align:center"></p><button class="btn" id="kb" disabled>${tr('Knock on this trunk')}</button><div class="wrap" id="kn" style="min-height:34px" role="img" aria-label="${tr('Knocks so far')}"></div></div>`;
   const s=$('ws'),pt=e=>{const m=s.getScreenCTM();return[(e.clientX-m.e)/m.a,(e.clientY-m.f)/m.d]},
-  // marks that have been found stay faintly visible, the chosen trunk is always clear
-  light=()=>STONES.forEach((_,i)=>{const[a,b]=at(i),d=Math.hypot(a-lx,b-ly),o=i==sel?1:Math.max(seen.includes(i)?.45:0,Math.min(1,1.35-d/75));$('ru'+i).setAttribute('opacity',Math.max(0,o).toFixed(2));if(o>.8&&!seen.includes(i))seen.push(i)}),
+  // a mark shows only while the torch is on it, everything else is dark again
+  light=()=>STONES.forEach((_,i)=>{const[a,b]=at(i),o=Math.max(0,Math.min(1,1.4-Math.hypot(a-lx,b-ly)/58)),g=$('ru'+i);g.setAttribute('opacity',o.toFixed(2));g.style.display=o>.03?'':'none'}),
   dots=()=>{$('kn').innerHTML=[0,1,2].map(i=>svg('-20 -20 40 40',C(0,0,14,i<q.length?'#ffd9a0':'#8a2b3a')+(i<q.length?`<text y="7" text-anchor="middle" font-size="20" font-weight="700" fill="#0d2029">${i+1}</text>`:''),'width="34"')).join('');
    STONES.forEach((_,i)=>{const k=q.indexOf(i),[a,b]=at(i);$('kn'+i).innerHTML=k<0?'':C(a+42,b-26,14,'#ffd9a0')+`<text x="${a+42}" y="${b-19}" text-anchor="middle" font-size="20" font-weight="700" fill="#0d2029">${k+1}</text>`})},
-  pick=i=>{sel=i;const[a,b]=i<0?[-300,0]:at(i);$('fr').setAttribute('x',a-59);$('fr').setAttribute('y',b-42);$('kb').disabled=i<0||busy;$('wc').textContent=i<0?tr('Tap a trunk to shine the torch on it.'):tr('Chalk mark:')+' '+STONES[i].map(x=>tr(x)).join(', ');if(i>=0&&!seen.includes(i))seen.push(i);light()},
+  pick=i=>{sel=i;const[a,b]=i<0?[-300,0]:at(i);$('fr').setAttribute('x',a-59);$('fr').setAttribute('y',b-42);$('kb').disabled=i<0||busy;$('wc').textContent=i<0?tr('Move the torch over the trunks or tap one.'):tr('Chalk mark:')+' '+STONES[i].map(x=>tr(x)).join(', ');i<0?mv(-300,0):mv(a,b)},
   mv=(x,y)=>{lx=x;ly=y;$('wd').setAttribute('transform',`translate(${x-66} ${y+64})`);$('lt').setAttribute('cx',x);$('lt').setAttribute('cy',y);near=-1;let best=70;STONES.forEach((_,i)=>{const[a,b]=at(i),d=Math.hypot(a-x,b-y);if(d<best){best=d;near=i}});light()};
-  let lx=-300,ly=0;dots();pick(-1);
+  dots();pick(-1);
   const knock=i=>{if(busy||i<0)return;if(q.includes(i))return fb(tr('You have already knocked on this one. Choose another trunk.'));q.push(i);sfx.knock();dots();
    if(q.length<3)return fb(q.length==1?tr('Knock, knock. Two more trunks.'):tr('Knock, knock. One more trunk.'));
    busy=1;$('kb').disabled=true;
@@ -797,7 +799,7 @@ wall:{t:tr('Chalk marks in the dark'),i:tr('A porter\'s rule is nailed to the sh
    else{nope(KNOCK.every(k=>q.includes(k))?tr('Something clicks. The right trunks, but not the right order.'):tr('Three dull thuds. Only old shirts in there. Begin again.'));setTimeout(()=>{if(panelId=='wall'){busy=0;q=[];dots();pick(-1)}},1200)}};
   // tapping a trunk lights it up and chooses it, the button knocks
   $('kb').onclick=()=>knock(sel);
-  s.onpointerdown=e=>{mv(...pt(e));dn=1};
+  s.onpointerdown=e=>{try{s.setPointerCapture(e.pointerId)}catch(_){}mv(...pt(e));dn=1};
   s.onpointermove=e=>{if(dn||e.pointerType=='mouse')mv(...pt(e))};
   s.onpointerup=e=>{if(!dn)return;dn=null;const[x,y]=pt(e);mv(x,y);if(y<138){const l=Math.max(0,Math.min(2,Math.round((x-130)/180)));$('wc').textContent=tr('Sign under the lamp:')+' '+CUPR[l].map(z=>tr(z)).join(', ');return}if(near>=0&&!busy){if(near!=sel)sfx.click();pick(near)}};s.onpointercancel=()=>dn=null;
   s.addEventListener('focusin',e=>{const b=e.target.closest('[data-i]');if(b&&b.matches(':focus-visible'))mv(...at(+b.dataset.i))});
@@ -812,10 +814,10 @@ mirror:{t:tr('Smile, please'),i:tr('The photographer needs three portraits for y
   $('stop').onclick=()=>{if(wait)return;wait=1;clearTimeout(tm);if(cur[0]==T[r][0]&&cur[1]==T[r][1]){r++;sfx.chime(r*2);if(r==3){$('pg').innerHTML=T.map(()=>svg('-20 -20 40 40',IC.star('#ff8a6b'),'width="34"')).join('');return win('mirror',tr('Three perfect portraits. The photographer switches on the lights of the route map for you.'))}fb(tr('Got it!'));}else{slow=Math.min(1.6,slow*1.12);nope(tr('Blurred! They walk a little slower for you now.'))}
    tm=setTimeout(()=>{if(panelId!='mirror')return;wait=0;i=r;st();tick()},1100)};
   return()=>clearTimeout(tm)}},
-trace:{t:tr('The secret stops'),i:tr('The train made stops tonight that are on no timetable. The stations light up one after another. Trace the same route with your finger or mouse, or tap the stations in order.'),
+trace:{t:tr('The secret stops'),i:tr('The train made stops tonight that are on no timetable. Watch which stations light up, then tap them in the same order.'),
  h:[tr('Say the route out loud as a shape: across, back, across.'),tr('You can replay the route as often as you like before you begin.'),()=>tr('Number the stations clockwise from the top, 1 to 7. This route is ')+(PZ.trace.now||[]).map(x=>x+1).join(', ')+'.'],
  r(el){const SEQ=[[2,5,0,4],[1,4,6,3,0],[3,6,1,5,3,0,4]];let r=0,got=[],live=false,down=false,tm=[];
-  el.innerHTML=`<div class="mid">${svg('-290 -290 580 580',C(0,0,284,'#0d2f3a')+C(0,0,284,'none','stroke="#dfb15f" stroke-width="8"')+C(0,0,230,'none','stroke="#8a2b3a" stroke-width="2" stroke-dasharray="4 12"')+P('M-250-90Q-120-150-40-40T120 40 250 110','none','stroke="#1d5566" stroke-width="26" stroke-linecap="round"')+[[-90,60],[-60,84],[40,-90],[72,-70],[10,120]].map(([x,y])=>P(`M${x-22} ${y+16}L${x} ${y-18} ${x+22} ${y+16}Z`,'#1a4654')).join('')+'<g id="ln"></g>'+NODES.map(([x,y],i)=>`<g data-i="${i}" role="button" tabindex="0" aria-label="${tr('Station')} ${i+1}" style="cursor:pointer" transform="translate(${x} ${y})">${C(0,0,48,'transparent')}<g id="st${i}">${G(0,0,1.5,IC.dot('#6f98a0'))}</g></g>`).join(''),'class="big" id="sm" style="max-width:min(480px,62vh)"')}<button class="btn" id="rep">${tr('Show the route again')}</button></div>`;
+  el.innerHTML=`<div class="mid">${svg('-290 -290 580 580',C(0,0,284,'#0d2f3a')+C(0,0,284,'none','stroke="#dfb15f" stroke-width="8"')+C(0,0,230,'none','stroke="#8a2b3a" stroke-width="2" stroke-dasharray="4 12"')+P('M-250-90Q-120-150-40-40T120 40 250 110','none','stroke="#1d5566" stroke-width="26" stroke-linecap="round"')+[[-90,60],[-60,84],[40,-90],[72,-70],[10,120]].map(([x,y])=>P(`M${x-22} ${y+16}L${x} ${y-18} ${x+22} ${y+16}Z`,'#1a4654')).join('')+'<g id="ln"></g>'+NODES.map(([x,y],i)=>`<g data-i="${i}" role="button" tabindex="0" aria-label="${tr('Station')} ${i+1}" style="cursor:pointer" transform="translate(${x} ${y})">${C(0,0,48,'transparent')}<g id="st${i}">${G(0,0,1.5,IC.dot('#6f98a0'))}</g></g>`).join(''),'class="big" id="sm" style="max-width:min(480px,100dvh - 385px);min-width:min(100%,200px)"')}<button class="btn" id="rep">${tr('Show the route again')}</button></div>`;
   const lit=(i,on,c='#ffd9a0')=>{$('st'+i).innerHTML=(on?C(0,0,46,'url(#gTeal)'):'')+G(0,0,on?1.9:1.5,IC.dot(on?c:'#6f98a0'))};
   const ln=(a,c='#ffd9a0')=>$('ln').innerHTML=a.length>1?L('M'+a.map(i=>NODES[i].join(' ')).join('L'),c,7):'';
   const clear=()=>{tm.forEach(clearTimeout);tm=[];NODES.forEach((_,i)=>lit(i,0));ln([])};
@@ -875,7 +877,7 @@ order:{t:tr('Five bottles, one poison'),i:tr('The thief peeled the labels off, a
 tears:{t:tr('The safe on the scales'),i:tr('This safe has no key and no numbers, only three hooks for three bags of coins. How many coins go into each bag is engraved in the door.'),
  h:[tr('Start with a small number in the left bag and work out the other two from it. Then count all the coins.'),tr('With two coins on the left you would need four in the middle and eight on the right. That makes only fourteen, so the left bag needs a little more.'),tr('Left 3, middle 5, right 10.')],
  r(el){const Q=[tr('Eighteen coins will move me, not one less.'),tr('The middle bag holds two more than the left, no guess.'),tr('The right one holds twice what the middle can hold.'),tr('Weigh them well, dear Luzi, and watch me unfold.')],n=keep('tears',[0,0,0]),NM=[tr('Left'),tr('Middle'),tr('Right')],V=sack;
-  el.innerHTML=`<div class="mid"><p class="sheet">${Q.join('<br>')}</p><div class="trio">${NM.map((q,i)=>`<div class="mid" style="gap:8px">${svg('0 0 120 184',`<clipPath id="tv${i}"><path d="${V}"/></clipPath><path d="${V}" fill="#a07a5c"/><g clip-path="url(#tv${i})"><rect id="tl${i}" width="120" height="184" y="180" fill="#dfa53a"/></g><path d="${V}" fill="none" stroke="#f6ead2" stroke-width="4"/>${L('M36 40Q60 52 84 40','#8a2b3a',8)}<text id="tn${i}" x="60" y="140" text-anchor="middle" font-size="44" font-weight="700" fill="#fff" stroke="#0b1f27" stroke-width="6" paint-order="stroke" font-family="Limelight,serif">0</text>`,`style="width:min(130px,100%)" role="img" aria-label="${tr('Bag')}: ${q}"`)}<b>${q}</b><div style="display:flex;gap:8px"><button class="ghost" data-m="${i}" aria-label="${tr('Bag')}: ${q}, −1" style="width:46px;padding:0;font-size:24px">−</button><button class="ghost" data-p="${i}" aria-label="${tr('Bag')}: ${q}, +1" style="width:46px;padding:0;font-size:24px">+</button></div></div>`).join('')}</div><p id="sum" style="font-weight:700">0${tr(' coins')}${tr(' in all')}</p><button class="btn" id="setv">${tr('Hang the bags on the hooks')}</button></div>`;
+  el.innerHTML=`<div class="mid"><p class="sheet">${Q.join('<br>')}</p><div class="trio">${NM.map((q,i)=>`<div class="mid" style="gap:8px">${svg('0 0 120 184',`<clipPath id="tv${i}"><path d="${V}"/></clipPath><path d="${V}" fill="#a07a5c"/><g clip-path="url(#tv${i})"><rect id="tl${i}" width="120" height="184" y="180" fill="#dfa53a"/></g><path d="${V}" fill="none" stroke="#f6ead2" stroke-width="4"/>${L('M36 40Q60 52 84 40','#8a2b3a',8)}<text id="tn${i}" x="60" y="140" text-anchor="middle" font-size="44" font-weight="700" fill="#fff" stroke="#0b1f27" stroke-width="6" paint-order="stroke" font-family="Jost,sans-serif">0</text>`,`style="width:min(130px,100%)" role="img" aria-label="${tr('Bag')}: ${q}"`)}<b>${q}</b><div style="display:flex;gap:8px"><button class="ghost" data-m="${i}" aria-label="${tr('Bag')}: ${q}, −1" style="width:46px;padding:0;font-size:24px">−</button><button class="ghost" data-p="${i}" aria-label="${tr('Bag')}: ${q}, +1" style="width:46px;padding:0;font-size:24px">+</button></div></div>`).join('')}</div><p id="sum" style="font-weight:700">0${tr(' coins')}${tr(' in all')}</p><button class="btn" id="setv">${tr('Hang the bags on the hooks')}</button></div>`;
   const sum=()=>n[0]+n[1]+n[2];
   const paint=()=>{[0,1,2].forEach(i=>{$('tn'+i).textContent=n[i];$('tl'+i).setAttribute('y',180-(n[i]?n[i]*10+8:0))});$('sum').textContent=sum()+(sum()==1?tr(' coin'):tr(' coins'))+tr(' in all')};paint();
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;
