@@ -25,6 +25,12 @@ dog:{name:'Luzi Dog',col:'#3f7d5a',ink:'#fff3e6',line:'Marbles, cards and a part
   view(){return Dog.view(S.d,0,esc)+(S.d.over>=0?B('again',_('Play again'),'go'):'')},
   on:{...Object.fromEntries(['dc','dg','dv','dm','dto'].map(k=>[k,v=>Dog.on[k](S.d,0,v)])),again(){GAMES.dog.start()}},
   tick(){if(Dog.waits(S.d))return[1000,()=>Dog.bot(S.d)]}},
+ten:{name:'Luzi Phases',col:'#2c5f9e',ink:'#fff3e6',line:'Collect sets and runs, ten phases',who:'1 to 6 players',min:0,solo:1,
+  opts:{n:['How many Luzis against you?',[[2,'2'],[1,'1'],[3,'3']]],r:['How long?',[[10,'All ten phases'],[5,'Short, five phases'],[3,'Very short, three phases']]]},
+  start(){S.p=[_('You'),'Luza','Luzo','Luzette'].slice(0,S.o.n+1);S.d=Ten.newTen(S.p,S.p.map((x,i)=>i?1:0),S.o.r);S.step='play'},
+  view(){return Ten.view(S.d,0,esc)+(S.d.step==='end'?B('again',_('Play again'),'go'):'')},
+  on:{...Object.fromEntries(Ten.keys.map(k=>[k,v=>Ten.on[k](S.d,0,v)])),again(){GAMES.ten.start()}},
+  tick(){if(Ten.waits(S.d))return[S.d.step==='draw'?900:1100,()=>Ten.bot(S.d)]}},
 train:{name:'The Luzi Express',col:'#0f2a38',ink:'#fff3e6',line:'Escape room: who stole the diamond?',who:'1 or more players'},
 codes:{name:'Luzi Codes',col:'#4a4fa3',ink:'#fff',line:'One clue, many words',who:'1 or more players or 2 teams',min:0,
   opts:{m:['How hard?',[['solo','Easy'],['fast','Hard']]]},  // teams play on several phones, see online.js
@@ -106,7 +112,7 @@ function setup(k){
   const g=GAMES[k],o={};S={g:k,step:'setup',o};
   for(const[n,[,l]]of Object.entries(g.opts||{}))o[n]=l[0][0];
   if(k==='act')o.t=60;
-  $('peek').innerHTML='';$('stage').innerHTML=luzi(k)+`<ol class="steps">${rules(k)}</ol>`+(k==='dog'?`<button class="btn" data-legend>${_('What do the cards do?')}</button>`:'')+(k==='train'||g.one?'':B('room',k==='codes'?_('With others: on several phones'):_('Play on several phones'),k==='codes'?'go':''))+(g.one?'':`<h2>${k==='codes'?_('Alone on this phone'):g.solo?_('Or against Luzis'):_('Or on this one phone')}</h2>`)+(g.min?`<h2>${_('Who is playing?')}</h2><ul id="people"></ul>${B('add',_('Add a player'))}`:'')+
+  $('peek').innerHTML='';$('stage').innerHTML=luzi(k)+`<ol class="steps">${rules(k)}</ol>`+(k==='dog'?`<button class="btn" data-legend>${_('What do the cards do?')}</button>`:'')+(k==='ten'?`<button class="btn" data-phases>${_('All phases')}</button>`:'')+(k==='train'||g.one?'':B('room',k==='codes'?_('With others: on several phones'):_('Play on several phones'),k==='codes'?'go':''))+(g.one?'':`<h2>${k==='codes'?_('Alone on this phone'):g.solo?_('Or against Luzis'):_('Or on this one phone')}</h2>`)+(g.min?`<h2>${_('Who is playing?')}</h2><ul id="people"></ul>${B('add',_('Add a player'))}`:'')+
    Object.entries(g.opts||{}).map(([n,[t,l]])=>`<fieldset><legend>${_(t)}</legend><div class="seg">${l.map(([v,x])=>`<label><input type="radio" id="o${n}${v}" name="o${n}" value="${v}" ${v===o[n]?'checked':''}><span>${/^[\d×]+$/.test(x)?x:_(x)}</span></label>`).join('')}</div></fieldset>`).join('')+B('begin',_('Let’s play'),'go');
   if(g.min){const a=(store.get(NK)||[]).slice(0,16);while(a.length<g.min)a.push('');people(a)}
   $('prules').hidden=true;open(g);
@@ -118,7 +124,7 @@ let ticker=0,botT=0;
 function render(){
   clearInterval(ticker);clearTimeout(botT);store.set(KEY,S);const g=GAMES[S.g];$('prules').hidden=false;
   $('stage').innerHTML=g.view();
-  $('peek').innerHTML=g.one||/dog|codes|draw/.test(S.g)?'':luzi(S.g)+`<p>${_(SAYS[quip])}</p>`;g.after?.();
+  $('peek').innerHTML=g.one||/dog|codes|draw|ten/.test(S.g)?'':luzi(S.g)+`<p>${_(SAYS[quip])}</p>`;g.after?.();
   const t=g.tick?.(),was=S;if(t)botT=setTimeout(()=>{if(S===was){t[1]();render()}},t[0]);
   if(S.step==='run'){g.time();if(S.step==='run')ticker=setInterval(()=>g.time(),250)}
 }

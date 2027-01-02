@@ -31,6 +31,10 @@ dog:{min:2,max:4,opts:{t:['Teams',[['vs','Against each other'],['co','Together']
   view:(S,me)=>Dog.view(S.d,me,esc)+(S.d.over>=0?B('start',_('Play again'),'go')+B('lobby',_('Back to the room')):''),
   on:Object.fromEntries(['dc','dg','dv','dm','dto'].map(k=>[k,(S,me,v)=>Dog.on[k](S.d,me,v)])),
   tick(S){if(!Dog.waits(S.d))return;const t=S.d.tick;return[1100,s=>s.d.tick===t?Dog.bot(s.d):false]}},
+ten:{min:2,max:6,opts:{r:['How long?',[[10,'All ten phases'],[5,'Short, five phases'],[3,'Very short, three phases']]]},
+  start(S,o){S.d=Ten.newTen(S.p,S.p.map(()=>0),o.r);S.step='play'},
+  view:(S,me)=>Ten.view(S.d,me,esc)+(S.d.step==='end'?B('start',_('Play again'),'go')+B('lobby',_('Back to the room')):''),
+  on:Object.fromEntries(Ten.keys.map(k=>[k,(S,me,v)=>Ten.on[k](S.d,me,v)]))},
 codes:{min:2,max:12,
   start(S){S.n=(S.n??-1)+1;S.co=S.p.length<4;
     const seen=new Set,ids=shuffle(range(172)).filter(i=>{const k=['de','en'].map(l=>l+LZ.word(i,l));if(k.some(x=>seen.has(x)))return false;k.forEach(x=>seen.add(x));return true}).slice(0,25);
@@ -116,7 +120,7 @@ det:{min:2,max:14,
 
 // ---------- pages ----------
 const SITE=Share.site;
-function begin(d){const g=ON[d.g],o={};for(const[k,[,l]]of Object.entries(g.opts||{}))o[k]=d.o[d.g]?.[k]??l[0][0];const old=d.S&&d.S.g===d.g&&d.g!=='dog'&&d.S.p.join()===d.p.join()?d.S:{};d.S={...old,z:2,g:d.g,p:d.p.slice(),o};g.start(d.S,o)}
+function begin(d){const g=ON[d.g],o={};for(const[k,[,l]]of Object.entries(g.opts||{}))o[k]=d.o[d.g]?.[k]??l[0][0];const old=d.S&&d.S.g===d.g&&d.g!=='dog'&&d.g!=='ten'&&d.S.p.join()===d.p.join()?d.S:{};d.S={...old,z:2,g:d.g,p:d.p.slice(),o};g.start(d.S,o)}
 function entry(){
   $('oname').textContent=_('Game room');
   if(!Room.enabled)return st.innerHTML=Luzi.pic('plain')+`<h2>${_('Rooms are almost ready')}</h2><p>${_('Playing on several phones works on the website as soon as the room service is switched on.')}</p><p><a href="${SITE}">${SITE.slice(8)}</a></p>`;
@@ -125,7 +129,7 @@ function entry(){
 }
 function lobby(R){
   const g=ON[R.g],n=R.p.length,big=n>g.max;
-  st.innerHTML=`<p>${_('Room code')}</p><h2 class="big roomcode">${Room.code}</h2><p>${_('Send this link to everyone who wants to play:')}</p><div class="sharebox">${Share.box()}</div><h2>${_`In the room: ${n}`}</h2><p>${R.p.map(n=>`${esc(n)} <small>${LN[R.pl?.[n]]||''}</small>`).join(', ')}</p><p>${_('Your language:')}</p>${langs()}${/^(codes|act)$/.test(R.g)&&n>=g.min&&!big?(n<4?`<p>${R.g==='codes'?_('You all play as one team against Luzo, the computer.'):_('You all play as one team.')}</p>`:`<h2>${_('Teams')}</h2>${teamBox(['Team Lu','Team Zi'],halves(n),R.p,R.p.indexOf(name))}`):''}${mixed()?`<p><small>${_('You play in two languages. Typed clues are translated with Wiktionary and MyMemory.')}</small></p>`:''}<label for="gsel">${_('Game')}</label><select id="gsel">${Object.keys(ON).map(k=>`<option value="${k}" ${k===R.g?'selected':''}>${esc(nameOf(GAMES[k]))}</option>`).join('')}</select>${Object.entries(g.opts||{}).map(([k,[t,l]])=>`<fieldset><legend>${_(t)}</legend><div class="seg">${l.map(([v,x])=>`<label><input type="radio" name="r${k}" id="r${k}${v}" data-o="${k}" value="${v}" ${(R.o[R.g]?.[k]??l[0][0])===v?'checked':''}><span>${/\d/.test(x)?x:_(x)}</span></label>`).join('')}</div></fieldset>`).join('')}${n<g.min?`<p class="wait">${_`This game needs ${g.min} players or more.`}</p>`:big?`<p class="wait">${_`This game is for ${g.max} players at most.`}</p>`:B('start',_('Start the game'),'go')}<ol class="steps">${rules(R.g)}</ol>`;
+  st.innerHTML=`<p>${_('Room code')}</p><h2 class="big roomcode">${Room.code}</h2><p>${_('Send this link to everyone who wants to play:')}</p><div class="sharebox">${Share.box()}</div><h2>${_`In the room: ${n}`}</h2><p>${R.p.map(n=>`${esc(n)} <small>${LN[R.pl?.[n]]||''}</small>`).join(', ')}</p><p>${_('Your language:')}</p>${langs()}${/^(codes|act)$/.test(R.g)&&n>=g.min&&!big?(n<4?`<p>${R.g==='codes'?_('You all play as one team against Luzo, the computer.'):_('You all play as one team.')}</p>`:`<h2>${_('Teams')}</h2>${teamBox(['Team Lu','Team Zi'],halves(n),R.p,R.p.indexOf(name))}`):''}${mixed()?`<p><small>${_('You play in two languages. Typed clues are translated with Wiktionary and MyMemory.')}</small></p>`:''}<label for="gsel">${_('Game')}</label><select id="gsel">${Object.keys(ON).map(k=>`<option value="${k}" ${k===R.g?'selected':''}>${esc(nameOf(GAMES[k]))}</option>`).join('')}</select>${Object.entries(g.opts||{}).map(([k,[t,l]])=>`<fieldset><legend>${_(t)}</legend><div class="seg">${l.map(([v,x])=>`<label><input type="radio" name="r${k}" id="r${k}${v}" data-o="${k}" value="${v}" ${(R.o[R.g]?.[k]??l[0][0])===v?'checked':''}><span>${/^\d+$/.test(x)?x:_(x)}</span></label>`).join('')}</div></fieldset>`).join('')}${n<g.min?`<p class="wait">${_`This game needs ${g.min} players or more.`}</p>`:big?`<p class="wait">${_`This game is for ${g.max} players at most.`}</p>`:B('start',_('Start the game'),'go')}<ol class="steps">${rules(R.g)}</ol>`;
 }
 function render(){
   clearTimeout(timer);clearInterval(clock);if($('online').hidden&&$('game').hidden)return;
@@ -150,7 +154,7 @@ function render(){
   const t=G.tick?.(S,me);if(t)timer=setTimeout(()=>Room.act(d=>d.S&&d.S.g===S.g?t[1](d.S):false).then(ok=>{if(!ok)render()}),Math.max(t[0],50)+(me>0?me*350:0));
 }
 let step='';
-Room.on=()=>{const R=Room.data,s=(R?.g||'')+(R?.S?.step||'')+(R?.S?.i??'');render();if(s!==step){step=s;peek=false;warn='';if(R?.S?.g!=='dog')scrollTo(0,0)}};
+Room.on=()=>{const R=Room.data,s=(R?.g||'')+(R?.S?.step||'')+(R?.S?.i??'');render();if(s!==step){step=s;peek=false;warn='';if(!/^(dog|ten)$/.test(R?.S?.g))scrollTo(0,0)}};
 Room.net=ok=>{if(down===ok){down=!ok;$('onet').hidden=ok}};
 Room.gone=()=>{err=_('This room no longer exists.');luziGame.off();show()};
 Room.live=p=>{const S=Room.data?.S;if(S?.g==='draw'&&S.step==='draw'&&p.i===S.i)Pad.live(p)};

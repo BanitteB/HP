@@ -28,6 +28,7 @@ async function connect(){
 }
 const tell=(event,payload)=>{if(chan?.ready)chan.c.send({type:'broadcast',event,payload})};
 window.Room={
+  msg:(n,t,w)=>rpc('luzi_message',{p_name:n,p_text:t,p_page:w}),
   // rooms switch on by themselves once the luzi_* functions exist in the database (see rooms.sql)
   enabled:test,ready:null,
   on(){},gone(){},net(){},live(){},

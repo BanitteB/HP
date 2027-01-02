@@ -4,11 +4,11 @@
 <meta name="claude:search" content="Luzis Gameworld is a birthday collection of thirteen party, card and puzzle games hosted by a comic character called Luzi, in German or English. Play on one phone that is passed round, or on several phones in a shared room with a code. It has a stacking card game, a partner marble race with cards, a word-clue team game, draw and guess, find the impostor, charades, fact or fib, dark murder riddles and a detective escape room on a train. For one player there are Sudoku, a murder logic puzzle, solitaire and falling blocks.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="description" content="Dreizehn Spiele, eine Luzi: Karten, Partyspiele und ein Krimi im Nachtzug. Thirteen games, one Luzi.">
+<meta name="description" content="Viele Spiele, eine Luzi: Karten, Partyspiele und ein Krimi im Nachtzug. Lots of games, one Luzi.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#4cc3c9">
 <meta property="og:title" content="Luzis Gameworld">
-<meta property="og:description" content="Dreizehn Spiele, eine Luzi. Happy 30th birthday, Luzi!">
+<meta property="og:description" content="Viele Spiele, eine Luzi. Happy 30th birthday, Luzi!">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://banitteb.github.io/HP/luzis-gameworld/">
 <meta property="og:image" content="https://banitteb.github.io/HP/luzis-gameworld/preview.png">
@@ -46,10 +46,11 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 </style>
 <main id="home">
 <h1 data-t>Luzi’s Gameworld</h1>
-<p data-t>Thirteen games, one Luzi.<br>Happy 30th birthday, Luzi!</p>
+<p data-t>Lots of games, one Luzi.<br>Happy 30th birthday, Luzi!</p>
 <div class="lang" role="group" aria-label="Sprache / Language"><button class="btn" id="langDe" data-lang="de">Deutsch</button><button class="btn" id="langEn" data-lang="en">English</button></div>
 <div class="row"><button class="btn go" id="joinHome" data-t>Join a room with a code</button><button class="btn share" aria-label="Teilen / Share"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.500 7.500 12 3l4.500 4.500M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button></div>
 <div id="tiles"></div>
+<p class="hp"><button class="btn" data-msg data-t>Help and wishes</button></p>
 </main>
 
 <style>
@@ -103,6 +104,13 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding-top:10px}.tools[hidden]{display:none}.tools [data-c]{width:36px;height:44px;border-radius:12px;border:2px solid #34102a}.tools [aria-pressed=true]{outline:3px solid #fff;outline-offset:1px}.tools .btn{padding:0 12px;min-height:44px;font-size:15px}.tools i{display:block;border-radius:50%;background:currentColor}
 .board4{width:min(100% + 24px,560px);max-height:62vh;margin:0 -12px;display:block;touch-action:manipulation}.dl{min-height:3.2em}.dl small{font-size:14px;opacity:.85}
 .dh{display:flex;justify-content:center;gap:4px;width:100%}.dh button{flex:0 1 62px;transition:transform .15s}.dh svg{width:100%;height:auto;display:block}.dh .up{transform:translateY(-10px)}.dh .gone{opacity:.35}
+.tp,.tr{list-style:none;margin:0;padding:0;width:100%}.tp{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:5px}.tp li{background:#34102a2b;border-radius:12px;padding:5px 3px 3px;line-height:1.15;font-size:14px;border:2px solid #0000}.tp .on{background:#fff3e6;color:#34102a;border-color:#ffd36e}.tp b,.tp span,.tp small{display:block;overflow-wrap:anywhere}.tp small{font-size:12px}
+.tr{display:grid;gap:6px}.tr li{display:grid;grid-template-columns:1fr 1.4fr 44px;gap:8px;align-items:center;background:#34102a2b;border-radius:12px;padding:8px 12px;text-align:left}.tr strong{text-align:right}
+.stage .tm2{background:#fff3e6;color:#34102a;border-radius:14px;padding:6px 12px 4px;font-size:16px;line-height:1.3;max-width:100%}.stage .tm2{display:flex;align-items:center;gap:6px;text-align:left}.tm2 button{flex:none;background:#34102a;color:#fff3e6;width:28px;height:28px;border-radius:50%;font-weight:800;padding-top:2px;margin-left:4px}
+.ts{display:grid;grid-template-columns:62px 62px 1fr;gap:10px;align-items:center;width:100%}.ts svg,.th svg,.tg svg{width:100%;height:auto;display:block}.ts button small{display:block;font-size:12px;line-height:1.2;margin:2px -6px 0}.ts p{text-align:left;font-size:16px;line-height:1.25;min-height:5em;display:block;align-content:center}.ts small{font-size:14px}.ts button:disabled{opacity:1}
+.fits{border-radius:10px;outline:4px solid #ffd36e;outline-offset:2px}
+.tl{display:grid;gap:8px;width:100%}.tg{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.tg small{width:100%;text-align:left;font-size:13px;line-height:1}.tg button{scroll-margin:70px 0 min(330px,55vh);display:flex;padding:0 0 0 12px}.tg button i{width:30px;margin-left:-12px;position:relative;font-style:normal}.tg u{position:absolute;right:1px;top:1px;background:#fff3e6;color:#34102a;border-radius:5px;font-size:11px;line-height:1;padding:2px 2px 0;text-decoration:none;font-weight:800}
+.tz{position:sticky;bottom:0;z-index:2;width:calc(100% + 36px);margin:0 -18px;padding:12px 10px 10px;background:#2c5f9e;display:grid;gap:10px;box-shadow:0 -6px 10px -6px #0005}.th{display:grid;grid-template-columns:repeat(6,minmax(0,62px));justify-content:center;gap:8px 5px}.th button{transition:transform .12s;border-radius:9px}.th .up{transform:translateY(-7px);outline:4px solid #ffd36e;outline-offset:-1px}.party .tz .btn{min-height:44px;padding:2px 11px;font-size:14.500px}.tz .bar{gap:6px}@media(max-width:350px){.party .tz .btn{padding:2px 8px;font-size:13px}.tz .bar{gap:4px}}@media(max-height:640px){.tp .pt{display:none}.stage:has(.tz){gap:8px;padding-top:2px}.ts{grid-template-columns:48px 48px 1fr}.stage .ts p{font-size:14px;min-height:4.800em}.stage .tm2{font-size:14px}.th{grid-template-columns:repeat(6,minmax(0,44px))}.tz{padding:10px 8px 6px;gap:6px}}
 .blink{animation:blink 1s infinite alternate}@keyframes blink{to{stroke-width:6}}
 html.noroom :is(#joinHome,#roomCards,[data-a=room],[data-a=room]+h2){display:none!important}
 .btn.share{padding:4px 11px;display:inline-grid;place-items:center;flex:none}
@@ -153,7 +161,8 @@ html.noroom :is(#joinHome,#roomCards,[data-a=room],[data-a=room]+h2){display:non
 </style>
 <main id="online" class="party" hidden><p id="onet" hidden data-t>No connection. Trying again …</p><header><button class="btn" id="oleave" data-t>All games</button><b id="oname"></b><button class="btn share" aria-label="Teilen / Share" style="order:3;margin-left:auto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.500 7.500 12 3l4.500 4.500M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button><button class="btn" id="orules" data-t style="order:4">Rules</button></header><div id="ostage" class="stage"></div></main>
 <dialog id="shareD"><h2 id="shareT"></h2><p id="shareP"></p><div class="sharebox" id="shareB"></div><button class="btn" id="shareX" data-t>Close</button></dialog>
-<dialog id="rulesD"><h2 id="rulesT"></h2><ol id="rulesL" class="steps"></ol><button class="btn go" id="rulesX" data-t>Got it</button></dialog>
+<dialog id="rulesD"><h2 id="rulesT"></h2><ol id="rulesL" class="steps"></ol><div class="row2"><button class="btn go" id="rulesX" data-t>Got it</button><button class="btn" data-msg data-t>Something wrong?</button></div></dialog>
+<dialog id="msgD"><h2 data-t>Help and wishes</h2><form id="msgF"><p data-t>Something does not work, or you would like another game? Write to Bettina.</p><label for="msgN" data-t>Your name</label><input id="msgN" maxlength="40" autocomplete="nickname"><label for="msgT" data-t>Your message</label><textarea id="msgT" rows="5" maxlength="1500"></textarea><p id="msgE" role="status"></p><button class="btn go" id="msgS" data-t>Send the message</button><button class="btn wa" type="button" id="msgW" data-t>Send by WhatsApp</button><p class="hint" data-t>WhatsApp opens with your text. Then choose Bettina.</p></form><div id="msgOK" hidden><p data-t>Thank you! Bettina has got your message.</p></div><button class="btn" id="msgX" data-t>Close</button></dialog>
 <main id="express" hidden><header><button class="btn" id="ehome" data-t>All games</button><b id="ename"></b><button class="btn share" aria-label="Teilen / Share" style="order:3;margin-left:auto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.500 7.500 12 3l4.500 4.500M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button></header><div id="eframe"></div></main>
 
 
@@ -217,6 +226,7 @@ dialog::backdrop{background:#1d0717cc}
 dialog h2{margin:0 0 8px;font-size:28px;line-height:1.1;font-weight:800}
 #rulesL{margin-bottom:18px}dialog ul{padding-left:20px;margin:0 0 18px}dialog li{margin:6px 0}
 dialog .btn{color:var(--ink)}dialog .go{color:#34102a}
+.hp{margin-top:26px!important}.row2{display:flex;flex-wrap:wrap;gap:8px}#msgF{display:grid;gap:8px;margin-bottom:10px}#msgF p{margin:0}#msgF :is(input,textarea){font:inherit;width:100%;border:2px solid #34102a;border-radius:12px;padding:9px 12px 7px;background:#fff;color:#34102a;resize:vertical}#msgF .wa{background:#1f8f4e;color:#fff}#msgF .hint{font-size:14px}#msgE{font-weight:800;color:#b3152c}#msgE:empty{display:none}
 #end{text-align:center}#end svg{width:120px;height:auto}
 </style>
 <main id="game" hidden>
@@ -240,8 +250,8 @@ dialog .btn{color:var(--ink)}dialog .go{color:#34102a}
 <button class="btn go" id="closeHelp" data-t>Got it</button></dialog>
 <dialog id="end"><div id="endPic"></div><h2 id="endT"></h2><p id="endP"></p><div class="row"><button class="btn go" id="again" data-t>Play again</button><button class="btn" id="endMenu" data-t>Menu</button></div></dialog>
 
-<script src="i18n.js?v=8d63acec"></script>
-<script src="luzi.js?v=fc70abf2"></script>
+<script src="i18n.js?v=d7b2f2f6"></script>
+<script src="luzi.js?v=cfd341d9"></script>
 <script>
 {
 const $=i=>document.getElementById(i),COUSINS=['You','Luza','Luzo','Luzette'],KEY='luziboo-game',W='luziboo-wins';
@@ -442,16 +452,17 @@ window.__t={deal,plan,apply};
 </script>
 <script src="content.js?v=fb6aab1c"></script>
 <script src="content.de.js?v=d7f65796"></script>
-<script src="rules.js?v=60e3c552"></script>
+<script src="rules.js?v=f657dd3f"></script>
 <script src="clues.js?v=58772ecc"></script>
 <script src="extras.js?v=9bc26424"></script>
 <script src="dog.js?v=6e9066e3"></script>
+<script src="phase.js?v=016c9587"></script>
 <script src="solo.js?v=1e10aa0e"></script>
-<script src="party.js?v=eb53821e"></script>
+<script src="party.js?v=9b102b1d"></script>
 <script src="translate.js?v=3f13ec83"></script>
-<script src="room.js?v=a3d928ab"></script>
-<script src="share.js?v=aadce91e"></script>
-<script src="online.js?v=6b963126"></script>
+<script src="room.js?v=5fcd6839"></script>
+<script src="share.js?v=db868323"></script>
+<script src="online.js?v=25bcb412"></script>
 <script>
 {
 luziLang.fixed();

@@ -14,4 +14,14 @@ document.addEventListener('click',e=>{
   navigator.clipboard.writeText(url()).then(()=>{b.textContent=_('Copied!');setTimeout(()=>b.textContent=old,2000)},()=>{const r=document.createRange();r.selectNodeContents(b.parentNode.querySelector('.url'));const s=getSelection();s.removeAllRanges();s.addRange(r)});
 });
 $('shareX').onclick=()=>$('shareD').close();
+// help and wishes: the message goes into Bettina's own list, or out by WhatsApp
+const where=()=>{const v=i=>!$(i).hidden,g=v('game')?'luziBoo':v('party')?$('pname').textContent:v('online')?$('oname').textContent+(Room.code?' ('+Room.code+')':''):v('express')?'Luzi Express':'Start';return `${g} · ${luziLang.get()} · ${innerWidth}×${innerHeight} · ${navigator.userAgent.replace(/^Mozilla\/5\.0 /,'').slice(0,120)}`};
+let sending=false;
+document.addEventListener('click',e=>{if(!e.target.closest('[data-msg]'))return;if($('rulesD').open)$('rulesD').close();$('msgF').hidden=false;$('msgOK').hidden=true;$('msgE').textContent='';if(!$('msgN').value)try{$('msgN').value=localStorage.getItem('luzi-me')||''}catch{}$('msgD').showModal()});
+$('msgX').onclick=()=>$('msgD').close();
+$('msgF').onsubmit=async e=>{e.preventDefault();if(sending)return;const t=$('msgT').value.trim();if(t.length<2){$('msgE').textContent=_('Please write a message first.');return $('msgT').focus()}
+  sending=true;$('msgS').disabled=true;$('msgE').textContent='';
+  try{const r=await Room.msg($('msgN').value.trim(),t,where());if(!r.ok)throw 0;$('msgT').value='';$('msgF').hidden=true;$('msgOK').hidden=false}catch{$('msgE').textContent=_('That did not work. Please try again or use WhatsApp.')}
+  sending=false;$('msgS').disabled=false};
+$('msgW').onclick=()=>{const t=$('msgT').value.trim();if(t.length<2){$('msgE').textContent=_('Please write a message first.');return $('msgT').focus()}window.open('https://wa.me/?text='+encodeURIComponent('Luzis Gameworld: '+t),'_blank','noopener')};
 }
